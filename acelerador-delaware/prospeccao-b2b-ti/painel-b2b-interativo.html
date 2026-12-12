@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Prospecção B2B Interativo (45 Empresas) — Delaware Informática</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #080b10;
+      --surface: #0f141e;
+      --surface2: #151c2a;
+      --border: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: var(--surface2);
+      border: 1px solid #2b394f;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--blue); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .kpi span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .kpi.green strong { color: var(--green); }
+    .kpi.blue strong { color: var(--blue); }
+    .kpi.amber strong { color: var(--amber); }
+
+    /* Daily goal bar */
+    .goal-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .goal-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      min-width: 210px;
+    }
+    .track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: #1a2333;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs + Filters */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid #263347;
+      color: var(--ink);
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    input[type="search"] { min-width: 200px; flex: 1; max-width: 300px; }
+
+    /* Focus Mode */
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+    .focus-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .focus-title { margin: 0; font-size: 20px; color: #ffffff; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface2);
+      border: 1px solid #283548;
+      color: #cbd5e1;
+    }
+    .badge.bairro { color: var(--blue); border-color: #1e3a5f; }
+    .badge.tel { color: #ffffff; }
+    .script-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .script-pill {
+      background: var(--surface2);
+      border: 1px solid #2d3c52;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .script-pill.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .focus-grid { grid-template-columns: 1fr; }
+    }
+    textarea.msg-edit {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.5;
+      background: #0a0e16;
+    }
+    textarea.note-edit {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      background: #0a0e16;
+    }
+    .focus-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-wa:hover { background: #15803d; }
+    .btn-copy {
+      background: var(--surface2);
+      color: var(--ink);
+      border: 1px solid #334155;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: #0284c7;
+      color: #ffffff;
+      border: 0;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    th {
+      background: var(--surface2);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #172030;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #131a27; }
+    .mini-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-wa-sm {
+      background: var(--green-dark);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .btn-sm {
+      background: var(--surface2);
+      color: var(--ink);
+      border: 1px solid #334155;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Kanban View */
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .kanban { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .kanban { grid-template-columns: 1fr; }
+    }
+    .k-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 300px;
+    }
+    .k-col h3 {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .k-item {
+      background: var(--surface2);
+      border: 1px solid #263347;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .k-item strong { display: block; color: #fff; margin-bottom: 3px; }
+    .k-item small { display: block; color: var(--muted); margin-bottom: 8px; }
+    .k-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>CRM Interativo B2B — Delaware Informática (45 Empresas)</h1>
+        <p class="sub">Zonas seguras: Miramar, Manaíra, Tambaú, Cabo Branco, Altiplano, Tambauzinho, Bessa, Jardim Oceania, Aeroclube, Torre e Bancários</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" onclick="exportCSV()">Exportar CSV</button>
+        <button type="button" class="btn-ghost" onclick="resetToday()">Zerar Meta Hoje</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span>Total Mapeado</span><strong id="kTotal">45</strong></div>
+      <div class="kpi"><span>Pendentes</span><strong id="kPend">45</strong></div>
+      <div class="kpi blue"><span>Enviados</span><strong id="kEnv">0</strong></div>
+      <div class="kpi amber"><span>Responderam</span><strong id="kResp">0</strong></div>
+      <div class="kpi green"><span>Contratos Fechados</span><strong id="kFech">0</strong></div>
+      <div class="kpi green"><span>Receita Est. (R$ 600/mês)</span><strong id="kRec">R$ 0</strong></div>
+    </section>
+
+    <section class="goal-bar">
+      <div class="goal-text" id="goalLabel">Meta Segura Hoje: 0 / 20 envios</div>
+      <div class="track"><div class="fill" id="goalFill"></div></div>
+      <span class="sub" style="margin:0">Cadência segura anti-bloqueio: 15 a 20 envios/dia</span>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabFocus" onclick="setView('focus')">Fila Rápida (1-a-1)</button>
+        <button type="button" class="tab-btn" id="tabTable" onclick="setView('table')">Tabela Completa</button>
+        <button type="button" class="tab-btn" id="tabKanban" onclick="setView('kanban')">Kanban</button>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="fBusca" placeholder="Buscar empresa, nicho ou telefone..." oninput="render()" />
+        <select id="fCat" onchange="render()">
+          <option value="">Todos os Nichos</option>
+          <option value="Contabilidade">Contabilidade</option>
+          <option value="Clínica / Diagnóstico">Clínica / Diagnóstico</option>
+          <option value="Imobiliária">Imobiliária</option>
+          <option value="Advocacia">Advocacia</option>
+          <option value="Escola / Comércio">Escola / Comércio</option>
+        </select>
+        <select id="fBairro" onchange="render()">
+          <option value="">Todos os Bairros</option>
+        </select>
+        <select id="fStatus" onchange="render()">
+          <option value="">Todos os Status</option>
+          <option value="Pendente">Pendente</option>
+          <option value="Enviado">Enviado</option>
+          <option value="Respondeu">Respondeu</option>
+          <option value="Fechado">Fechado</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- VIEW 1: FOCUS -->
+    <section id="viewFocus"></section>
+
+    <!-- VIEW 2: TABLE -->
+    <section id="viewTable" class="table-wrap hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>Empresa</th>
+            <th>Nicho</th>
+            <th>Bairro</th>
+            <th>Telefone</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- VIEW 3: KANBAN -->
+    <section id="viewKanban" class="kanban hidden"></section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "delaware_crm_b2b_45_v1";
+    const leads = [
+      { id: 1, nome: "MW Consultoria & Assessoria Contábil", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Miramar", tel: "(83) 99636-6660", wa: "5583996366660", gancho: "fechamento fiscal sem computador travando" },
+      { id: 2, nome: "Consultab Assessoria Contábil", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Miramar", tel: "(83) 3244-1470", wa: "558332441470", gancho: "entrega de obrigações sem máquina parada" },
+      { id: 3, nome: "LH Contabilidade & Consultoria", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Cabo Branco", tel: "(83) 98666-1991", wa: "5583986661991", gancho: "folha e guias fiscais sem lentidão" },
+      { id: 4, nome: "LCJ Contabilidade", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Torre", tel: "(83) 98842-7595", wa: "5583988427595", gancho: "estações rápidas em semana de declarações" },
+      { id: 5, nome: "Contabilizze Assessoria Contábil", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Torre", tel: "(83) 3512-4370", wa: "558335124370", gancho: "sistemas contábeis rodando lisos" },
+      { id: 6, nome: "Dental Gold", cat: "Clínica / Diagnóstico", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 2107-8900", wa: "558321078900", gancho: "recepção e prontuário sem travamentos" },
+      { id: 7, nome: "Cinthia Maia Odontologia", cat: "Clínica / Diagnóstico", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99125-7275", wa: "5583991257275", gancho: "agenda e consultório sem paradas" },
+      { id: 8, nome: "Aya Imagem Diagnóstico", cat: "Clínica / Diagnóstico", nicho: "Diagnóstico por Imagem", bairro: "Manaíra", tel: "(83) 99824-4018", wa: "5583998244018", gancho: "estações de laudo sem superaquecimento" },
+      { id: 9, nome: "Promedica Laboratório", cat: "Clínica / Diagnóstico", nicho: "Laboratório Clínico", bairro: "Manaíra", tel: "(83) 3222-3003", wa: "558332223003", gancho: "cadastro de exames rápido na recepção" },
+      { id: 10, nome: "Laboratório Análise (Expedicionários)", cat: "Clínica / Diagnóstico", nicho: "Laboratório Clínico", bairro: "Expedicionários", tel: "(83) 3208-5353", wa: "558332085353", gancho: "atendimento ao paciente sem fila por PC lento" },
+      { id: 11, nome: "Eduardo Torres Consultoria Imobiliária", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Manaíra", tel: "(83) 98832-6098", wa: "5583988326098", gancho: "CRM e contratos sem engasgos" },
+      { id: 12, nome: "Trovu Imobiliária", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Manaíra", tel: "(83) 98841-8272", wa: "5583988418272", gancho: "sistemas de locação sempre rápidos" },
+      { id: 13, nome: "PLANO 83 Imobiliária", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Altiplano", tel: "(83) 99112-6529", wa: "5583991126529", gancho: "notebooks e PCs da equipe sem lentidão" },
+      { id: 14, nome: "Oliveira Corretor de Imóveis", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Bancários", tel: "(83) 98860-2684", wa: "5583988602684", gancho: "atendimento e propostas sem travar" },
+      { id: 15, nome: "Vita Advocacia e Consultoria", cat: "Advocacia", nicho: "Advocacia", bairro: "Miramar", tel: "(83) 3222-0222", wa: "558332220222", gancho: "PJe e audiências sem risco de travamento" },
+      { id: 16, nome: "Mouzalas Azevedo Advocacia", cat: "Advocacia", nicho: "Advocacia", bairro: "Miramar", tel: "(83) 3225-8010", wa: "558332258010", gancho: "prazos processuais com estações estáveis" },
+      { id: 17, nome: "CR Advocacia", cat: "Advocacia", nicho: "Advocacia", bairro: "Altiplano", tel: "(83) 98827-5971", wa: "5583988275971", gancho: "peticionamento rápido sem PC aquecendo" },
+      { id: 18, nome: "Cultura Inglesa (Tambauzinho)", cat: "Escola / Comércio", nicho: "Escola de Idiomas", bairro: "Tambauzinho", tel: "(83) 98827-3798", wa: "5583988273798", gancho: "secretaria e apoio às aulas sem lentidão" },
+      { id: 19, nome: "Wizard João Pessoa (Bancários)", cat: "Escola / Comércio", nicho: "Escola de Idiomas", bairro: "Bancários", tel: "(83) 3204-0101", wa: "558332040101", gancho: "laboratório e recepção sempre ágeis" },
+      { id: 20, nome: "Auri Auto Peças", cat: "Escola / Comércio", nicho: "Autopeças", bairro: "Bancários", tel: "(83) 3255-7000", wa: "558332557000", gancho: "balcão e caixa sem parar por poeira" },
+      { id: 21, nome: "JSA Escritório Contábil", cat: "Contabilidade", nicho: "Contabilidade", bairro: "Jardim Oceania", tel: "(83) 99607-4772", wa: "5583996074772", gancho: "fechamento mensal sem travar sistemas" },
+      { id: 22, nome: "Moura & Negreiros Advocacia", cat: "Advocacia", nicho: "Advocacia Empresarial", bairro: "Manaíra", tel: "(83) 99995-2326", wa: "5583999952326", gancho: "estações jurídicas estáveis no dia a dia" },
+      { id: 23, nome: "Araújo Advogados Associados", cat: "Advocacia", nicho: "Advocacia", bairro: "Manaíra", tel: "(83) 99387-5356", wa: "5583993875356", gancho: "protocolos e reuniões sem falha de máquina" },
+      { id: 24, nome: "Alquini Advogados", cat: "Advocacia", nicho: "Advocacia", bairro: "Miramar", tel: "(83) 3244-3013", wa: "558332443013", gancho: "suporte presencial em minutos no Miramar" },
+      { id: 25, nome: "Jorge Santos Advocacia", cat: "Advocacia", nicho: "Advocacia", bairro: "Altiplano", tel: "(83) 98183-8575", wa: "5583981838575", gancho: "prevenção de lentidão nos escritórios" },
+      { id: 26, nome: "Nascimento Júnior Advogados", cat: "Advocacia", nicho: "Advocacia", bairro: "Altiplano", tel: "(83) 3512-8111", wa: "558335128111", gancho: "manutenção preventiva sem parar a equipe" },
+      { id: 27, nome: "Amaral Advocacia & Consultoria", cat: "Advocacia", nicho: "Advocacia", bairro: "Altiplano", tel: "(83) 3578-8453", wa: "558335788453", gancho: "rotina jurídica sem travamentos" },
+      { id: 28, nome: "Enleve Negócios Imobiliários", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Manaíra", tel: "(83) 99633-2808", wa: "5583996332808", gancho: "estações de vendas sempre rápidas" },
+      { id: 29, nome: "Terramare Negócios Imobiliários", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Jardim Oceania", tel: "(83) 98723-7888", wa: "5583987237888", gancho: "atendimento imobiliário sem PC lento" },
+      { id: 30, nome: "Home Praia Imobiliária", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Bessa", tel: "(83) 99834-7735", wa: "5583998347735", gancho: "gestão de imóveis e contratos sem gargalo" },
+      { id: 31, nome: "Felipe Dutra Imóveis", cat: "Imobiliária", nicho: "Imobiliária", bairro: "Cabo Branco", tel: "(83) 99974-5569", wa: "5583999745569", gancho: "suporte rápido para equipe de corretores" },
+      { id: 32, nome: "Odontoclin Bessa", cat: "Clínica / Diagnóstico", nicho: "Clínica Odontológica", bairro: "Bessa", tel: "(83) 3238-6602", wa: "558332386602", gancho: "recepção e raio-x/sistema sem travar" },
+      { id: 33, nome: "Medprime Policlínica", cat: "Clínica / Diagnóstico", nicho: "Policlínica Médica", bairro: "Jardim Oceania", tel: "(83) 99142-2400", wa: "5583991422400", gancho: "triagem e prontuário eletrônico fluidos" },
+      { id: 34, nome: "Fisio Kids", cat: "Clínica / Diagnóstico", nicho: "Clínica de Fisioterapia", bairro: "Jardim Oceania", tel: "(83) 3246-6110", wa: "558332466110", gancho: "recepção e agendamentos sem lentidão" },
+      { id: 35, nome: "Odontocare Clínica Odontológica", cat: "Clínica / Diagnóstico", nicho: "Clínica Odontológica", bairro: "Manaíra", tel: "(83) 98716-7352", wa: "5583987167352", gancho: "computadores da clínica sempre estáveis" },
+      { id: 36, nome: "Infisio Fisioterapia", cat: "Clínica / Diagnóstico", nicho: "Clínica de Fisioterapia", bairro: "Manaíra", tel: "(83) 3245-6598", wa: "558332456598", gancho: "atendimento diário sem máquina parada" },
+      { id: 37, nome: "Fisioclinic", cat: "Clínica / Diagnóstico", nicho: "Clínica de Fisioterapia", bairro: "Manaíra", tel: "(83) 98802-0813", wa: "5583988020813", gancho: "rotina administrativa sem travamentos" },
+      { id: 38, nome: "Odous Odontologia Especializada", cat: "Clínica / Diagnóstico", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99119-3134", wa: "5583991193134", gancho: "atendimento no mesmo prédio/bairro em minutos" },
+      { id: 39, nome: "Laboratório Análise (Manaíra)", cat: "Clínica / Diagnóstico", nicho: "Laboratório Clínico", bairro: "Manaíra", tel: "(83) 3247-5424", wa: "558332475424", gancho: "guichês de coleta sem atraso por PC lento" },
+      { id: 40, nome: "Colégio Master Bessa", cat: "Escola / Comércio", nicho: "Colégio", bairro: "Aeroclube", tel: "(83) 3021-1222", wa: "558330211222", gancho: "secretaria e salas com parque de TI em dia" },
+      { id: 41, nome: "ISO Colégio e Cursos", cat: "Escola / Comércio", nicho: "Colégio & Cursos", bairro: "Jardim Oceania", tel: "(83) 3204-0090", wa: "558332040090", gancho: "preventiva periódica em secretaria e coordenação" },
+      { id: 42, nome: "Maple Bear João Pessoa", cat: "Escola / Comércio", nicho: "Escola Bilíngue", bairro: "Jardim Oceania", tel: "(83) 3224-8910", wa: "558332248910", gancho: "máquinas administrativas rápidas e silenciosas" },
+      { id: 43, nome: "1º Mundo Sistema de Ensino", cat: "Escola / Comércio", nicho: "Colégio", bairro: "Jardim Oceania", tel: "(83) 3031-4808", wa: "558330314808", gancho: "suporte preventivo contínuo na escola" },
+      { id: 44, nome: "Malucão PetShop e Clínica", cat: "Escola / Comércio", nicho: "Pet Shop & Clínica Vet", bairro: "Jardim Oceania", tel: "(83) 99611-2747", wa: "5583996112747", gancho: "PDV, caixa e fichas veterinárias sem parar" },
+      { id: 45, nome: "Auto Peça Bessa", cat: "Escola / Comércio", nicho: "Autopeças & Oficina", bairro: "Bessa", tel: "(83) 98780-8043", wa: "5583987808043", gancho: "balcão e sistema de estoque sem poeira nem lentidão" }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!state.status) state.status = {};
+    if (!state.notes) state.notes = {};
+    if (!state.customMsg) state.customMsg = {};
+    if (typeof state.sentToday !== "number") state.sentToday = 0;
+    if (!state.view) state.view = "focus";
+    if (!state.scriptMode) state.scriptMode = "troia";
+    if (!state.focusId) state.focusId = 1;
+
+    const bSel = document.getElementById("fBairro");
+    [...new Set(leads.map(l => l.bairro))].sort().forEach(b => {
+      const o = document.createElement("option");
+      o.value = b;
+      o.textContent = b;
+      bSel.appendChild(o);
+    });
+
+    function buildMsg(lead, mode) {
+      if (mode === "troia") {
+        return `Olá, equipe da ${lead.nome} (${lead.bairro})! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em ${lead.bairro}).\n\nNós cuidamos da manutenção preventiva de escritórios e clínicas garantindo ${lead.gancho}. Para vocês conhecerem nosso padrão técnico na prática e sem compromisso, oferecemos 1 revisão/diagnóstico preventivo gratuito em 1 computador da equipe esta semana.\n\nQuem cuida da parte administrativa/TI aí para eu alinhar um horário rápido?`;
+      }
+      return `Perfeito! Depois que vocês virem nosso padrão técnico nessa avaliação gratuita, nossa meta é manter a ${lead.nome} sempre blindada através da nossa assinatura mensal de TI (com preventiva mensal programada e suporte prioritário).\n\nNós organizamos os valores de acordo com a quantidade de computadores da empresa. Você pode ver nossa estrutura e tabela base no site oficial da Delaware Informática: https://delaware-informatica.vercel.app/\n\nQual dia e turno desta semana ficam melhores para eu avaliar essa 1ª máquina?`;
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      const sts = leads.map(l => state.status[l.id] || "Pendente");
+      const pend = sts.filter(s => s === "Pendente").length;
+      const env = sts.filter(s => s === "Enviado").length;
+      const resp = sts.filter(s => s === "Respondeu").length;
+      const fech = sts.filter(s => s === "Fechado").length;
+      document.getElementById("kTotal").textContent = leads.length;
+      document.getElementById("kPend").textContent = pend;
+      document.getElementById("kEnv").textContent = env;
+      document.getElementById("kResp").textContent = resp;
+      document.getElementById("kFech").textContent = fech;
+      document.getElementById("kRec").textContent = (fech * 600).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+      const pct = Math.min(100, Math.round((state.sentToday / 20) * 100));
+      document.getElementById("goalLabel").textContent = `Meta Segura Hoje: ${state.sentToday} / 20 envios`;
+      document.getElementById("goalFill").style.width = pct + "%";
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("fBusca").value.trim().toLowerCase();
+      const c = document.getElementById("fCat").value;
+      const b = document.getElementById("fBairro").value;
+      const s = document.getElementById("fStatus").value;
+      return leads.filter(l => {
+        const st = state.status[l.id] || "Pendente";
+        if (q && !l.nome.toLowerCase().includes(q) && !l.nicho.toLowerCase().includes(q) && !l.tel.includes(q)) return false;
+        if (c && l.cat !== c) return false;
+        if (b && l.bairro !== b) return false;
+        if (s && st !== s) return false;
+        return true;
+      });
+    }
+
+    function setView(v) {
+      state.view = v;
+      save();
+      document.getElementById("tabFocus").classList.toggle("active", v === "focus");
+      document.getElementById("tabTable").classList.toggle("active", v === "table");
+      document.getElementById("tabKanban").classList.toggle("active", v === "kanban");
+      document.getElementById("viewFocus").classList.toggle("hidden", v !== "focus");
+      document.getElementById("viewTable").classList.toggle("hidden", v !== "table");
+      document.getElementById("viewKanban").classList.toggle("hidden", v !== "kanban");
+      render();
+    }
+
+    function setStatus(id, val) {
+      const prev = state.status[id] || "Pendente";
+      state.status[id] = val;
+      if (prev === "Pendente" && val !== "Pendente") state.sentToday++;
+      save();
+      render();
+    }
+
+    function onSendClick(id) {
+      const prev = state.status[id] || "Pendente";
+      if (prev === "Pendente") {
+        state.status[id] = "Enviado";
+        state.sentToday++;
+        save();
+        setTimeout(render, 200);
+      }
+    }
+
+    function resetToday() {
+      state.sentToday = 0;
+      save();
+    }
+
+    function setScriptMode(mode) {
+      state.scriptMode = mode;
+      save();
+      render();
+    }
+
+    function openInFocus(id) {
+      state.focusId = id;
+      setView("focus");
+    }
+
+    function nextPending(filtered) {
+      const idx = filtered.findIndex(l => l.id === state.focusId);
+      const after = filtered.slice(idx + 1).find(l => (state.status[l.id] || "Pendente") === "Pendente");
+      const anyPend = filtered.find(l => (state.status[l.id] || "Pendente") === "Pendente");
+      const next = after || anyPend || filtered[(idx + 1) % Math.max(1, filtered.length)];
+      if (next) {
+        state.focusId = next.id;
+        save();
+        render();
+      }
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = orig; }, 1300);
+      } catch {}
+    }
+
+    function renderFocus(filtered) {
+      const el = document.getElementById("viewFocus");
+      if (!filtered.length) {
+        el.innerHTML = `<div class="focus-card"><p>Nenhuma empresa encontrada com os filtros atuais.</p></div>`;
+        return;
+      }
+      let lead = filtered.find(l => l.id === state.focusId) || filtered[0];
+      state.focusId = lead.id;
+
+      const st = state.status[lead.id] || "Pendente";
+      const customKey = `${lead.id}_${state.scriptMode}`;
+      const msg = state.customMsg[customKey] !== undefined ? state.customMsg[customKey] : buildMsg(lead, state.scriptMode);
+      const note = state.notes[lead.id] || "";
+      const waUrl = `https://wa.me/${lead.wa}?text=${encodeURIComponent(msg)}`;
+
+      el.innerHTML = `
+        <div class="focus-card">
+          <div class="focus-top">
+            <div>
+              <h2 class="focus-title">${lead.id}. ${lead.nome}</h2>
+              <div class="badges">
+                <span class="badge">${lead.nicho}</span>
+                <span class="badge bairro">${lead.bairro}</span>
+                <span class="badge tel">${lead.tel}</span>
+              </div>
+            </div>
+            <select onchange="setStatus(${lead.id}, this.value)">
+              ${["Pendente", "Enviado", "Respondeu", "Fechado"].map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="script-switch">
+            <span style="font-size:12px;color:#94a3b8;">Abordagem:</span>
+            <button type="button" class="script-pill ${state.scriptMode === "troia" ? "active" : ""}" onclick="setScriptMode('troia')">1º Toque: Revisão 1 PC Grátis (Sem Preço)</button>
+            <button type="button" class="script-pill ${state.scriptMode === "direto" ? "active" : ""}" onclick="setScriptMode('direto')">2º Toque: Explicar Assinatura + Site Delaware</button>
+          </div>
+
+          <div class="focus-grid">
+            <div>
+              <label style="display:block;font-size:11.5px;color:#94a3b8;margin-bottom:5px;">Mensagem WhatsApp (editável)</label>
+              <textarea id="focusMsg" class="msg-edit">${msg}</textarea>
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;color:#94a3b8;margin-bottom:5px;">Anotações / Nome do Gestor / Qtd PCs</label>
+              <textarea id="focusNote" class="note-edit" placeholder="Ex.: Falei com Ana da recepção, têm 12 PCs...">${note}</textarea>
+            </div>
+          </div>
+
+          <div class="focus-actions">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a id="focusWa" class="btn-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="onSendClick(${lead.id})">Enviar no WhatsApp</a>
+              <button type="button" class="btn-copy" onclick="copyText(document.getElementById('focusMsg').value, this)">Copiar Texto</button>
+            </div>
+            <button type="button" class="btn-next" id="btnNextPend">Próximo Pendente →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("focusMsg").addEventListener("input", (e) => {
+        state.customMsg[customKey] = e.target.value;
+        document.getElementById("focusWa").href = `https://wa.me/${lead.wa}?text=${encodeURIComponent(e.target.value)}`;
+        save();
+      });
+      document.getElementById("focusNote").addEventListener("input", (e) => {
+        state.notes[lead.id] = e.target.value;
+        save();
+      });
+      document.getElementById("btnNextPend").addEventListener("click", () => nextPending(filtered));
+    }
+
+    function renderTable(filtered) {
+      const tb = document.getElementById("tableBody");
+      tb.innerHTML = filtered.map(l => {
+        const st = state.status[l.id] || "Pendente";
+        const msg = buildMsg(l, state.scriptMode);
+        const waUrl = `https://wa.me/${l.wa}?text=${encodeURIComponent(msg)}`;
+        return `
+          <tr>
+            <td><strong>${l.nome}</strong>${state.notes[l.id] ? `<div style="font-size:11px;color:#38bdf8;">Nota: ${state.notes[l.id]}</div>` : ""}</td>
+            <td>${l.nicho}</td>
+            <td>${l.bairro}</td>
+            <td>${l.tel}</td>
+            <td>
+              <select onchange="setStatus(${l.id}, this.value)">
+                ${["Pendente", "Enviado", "Respondeu", "Fechado"].map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <div class="mini-actions">
+                <a class="btn-wa-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="onSendClick(${l.id})">WhatsApp</a>
+                <button type="button" class="btn-sm" onclick="copyText(${JSON.stringify(msg)}, this)">Copiar</button>
+                <button type="button" class="btn-sm" onclick="openInFocus(${l.id})">Abrir</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderKanban(filtered) {
+      const cols = ["Pendente", "Enviado", "Respondeu", "Fechado"];
+      const el = document.getElementById("viewKanban");
+      el.innerHTML = cols.map(col => {
+        const items = filtered.filter(l => (state.status[l.id] || "Pendente") === col);
+        return `
+          <div class="k-col">
+            <h3><span>${col}</span><span>${items.length}</span></h3>
+            ${items.map(l => `
+              <div class="k-item">
+                <strong>${l.nome}</strong>
+                <small>${l.nicho} • ${l.bairro} • ${l.tel}</small>
+                <div class="k-btns">
+                  <button type="button" class="btn-sm" onclick="openInFocus(${l.id})">Abrir</button>
+                  ${col !== "Fechado" ? `<button type="button" class="btn-sm" onclick="setStatus(${l.id}, '${cols[cols.indexOf(col)+1]}')">Avançar</button>` : ""}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const rows = [["ID", "Empresa", "Nicho", "Bairro", "Telefone", "Status", "Notas"]];
+      leads.forEach(l => {
+        rows.push([
+          l.id,
+          `"${l.nome}"`,
+          `"${l.nicho}"`,
+          `"${l.bairro}"`,
+          `"${l.tel}"`,
+          `"${state.status[l.id] || "Pendente"}"`,
+          `"${(state.notes[l.id] || "").replace(/"/g, '""')}"`
+        ]);
+      });
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "crm-b2b-delaware-45-leads.csv";
+      a.click();
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      updateKPIs();
+      if (state.view === "focus") renderFocus(filtered);
+      else if (state.view === "table") renderTable(filtered);
+      else renderKanban(filtered);
+    }
+
+    setView(state.view);
+  </script>
+</body>
+</html>

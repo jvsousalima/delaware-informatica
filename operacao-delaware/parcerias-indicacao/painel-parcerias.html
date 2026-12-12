@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de Parcerias &amp; Condomínios — Delaware Informática</title>
+    <style>
+      :root {
+        --bg: #090b0e;
+        --surface: #11151b;
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #f4f6f8;
+        --muted: #9ba3b0;
+        --accent: #10b981;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.45; }
+      header { background: #0d1015; border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+      header h1 { margin: 0; font-size: 18px; }
+      header small { color: var(--accent); font-family: Consolas, monospace; font-size: 11px; }
+      .container { max-width: 1180px; margin: 0 auto; padding: 22px 16px; }
+      .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+      .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+      .btn.active { background: rgba(16,185,129,0.15); border-color: var(--accent); color: #6ee7b7; }
+      .btn-wa { background: var(--accent); color: #090b0e; border-color: var(--accent); }
+      .btn-wa:hover { background: #34d399; }
+      input, select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+      .tag { font-family: Consolas, monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; }
+      .card h3 { margin: 6px 0 4px; font-size: 16px; color: #fff; }
+      .addr { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+      .tel-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; margin-bottom: 12px; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>CANAIS DE INDICAÇÃO &amp; DIVULGAÇÃO LOCAL · JOÃO PESSOA - PB</small>
+        <h1>Painel de Parcerias (25 Lojas de Celular + 25 Condomínios)</h1>
+      </div>
+      <div id="stats" style="font-family:Consolas,monospace;font-size:12px;color:#34d399;"></div>
+    </header>
+
+    <div class="container">
+      <div class="filters">
+        <button class="btn active" onclick="setType('Todos', this)">Todos (50)</button>
+        <button class="btn" onclick="setType('celular', this)">Lojas de Celular / Acessórios (25)</button>
+        <button class="btn" onclick="setType('condominio', this)">Condomínios &amp; Administradoras (25)</button>
+        <input id="search" placeholder="Buscar nome, bairro ou rua..." oninput="render()" style="flex:1;min-width:220px;" />
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <script>
+      const CONTACTS = [
+        // 25 Assistências Técnicas de Celular e Lojas de Acessórios
+        { id: 'c01', type: 'celular', name: 'iZone Solutions', neighborhood: 'Manaíra', address: 'Rua Manoel Arruda Cavalcante, 1179 - Manaíra', phone: '83993020508' },
+        { id: 'c02', type: 'celular', name: 'Mobile2You (Manaíra Shopping)', neighborhood: 'Manaíra', address: 'Av. Gov. Flávio Ribeiro Coutinho, 805 - Manaíra', phone: '83981559991' },
+        { id: 'c03', type: 'celular', name: 'Appli King Assistência Técnica', neighborhood: 'Manaíra', address: 'Rua Juvenal Mário da Silva, 1161 - Manaíra', phone: '83998373492' },
+        { id: 'c04', type: 'celular', name: 'Celular.com', neighborhood: 'Manaíra', address: 'Av. Gov. Flávio Ribeiro Coutinho, 550, Sala 210 - Manaíra', phone: '8332521125' },
+        { id: 'c05', type: 'celular', name: 'AppleTec Assistência', neighborhood: 'Manaíra', address: 'Av. Gen. Edson Ramalho, 1037 - Manaíra', phone: '8330216592' },
+        { id: 'c06', type: 'celular', name: 'Mundo do Smartphone', neighborhood: 'Manaíra', address: 'Manaíra Shopping - Av. Gov. Flávio Ribeiro Coutinho, 805', phone: '' },
+        { id: 'c07', type: 'celular', name: 'iPlace Manaíra Shopping', neighborhood: 'Manaíra', address: 'Manaíra Shopping, Sala T-001B - Manaíra', phone: '' },
+        { id: 'c08', type: 'celular', name: 'Samsung Experience / Autorizada', neighborhood: 'Manaíra', address: 'Av. Monteiro da Franca, 744 - Manaíra', phone: '8330344442' },
+        { id: 'c09', type: 'celular', name: 'Bessa Cell Assistência e Acessórios', neighborhood: 'Bessa', address: 'Av. Pres. Nilo Peçanha, 753, Sala 001 - Bessa', phone: '83988530083' },
+        { id: 'c10', type: 'celular', name: 'Conserta Smart João Pessoa', neighborhood: 'Estados / Torre', address: 'Av. Piauí, 333 - Estados (próximo à Torre)', phone: '83993155601' },
+        { id: 'c11', type: 'celular', name: 'Senhor Smart João Pessoa', neighborhood: 'Estados / Torre', address: 'Av. Maranhão, 739, Sala 103 - Estados', phone: '83996151956' },
+        { id: 'c12', type: 'celular', name: 'Willian Tech Celulares', neighborhood: 'Miramar', address: 'Rua José Liberato - Miramar', phone: '83987023220' },
+        { id: 'c13', type: 'celular', name: 'Tecnocell Celular', neighborhood: 'Miramar', address: 'Av. Senador Ruy Carneiro - Miramar', phone: '' },
+        { id: 'c14', type: 'celular', name: 'Eletro Cell', neighborhood: 'Tambaú', address: 'Av. Senador Ruy Carneiro - Tambaú / Miramar', phone: '' },
+        { id: 'c15', type: 'celular', name: 'Thiago Cell', neighborhood: 'Tambaú', address: 'Av. Izidro Gomes - Tambaú', phone: '' },
+        { id: 'c16', type: 'celular', name: '1001 Cell', neighborhood: 'Torre', address: 'Rua José Severino Massa Spinelli - Torre', phone: '' },
+        { id: 'c17', type: 'celular', name: 'Link Celulares', neighborhood: 'Estados / Torre', address: 'Av. Pres. Epitácio Pessoa, 753 - Estados', phone: '' },
+        { id: 'c18', type: 'celular', name: 'Tambiá Tech', neighborhood: 'Tambiá', address: 'Shopping Tambiá, Piso L1', phone: '' },
+        { id: 'c19', type: 'celular', name: 'MT Cell Acessórios', neighborhood: 'João Pessoa', address: 'João Pessoa - PB (Diretório Telepesquisa)', phone: '' },
+        { id: 'c20', type: 'celular', name: 'Resolvetech Assistência', neighborhood: 'João Pessoa', address: 'Centros comerciais de João Pessoa - PB', phone: '' },
+        { id: 'c21', type: 'celular', name: 'Conserta Smart Bancários', neighborhood: 'Bancários', address: 'Bancários, João Pessoa - PB', phone: '' },
+        { id: 'c22', type: 'celular', name: 'Tulio Cell Assistência Técnica', neighborhood: 'Mangabeira', address: 'Rua Josefa Taveira, Loja 45 - Mangabeira', phone: '' },
+        { id: 'c23', type: 'celular', name: 'Quiosque Acessórios Mag Shopping', neighborhood: 'Manaíra', address: 'Av. Gov. Flávio Ribeiro Coutinho, 115 - Manaíra', phone: '' },
+        { id: 'c24', type: 'celular', name: 'Loja Acessórios Av. Ruy Carneiro', neighborhood: 'Miramar', address: 'Av. Senador Ruy Carneiro - Miramar / Tambaú', phone: '' },
+        { id: 'c25', type: 'celular', name: 'Loja Acessórios Av. Epitácio Pessoa', neighborhood: 'Torre', address: 'Av. Pres. Epitácio Pessoa - Torre / Miramar', phone: '' },
+
+        // 25 Condomínios Residenciais, Empresariais e Administradoras próximos ao Miramar
+        { id: 'd01', type: 'condominio', name: 'Condomínio Edifício Residencial Miramar', neighborhood: 'Miramar', address: 'Rua Dr. Eliseu Lira, 25 - Miramar', phone: '' },
+        { id: 'd02', type: 'condominio', name: 'Edifício Miramar Park', neighborhood: 'Miramar', address: 'Rua Carlos de Barros - Miramar', phone: '' },
+        { id: 'd03', type: 'condominio', name: 'Condomínio Edifício Maison Miramar', neighborhood: 'Miramar', address: 'Rua Marieta Steimbach Silva - Miramar', phone: '' },
+        { id: 'd04', type: 'condominio', name: 'Edifício Panorâmico Miramar', neighborhood: 'Miramar', address: 'Rua Marieta Steimbach Silva - Miramar', phone: '' },
+        { id: 'd05', type: 'condominio', name: 'Residencial Miramax', neighborhood: 'Miramar', address: 'Rua Manoel Gualberto - Miramar', phone: '' },
+        { id: 'd06', type: 'condominio', name: 'Eco Business Center (Empresarial)', neighborhood: 'Miramar', address: 'Rua Antônio Rabelo Júnior, 161 - Miramar', phone: '8331423699' },
+        { id: 'd07', type: 'condominio', name: 'Eco Medical Center (Saúde)', neighborhood: 'Miramar', address: 'Rua Antônio Rabelo Júnior, 170 - Miramar', phone: '8330228100' },
+        { id: 'd08', type: 'condominio', name: 'Eco Pulse Miramar', neighborhood: 'Miramar', address: 'Rua Antônio Rabelo Júnior - Miramar', phone: '' },
+        { id: 'd09', type: 'condominio', name: 'Mirante Ruy Carneiro', neighborhood: 'Miramar', address: 'Av. Senador Ruy Carneiro - Miramar / Brisamar', phone: '' },
+        { id: 'd10', type: 'condominio', name: 'Residencial Icaraí', neighborhood: 'Miramar', address: 'Região Rua Antônio Rabelo Júnior - Miramar', phone: '' },
+        { id: 'd11', type: 'condominio', name: 'Condomínio Tambaú Home Service', neighborhood: 'Tambaú', address: 'Rua N. Sra. dos Navegantes, 188 - Tambaú', phone: '' },
+        { id: 'd12', type: 'condominio', name: 'Acqua Tambaú', neighborhood: 'Tambaú', address: 'Av. Antônio Lira, 356 - Tambaú', phone: '' },
+        { id: 'd13', type: 'condominio', name: 'Atlântico Tambaú Home Service', neighborhood: 'Tambaú', address: 'Av. Antônio Lira, 5 - Tambaú', phone: '' },
+        { id: 'd14', type: 'condominio', name: 'Condomínio Residencial Tambaú', neighborhood: 'Manaíra', address: 'Rua Silvino Chaves, 25 - Manaíra', phone: '' },
+        { id: 'd15', type: 'condominio', name: 'Condomínio Comercial Empresarial Tambaú', neighborhood: 'Manaíra', address: 'Rua Bezerra Reis - Manaíra', phone: '' },
+        { id: 'd16', type: 'condominio', name: 'Condomínio Edifício Alamanda', neighborhood: 'Manaíra', address: 'Rua Silvino Chaves, 1061 - Manaíra', phone: '' },
+        { id: 'd17', type: 'condominio', name: 'Condomínio Edifício Guarujá', neighborhood: 'Manaíra', address: 'Av. Guarabira, 806 - Manaíra', phone: '' },
+        { id: 'd18', type: 'condominio', name: 'Condomínio Manaíra', neighborhood: 'Manaíra', address: 'Rua Manoel Arruda Cavalcanti - Manaíra', phone: '' },
+        { id: 'd19', type: 'condominio', name: 'Condomínio Tambaú Flat Service', neighborhood: 'Cabo Branco', address: 'Av. Pres. Epitácio Pessoa - Cabo Branco', phone: '' },
+        { id: 'd20', type: 'condominio', name: 'Edifício Residencial Altiplano', neighborhood: 'Altiplano', address: 'Rua Artur Enedino dos Anjos - Altiplano', phone: '' },
+        { id: 'd21', type: 'condominio', name: 'Condomínio Altiplano Prime I Residence', neighborhood: 'Altiplano', address: 'Rua Severino Ennes de Atayde - Altiplano', phone: '' },
+        { id: 'd22', type: 'condominio', name: 'Mond Administradora de Condomínios', neighborhood: 'Manaíra', address: 'Av. João Maurício, 1675, Sala 402 - Manaíra', phone: '83993909951' },
+        { id: 'd23', type: 'condominio', name: 'Nova Gestão Imobiliária / Condominial', neighborhood: 'Miramar', address: 'Eco Business Center, Sala 1711 - Miramar', phone: '8331423699' },
+        { id: 'd24', type: 'condominio', name: 'BRCondos João Pessoa', neighborhood: 'Expedicionários', address: 'Av. Gov. Argemiro de Figueiredo, 2957 - Expedicionários', phone: '83920006750' },
+        { id: 'd25', type: 'condominio', name: 'Macêdo Administradora de Condomínios', neighborhood: 'Bessa / Oceania', address: 'Rua Oceano Ártico, 78 - Jardim Oceania', phone: '8330342512' }
+      ];
+
+      const KEY = 'delaware_parcerias_v1';
+      let saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      let currentType = 'Todos';
+
+      function getScript(item) {
+        if (item.type === 'celular') {
+          return `Olá, pessoal da ${item.name}! Aqui é da Delaware Informática (base aqui no Miramar, João Pessoa).\n\nComo vocês são referência em celulares e muitas vezes o cliente pergunta sobre manutenção avançada de notebook ou PC (limpeza térmica, formatação, upgrade de SSD/RAM, montagem), quero propor uma parceria simples: vocês indicam para nós e pagamos *10% a 15% de comissão* por cada serviço fechado (via Pix na entrega).\n\nFaz sentido fecharmos essa troca de indicações?`;
+        }
+        return `Olá! Aqui é da Delaware Informática, assistência técnica especializada em computadores e notebooks com base aqui no Miramar (Rua Dr. Agrícola Montenegro).\n\nGostaria de verificar com a administração/síndico do ${item.name} a possibilidade de divulgar nosso cartão digital no grupo ou mural dos moradores/condôminos — oferecemos atendimento rápido no mesmo dia e entrega/retirada agendada no Miramar sem taxa. Posso enviar a arte?`;
+      }
+
+      function setType(t, btn) {
+        currentType = t;
+        document.querySelectorAll('.filters .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      }
+
+      function updatePhone(id, val) {
+        saved[id] = { ...(saved[id] || {}), phone: val };
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      }
+
+      function toggleDone(id) {
+        saved[id] = { ...(saved[id] || {}), done: !saved[id]?.done };
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        render();
+      }
+
+      function copyScript(id) {
+        const item = CONTACTS.find(c => c.id === id);
+        navigator.clipboard.writeText(getScript(item));
+      }
+
+      function render() {
+        const q = document.getElementById('search').value.trim().toLowerCase();
+        const filtered = CONTACTS.filter(c => {
+          if (currentType !== 'Todos' && c.type !== currentType) return false;
+          if (q && !c.name.toLowerCase().includes(q) && !c.neighborhood.toLowerCase().includes(q) && !c.address.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const doneCount = CONTACTS.filter(c => saved[c.id]?.done).length;
+        document.getElementById('stats').textContent = `CONTATADOS: ${doneCount} / ${CONTACTS.length}`;
+
+        document.getElementById('grid').innerHTML = filtered.map(c => {
+          const phone = saved[c.id]?.phone ?? c.phone;
+          const digits = (phone || '').replace(/\D/g, '');
+          const waUrl = digits ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}?text=${encodeURIComponent(getScript(c))}` : '';
+          const isDone = !!saved[c.id]?.done;
+
+          return `
+            <article class="card">
+              <div>
+                <span class="tag">${c.type === 'celular' ? 'PARCERIA CELULAR (10-15% COMISSÃO)' : 'CONDOMÍNIO / ADMINISTRAÇÃO'} · ${c.neighborhood}</span>
+                <h3>${c.name}</h3>
+                <div class="addr">${c.address}</div>
+                <div class="tel-row">
+                  <span>Tel/WA:</span>
+                  <input value="${phone}" placeholder="Adicionar telefone..." onchange="updatePhone('${c.id}', this.value)" style="width:170px;padding:4px 8px;font-family:Consolas,monospace;" />
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn ${isDone ? 'active' : ''}" onclick="toggleDone('${c.id}')">${isDone ? '✓ Contatado' : 'Marcar contatado'}</button>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn" onclick="copyScript('${c.id}')">Copiar Script</button>
+                  ${waUrl ? `<a class="btn btn-wa" target="_blank" rel="noopener noreferrer" href="${waUrl}">WhatsApp</a>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      render();
+    </script>
+  </body>
+</html>

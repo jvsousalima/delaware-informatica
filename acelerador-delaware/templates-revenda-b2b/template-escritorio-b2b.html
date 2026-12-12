@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assessoria Empresarial em João Pessoa - PB | Atendimento Direto</title>
+  <meta name="description" content="Assessoria contábil, jurídica ou imobiliária em João Pessoa - PB. Simule seu diagnóstico e fale direto com o especialista." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      background-color: #090a0d;
+      color: #f4f1ea;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-display { font-family: "Playfair Display", Georgia, serif; }
+    .diag-btn {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #111318;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+      cursor: pointer;
+    }
+    .diag-btn:hover { border-color: rgba(201, 162, 93, 0.55); }
+    .diag-btn.active {
+      border-color: #c9a25d;
+      background: rgba(201, 162, 93, 0.14);
+    }
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-amber-300/20 selection:text-amber-200">
+
+  <div id="customizerBar" class="border-b border-[#c9a25d]/30 bg-[#12141a] px-4 py-2.5 text-xs text-stone-200">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-[#c9a25d]">Editor Rápido B2B:</span>
+        <input id="edNome" type="text" placeholder="Nome do Escritório" class="border border-white/15 bg-[#090a0d] px-2.5 py-1 text-xs text-white" />
+        <input id="edBairro" type="text" placeholder="Bairro" class="w-32 border border-white/15 bg-[#090a0d] px-2.5 py-1 text-xs text-white" />
+        <select id="edSubnicho" class="border border-white/15 bg-[#090a0d] px-2 py-1 text-xs text-white">
+          <option value="contabilidade">Contabilidade</option>
+          <option value="advocacia">Advocacia</option>
+          <option value="imobiliaria">Imobiliária</option>
+        </select>
+        <input id="edTel" type="text" placeholder="(83) 99999-9999" class="w-32 border border-white/15 bg-[#090a0d] px-2.5 py-1 text-xs text-white" />
+        <button type="button" onclick="applyFromBar()" class="bg-[#c9a25d] px-3 py-1 font-semibold text-stone-950 hover:bg-[#d8b473]">Aplicar</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="copyShareUrl(this)" class="border border-white/20 px-2.5 py-1 text-stone-200 hover:border-[#c9a25d]">Copiar Link do Cliente</button>
+        <button type="button" onclick="document.getElementById('customizerBar').style.display='none'" class="px-1.5 text-stone-400 hover:text-white">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090a0d]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
+      <a href="#topo" class="flex min-w-0 items-center gap-2.5">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center border border-[#c9a25d]/50 text-[#c9a25d]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span id="hdrNome" class="block truncate text-sm font-semibold tracking-wide text-[#f4f1ea]">LH Contabilidade &amp; Consultoria</span>
+          <span id="hdrSub" class="block truncate text-xs text-stone-400">Cabo Branco — João Pessoa, PB</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm text-stone-300 md:flex" aria-label="Navegação">
+        <a href="#diagnostico" class="transition-colors hover:text-[#f4f1ea]">Diagnóstico</a>
+        <a href="#atuacao" class="transition-colors hover:text-[#f4f1ea]">Especialidades</a>
+        <a href="#comparativo" class="transition-colors hover:text-[#f4f1ea]">Diferencial</a>
+        <a href="#contato" class="transition-colors hover:text-[#f4f1ea]">Localização</a>
+      </nav>
+
+      <a id="hdrWa" href="#" target="_blank" rel="noopener noreferrer"
+         class="inline-flex shrink-0 items-center gap-2 border border-[#c9a25d] bg-[#c9a25d] px-3.5 py-2 text-xs font-semibold text-stone-950 transition hover:bg-[#d8b473] sm:px-4 sm:text-sm">
+        Falar com Sócio
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="relative overflow-hidden">
+      <img id="heroBgImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="" aria-hidden="true"
+           class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" onerror="this.style.opacity='0'" />
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 20%, rgba(201,162,93,0.16), transparent 45%), linear-gradient(110deg, rgba(9,10,13,0.95) 38%, rgba(9,10,13,0.75) 75%, rgba(9,10,13,0.94) 100%);" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-8 sm:pt-16">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-7">
+          <p id="heroEyebrow" class="mb-4 text-xs font-medium tracking-[0.18em] text-[#c9a25d] uppercase">
+            Contabilidade Estratégica em João Pessoa - PB
+          </p>
+          <h1 id="heroTitle" class="font-serif-display text-4xl leading-[1.1] font-semibold tracking-tight text-[#f4f1ea] sm:text-5xl lg:text-6xl">
+            Menos impostos dentro da lei e controle real do seu negócio.
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-stone-300 sm:text-lg">
+            Chega de guias enviadas em cima da hora e falta de resposta. Atendimento consultivo direto em João Pessoa para empresários, clínicas e prestadores de serviço.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#diagnostico"
+               class="inline-flex items-center gap-2 bg-[#c9a25d] px-6 py-3.5 text-sm font-semibold text-stone-950 transition hover:bg-[#d8b473]">
+              Fazer Diagnóstico Empresarial
+            </a>
+            <a href="#atuacao"
+               class="inline-flex items-center border border-white/20 bg-[#111318]/80 px-6 py-3.5 text-sm font-medium text-stone-200 transition hover:border-white/40">
+              Ver Áreas de Atuação
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden border border-white/15 bg-[#111318]">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-stone-900">
+              <img id="heroMainImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Assessoria corporativa" class="h-full w-full object-cover" onerror="this.style.opacity='0.15'" />
+            </div>
+            <div class="flex items-center justify-between border-t border-white/10 px-4 py-2.5 text-xs">
+              <span id="heroImgCaption" class="font-semibold text-[#c9a25d]">Atendimento Consultivo Direto</span>
+              <span class="text-stone-400">João Pessoa - PB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 grid border-y border-white/10 bg-[#090a0d]/85 sm:grid-cols-3">
+        <div class="border-b border-white/10 py-5 sm:border-r sm:border-b-0 sm:px-6">
+          <span class="block text-xs text-stone-400">Registro Profissional</span>
+          <span id="stripReg" class="mt-1 block text-sm font-medium text-[#f4f1ea]">CRC-PB Regular &amp; Ativo</span>
+        </div>
+        <div class="border-b border-white/10 py-5 sm:border-r sm:border-b-0 sm:px-6">
+          <span class="block text-xs text-stone-400">Atendimento</span>
+          <span id="stripLocal" class="mt-1 block text-sm font-medium text-[#f4f1ea]">Presencial em Cabo Branco e Digital</span>
+        </div>
+        <div class="py-5 sm:px-6">
+          <span class="block text-xs text-stone-400">Canal Direto</span>
+          <span id="stripTel" class="mt-1 block text-sm font-medium text-[#c9a25d]">WhatsApp (83) 98666-1991</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="diagnostico" class="border-t border-white/10 bg-[#111318] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <h2 class="font-serif-display text-3xl font-semibold text-[#f4f1ea] sm:text-4xl">Diagnóstico Rápido em 2 Passos</h2>
+        <p class="mt-2 max-w-2xl text-sm text-stone-400 sm:text-base">
+          Selecione seu objetivo e perfil para receber a recomendação imediata e abrir o atendimento com contexto no WhatsApp.
+        </p>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12">
+          <div class="space-y-6 lg:col-span-7">
+            <div>
+              <p class="mb-3 text-xs font-semibold tracking-wider text-[#c9a25d] uppercase">1. Qual é a sua prioridade hoje?</p>
+              <div id="diagGoals" class="grid gap-3 sm:grid-cols-2"></div>
+            </div>
+            <div>
+              <p class="mb-3 text-xs font-semibold tracking-wider text-[#c9a25d] uppercase">2. Qual é o seu perfil / porte?</p>
+              <div id="diagProfiles" class="grid gap-3 sm:grid-cols-3"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="border border-[#c9a25d]/40 bg-[#090a0d] p-6">
+              <span class="text-[11px] font-semibold tracking-wider text-[#c9a25d] uppercase">Recomendação do Especialista</span>
+              <h3 id="diagOutTitle" class="mt-2 font-serif-display text-2xl font-semibold text-white"></h3>
+              <p id="diagOutText" class="mt-2 text-sm leading-relaxed text-stone-300"></p>
+              <a id="diagWa" href="#" target="_blank" rel="noopener noreferrer"
+                 class="mt-6 flex w-full items-center justify-center bg-[#c9a25d] px-5 py-3.5 text-sm font-semibold text-stone-950 transition hover:bg-[#d8b473]">
+                Enviar Diagnóstico no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atuacao" class="border-t border-white/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <h2 class="font-serif-display text-3xl font-semibold text-[#f4f1ea] sm:text-4xl">Áreas de Atuação</h2>
+        <p class="mt-2 max-w-xl text-sm text-stone-400 sm:text-base">Estrutura dedicada para decisões seguras sem ruído operacional.</p>
+        <div id="areasGrid" class="mt-10 grid border-t border-l border-white/10 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <section id="comparativo" class="border-t border-white/10 bg-[#111318] py-16 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h2 class="font-serif-display text-3xl font-semibold text-[#f4f1ea]">Por que mudar para nossa gestão</h2>
+          <div class="mt-6 divide-y divide-white/10 border border-white/10 bg-[#090a0d]">
+            <div class="grid grid-cols-2 gap-4 p-4 text-xs font-semibold uppercase text-stone-400">
+              <span>Modelo Tradicional</span>
+              <span class="text-[#c9a25d]">Nossa Assessoria</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 p-4 text-sm">
+              <span class="text-stone-400">Respostas demoradas e burocráticas</span>
+              <span class="font-medium text-white">Canal direto com especialista</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 p-4 text-sm">
+              <span class="text-stone-400">Guias e alertas em cima do prazo</span>
+              <span class="font-medium text-white">Calendário preventivo organizado</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 p-4 text-sm">
+              <span class="text-stone-400">Falta de revisão de enquadramento</span>
+              <span class="font-medium text-white">Análise periódica para proteger caixa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <h3 class="text-xs font-semibold tracking-wider text-[#c9a25d] uppercase">Dúvidas Comuns</h3>
+          <div class="mt-6 divide-y divide-white/10 border-y border-white/10">
+            <details class="py-4" open>
+              <summary class="flex items-center justify-between text-sm font-semibold text-white">
+                <span>Consigo fazer a primeira reunião por vídeo ou presencial?</span>
+                <span class="text-[#c9a25d]">+</span>
+              </summary>
+              <p class="mt-2 text-sm text-stone-300">Sim. Atendemos presencialmente em João Pessoa e também via chamada de vídeo para agilizar sua rotina.</p>
+            </details>
+            <details class="py-4">
+              <summary class="flex items-center justify-between text-sm font-semibold text-white">
+                <span>Como funciona a migração ou início do atendimento?</span>
+                <span class="text-[#c9a25d]">+</span>
+              </summary>
+              <p class="mt-2 text-sm text-stone-300">Nossa equipe cuida da checagem documental de transição sem interromper o faturamento ou operação da empresa.</p>
+            </details>
+            <details class="py-4">
+              <summary class="flex items-center justify-between text-sm font-semibold text-white">
+                <span>Há transparência prévia sobre honorários?</span>
+                <span class="text-[#c9a25d]">+</span>
+              </summary>
+              <p class="mt-2 text-sm text-stone-300">Todo escopo e investimento são apresentados em proposta formal antes de qualquer assinatura.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="border-t border-white/10 py-16">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <h2 id="mapTitle" class="font-serif-display text-3xl font-semibold text-[#f4f1ea]">Sede em Cabo Branco</h2>
+          <p id="mapDesc" class="mt-2 text-sm text-stone-300">
+            Atendimento empresarial em Cabo Branco e toda João Pessoa - PB. Agende uma reunião inicial pelo WhatsApp.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center bg-[#c9a25d] px-5 py-3 text-sm font-semibold text-stone-950 hover:bg-[#d8b473]">
+              Chamar no WhatsApp
+            </a>
+            <a id="mapLink" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center border border-white/20 px-5 py-3 text-sm font-medium text-stone-200 hover:border-white/40">
+              Ver no Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden border border-white/10 bg-[#111318]">
+            <iframe id="gmapFrame" title="Mapa do Escritório" class="h-64 w-full border-0" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-7 text-center text-xs text-stone-500">
+    <p id="ftrCopy">LH Contabilidade &amp; Consultoria — Cabo Branco, João Pessoa - PB.</p>
+  </footer>
+
+  <script>
+    const PROFILES = ["MEI / Profissional Liberal", "PME / Simples Nacional", "Empresário / Lucro Presumido"];
+    const B2B_DATA = {
+      contabilidade: {
+        eyebrow: "Contabilidade Estratégica em João Pessoa - PB",
+        reg: "CRC-PB Regular & Ativo",
+        heroImg: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+        heroImgCaption: "Planejamento Contábil & Tributário",
+        heroTitle: "Menos impostos dentro da lei e controle real do seu negócio.",
+        goals: [
+          { id: "impostos", title: "Reduzir Impostos / Fator R", outTitle: "Planejamento Tributário & Revisão Fiscal", outText: "Analisamos seu CNAE, pró-labore e regime atual (Simples vs Presumido) para evitar pagamento indevido de tributos." },
+          { id: "abrir", title: "Abrir Empresa / Migrar MEI", outTitle: "Abertura Expressa & Enquadramento Seguro", outText: "Cuidamos de junta comercial, alvará e enquadramento correto sem dor de cabeça burocrática." },
+          { id: "trocar", title: "Trocar de Contador", outTitle: "Transição Contábil Assistida sem Paradas", outText: "Assumimos toda a conferência de balancetes e obrigações acessórias junto à contabilidade anterior." },
+          { id: "bpo", title: "Gestão Mensal & Folha", outTitle: "Assessoria Contábil, Fiscal e DP Completa", outText: "Envio antecipado de guias, eSocial em dia e atendimento direto com contador dedicado." }
+        ],
+        areas: [
+          { num: "01 / TRIBUTÁRIO", title: "Economia Tributária & Fator R", desc: "Revisão contínua de regime fiscal para médicos, dentistas, prestadores de serviço e comércios." },
+          { num: "02 / SOCIETÁRIO", title: "Abertura e Alteração de CNPJ", desc: "Constituição ágil em João Pessoa, regularização de alvarás e desenquadramento seguro de MEI." },
+          { num: "03 / TRABALHISTA", title: "Folha de Pagamento & eSocial", desc: "Cálculo de folha, férias, admissões e cumprimento rigoroso de prazos trabalhistas." },
+          { num: "04 / GESTÃO", title: "Balanços & Apoio ao Empresário", desc: "Relatórios claros para distribuição de lucros isenta e tomada de decisão financeira." }
+        ]
+      },
+      advocacia: {
+        eyebrow: "Advocacia Especializada em João Pessoa - PB",
+        reg: "OAB-PB Ativa & Regular",
+        heroImg: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+        heroImgCaption: "Assessoria & Contencioso Jurídico",
+        heroTitle: "Defesa técnica firme, estratégia processual e transparência em cada etapa.",
+        goals: [
+          { id: "contrato", title: "Contratos & Preventivo B2B", outTitle: "Blindagem Contratual Empresarial", outText: "Elaboração e revisão de contratos comerciais, prestação de serviços e prevenção de passivo trabalhista." },
+          { id: "civel", title: "Ação Cível / Indenizatória", outTitle: "Estratégia Cível & Tutelas Rápidas", outText: "Análise documental imediata das provas disponíveis e definição de estratégia judicial ou extrajudicial." },
+          { id: "familia", title: "Inventário & Patrimônio", outTitle: "Regularização Patrimonial & Sucessória", outText: "Condução célere de inventários em cartório ou judiciais, partilhas e proteção de bens." },
+          { id: "trabalhista", title: "Direito Trabalhista", outTitle: "Consultoria & Contencioso Trabalhista", outText: "Defesa técnica estratégica e auditoria preventiva para empresas e executivos." }
+        ],
+        areas: [
+          { num: "01 / EMPRESARIAL", title: "Assessoria Jurídica para Empresas", desc: "Blindagem contratual, cobrança extrajudicial e prevenção de riscos operacionais." },
+          { num: "02 / CÍVEL", title: "Contratos, Consumidor & Indenizações", desc: "Atuação rápida em demandas cíveis complexas e tutela de direitos." },
+          { num: "03 / PATRIMONIAL", title: "Inventários & Planejamento Familiar", desc: "Condução estruturada de sucessões em João Pessoa sem desgaste familiar." },
+          { num: "04 / TRABALHISTA", title: "Defesa & Consultoria Trabalhista", desc: "Representação técnica em audiências e adequação de rotinas internas." }
+        ]
+      },
+      imobiliaria: {
+        eyebrow: "Negócios Imobiliários em João Pessoa - PB",
+        reg: "CRECI-PB Regularizado",
+        heroImg: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80",
+        heroImgCaption: "Curadoria Imobiliária em João Pessoa",
+        heroTitle: "Compra, venda e locação em João Pessoa com segurança jurídica total.",
+        goals: [
+          { id: "comprar", title: "Comprar Imóvel / Investir", outTitle: "Curadoria de Imóveis & Rentabilidade", outText: "Selecionamos unidades compatíveis com seu perfil nos bairros mais valorizados de João Pessoa com análise documental completa." },
+          { id: "alugar", title: "Locação Residencial / Comercial", outTitle: "Locação Ágil & Administração Segura", outText: "Vistoria detalhada, contrato blindado e agilidade na entrega das chaves." },
+          { id: "vender", title: "Avaliar & Vender Meu Imóvel", outTitle: "Avaliação Real de Mercado & Divulgação", outText: "Precificação baseada em transações reais do bairro e apresentação qualificada para compradores filtrados." },
+          { id: "doc", title: "Regularização / Financiamento", outTitle: "Despachante & Aprovação Bancária", outText: "Acompanhamento de certidões, matrícula e aprovação de crédito junto aos bancos." }
+        ],
+        areas: [
+          { num: "01 / CURADORIA", title: "Imóveis Selecionados em João Pessoa", desc: "Foco em orla e bairros nobres (Cabo Branco, Tambaú, Manaíra, Miramar, Bessa e Altiplano)." },
+          { num: "02 / JURÍDICO", title: "Due Diligence de Matrícula", desc: "Verificação prévia de ônus, certidões e inventários antes de assinar qualquer sinal." },
+          { num: "03 / LOCAÇÃO", title: "Administração de Carteira", desc: "Gestão completa de aluguéis com garantia locatícia e vistoria fotográfica." },
+          { num: "04 / CRÉDITO", title: "Assessoria de Financiamento", desc: "Condução completa da documentação bancária e registro em cartório." }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const cfg = {
+      nome: params.get("nome") || "LH Contabilidade & Consultoria",
+      bairro: params.get("bairro") || "Cabo Branco",
+      tel: params.get("tel") || "(83) 98666-1991",
+      wa: (params.get("wa") || params.get("tel") || "5583986661991").replace(/\D/g, ""),
+      subnicho: B2B_DATA[params.get("subnicho")] ? params.get("subnicho") : inferB2B(params.get("nicho") || "")
+    };
+    if (cfg.wa && !cfg.wa.startsWith("55")) cfg.wa = "55" + cfg.wa;
+    if (params.get("preview") === "1") {
+      document.getElementById("customizerBar").style.display = "none";
+    }
+
+    let diag = { goalIdx: 0, prof: PROFILES[1] };
+
+    function inferB2B(str) {
+      const s = str.toLowerCase();
+      if (s.includes("adv") || s.includes("jur")) return "advocacia";
+      if (s.includes("imob") || s.includes("corr") || s.includes("cond")) return "imobiliaria";
+      return "contabilidade";
+    }
+
+    function applyConfig() {
+      const d = B2B_DATA[cfg.subnicho] || B2B_DATA.contabilidade;
+      document.title = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB`;
+      document.getElementById("hdrNome").textContent = cfg.nome;
+      document.getElementById("hdrSub").textContent = `${cfg.bairro} — João Pessoa, PB`;
+      document.getElementById("heroEyebrow").textContent = d.eyebrow;
+      document.getElementById("heroTitle").textContent = d.heroTitle;
+      document.getElementById("heroBgImg").src = d.heroImg;
+      document.getElementById("heroMainImg").src = d.heroImg;
+      document.getElementById("heroMainImg").alt = `${cfg.nome} em ${cfg.bairro}`;
+      document.getElementById("heroImgCaption").textContent = d.heroImgCaption;
+      document.getElementById("stripReg").textContent = d.reg;
+      document.getElementById("stripLocal").textContent = `Presencial em ${cfg.bairro} e Digital`;
+      document.getElementById("stripTel").textContent = `WhatsApp ${cfg.tel}`;
+      document.getElementById("mapTitle").textContent = `Sede em ${cfg.bairro}`;
+      document.getElementById("mapDesc").textContent = `Atendimento empresarial em ${cfg.bairro} e toda João Pessoa - PB. Agende uma reunião inicial pelo WhatsApp.`;
+      document.getElementById("ftrCopy").textContent = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB.`;
+
+      const qMap = encodeURIComponent(`${cfg.nome} ${cfg.bairro} Joao Pessoa PB`);
+      document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(cfg.bairro + ", Joao Pessoa PB")}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${qMap}`;
+
+      const directWa = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Olá! Vi o site da ${cfg.nome} e gostaria de agendar uma reunião inicial.`)}`;
+      document.getElementById("hdrWa").href = directWa;
+      document.getElementById("footerWa").href = directWa;
+
+      document.getElementById("edNome").value = cfg.nome;
+      document.getElementById("edBairro").value = cfg.bairro;
+      document.getElementById("edSubnicho").value = cfg.subnicho;
+      document.getElementById("edTel").value = cfg.tel;
+
+      document.getElementById("areasGrid").innerHTML = d.areas.map(a => `
+        <article class="border-r border-b border-white/10 p-7">
+          <span class="font-mono text-xs text-[#c9a25d]">${a.num}</span>
+          <h3 class="mt-2.5 text-xl font-semibold text-[#f4f1ea]">${a.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-stone-300">${a.desc}</p>
+        </article>
+      `).join("");
+
+      renderDiag();
+    }
+
+    function renderDiag() {
+      const d = B2B_DATA[cfg.subnicho] || B2B_DATA.contabilidade;
+      if (diag.goalIdx >= d.goals.length) diag.goalIdx = 0;
+
+      document.getElementById("diagGoals").innerHTML = d.goals.map((g, idx) => `
+        <button type="button" onclick="diag.goalIdx=${idx};renderDiag()"
+          class="diag-btn p-4 text-left ${diag.goalIdx === idx ? 'active' : ''}">
+          <span class="block text-sm font-semibold text-white">${g.title}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("diagProfiles").innerHTML = PROFILES.map(p => `
+        <button type="button" onclick="diag.prof='${p}';renderDiag()"
+          class="diag-btn p-3 text-left text-xs font-semibold text-white ${diag.prof === p ? 'active' : ''}">
+          ${p}
+        </button>
+      `).join("");
+
+      const g = d.goals[diag.goalIdx];
+      document.getElementById("diagOutTitle").textContent = g.outTitle;
+      document.getElementById("diagOutText").textContent = g.outText;
+
+      const msg = `Olá, equipe da ${cfg.nome}! Fiz o diagnóstico no site:\n• Objetivo: ${g.title}\n• Perfil: ${diag.prof}\nGostaria de conversar com um especialista.`;
+      document.getElementById("diagWa").href = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function applyFromBar() {
+      cfg.nome = document.getElementById("edNome").value.trim() || cfg.nome;
+      cfg.bairro = document.getElementById("edBairro").value.trim() || cfg.bairro;
+      cfg.subnicho = document.getElementById("edSubnicho").value;
+      const tel = document.getElementById("edTel").value.trim();
+      if (tel) {
+        cfg.tel = tel;
+        let digits = tel.replace(/\D/g, "");
+        if (!digits.startsWith("55")) digits = "55" + digits;
+        cfg.wa = digits;
+      }
+      applyConfig();
+    }
+
+    async function copyShareUrl(btn) {
+      const u = new URL(window.location.href.split("?")[0]);
+      u.searchParams.set("nome", cfg.nome);
+      u.searchParams.set("bairro", cfg.bairro);
+      u.searchParams.set("subnicho", cfg.subnicho);
+      u.searchParams.set("tel", cfg.tel);
+      u.searchParams.set("wa", cfg.wa);
+      u.searchParams.set("preview", "1");
+      try {
+        await navigator.clipboard.writeText(u.toString());
+        const o = btn.textContent;
+        btn.textContent = "Link Copiado!";
+        setTimeout(() => { btn.textContent = o; }, 1400);
+      } catch {}
+    }
+
+    applyConfig();
+  </script>
+</body>
+</html>

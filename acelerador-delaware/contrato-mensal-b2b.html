@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrato de Prestação de Serviços de TI B2B — Delaware Informática</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #0f172a;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      background: var(--bg);
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+    .toolbar-info {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .toolbar-info strong {
+      color: #38bdf8;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .sheet {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 16mm 18mm;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      border-radius: 4px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .doc-meta strong {
+      color: var(--ink);
+      display: block;
+      font-size: 12.5px;
+    }
+    .contract-title {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 14px 0 16px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .party-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .party-box h2 {
+      margin: 0 0 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .field-row {
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .field-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .editable {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 1px dashed #94a3b8;
+      padding: 0 4px;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+    }
+    .editable:focus {
+      background: #e0f2fe;
+      border-bottom: 1px solid var(--accent);
+    }
+    .calc-box {
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid #7dd3fc;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .calc-result {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0c4a6e;
+      padding: 5px 0;
+    }
+    .clause {
+      margin-bottom: 11px;
+      text-align: justify;
+    }
+    .clause h3 {
+      margin: 0 0 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .clause p, .clause ul {
+      margin: 0 0 5px;
+    }
+    .clause ul {
+      padding-left: 18px;
+    }
+    .signatures {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      page-break-inside: avoid;
+    }
+    .sig-line {
+      border-top: 1px solid var(--ink);
+      padding-top: 6px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .sig-line strong {
+      display: block;
+      font-size: 12px;
+    }
+    .city-date {
+      text-align: right;
+      margin-top: 18px;
+      font-size: 12.5px;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        min-height: auto;
+      }
+      .editable {
+        background: transparent;
+        border-bottom: 1px solid #cbd5e1;
+      }
+      .calc-box {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+      }
+      .calc-field input, .calc-field select {
+        border: 0;
+        background: transparent;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <strong>Contrato B2B Delaware Informática:</strong> clique nos campos sublinhados para preencher os dados do cliente e use <strong>Imprimir / Salvar PDF</strong>.
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-secondary" type="button" onclick="resetarCampos()">Limpar Campos</button>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div class="brand">
+        <h1>Delaware Informática</h1>
+        <p>Manutenção Preventiva, Corretiva &amp; Suporte de TI Corporativo</p>
+        <p>Miramar, João Pessoa - PB | WhatsApp: (83) 98786-5353</p>
+      </div>
+      <div class="doc-meta">
+        <strong>CONTRATO Nº <span class="editable" contenteditable="true" id="numContrato">2026/001</span></strong>
+        <span>Atendimento Presencial &amp; Remoto</span><br />
+        <span>João Pessoa e Região Metropolitana</span>
+      </div>
+    </header>
+
+    <div class="contract-title">
+      Contrato de Prestação de Serviços de Suporte e Manutenção de TI (Mensal)
+    </div>
+
+    <section class="parties-grid">
+      <div class="party-box">
+        <h2>Contratada</h2>
+        <div class="field-row"><span class="field-label">Razão / Nome Fantasia:</span> Delaware Informática</div>
+        <div class="field-row"><span class="field-label">CPF / CNPJ:</span> <span class="editable" contenteditable="true" data-key="cnpj_contratada">Informe CPF ou CNPJ</span></div>
+        <div class="field-row"><span class="field-label">Base Operacional:</span> Miramar, João Pessoa - PB</div>
+        <div class="field-row"><span class="field-label">WhatsApp / Contato:</span> (83) 98786-5353</div>
+        <div class="field-row"><span class="field-label">Responsável Técnico:</span> <span class="editable" contenteditable="true" data-key="resp_contratada">J. Vara / Técnico Responsável</span></div>
+      </div>
+
+      <div class="party-box">
+        <h2>Contratante</h2>
+        <div class="field-row"><span class="field-label">Razão Social / Empresa:</span> <span class="editable" contenteditable="true" data-key="nome_empresa">Nome da Empresa Contratante</span></div>
+        <div class="field-row"><span class="field-label">CNPJ:</span> <span class="editable" contenteditable="true" data-key="cnpj_empresa">00.000.000/0001-00</span></div>
+        <div class="field-row"><span class="field-label">Endereço:</span> <span class="editable" contenteditable="true" data-key="end_empresa">Rua, Nº, Bairro — João Pessoa - PB</span></div>
+        <div class="field-row"><span class="field-label">Telefone / WhatsApp:</span> <span class="editable" contenteditable="true" data-key="tel_empresa">(83) 9____-____</span></div>
+        <div class="field-row"><span class="field-label">Representante Legal:</span> <span class="editable" contenteditable="true" data-key="rep_empresa">Nome Completo</span></div>
+      </div>
+    </section>
+
+    <section class="calc-box" aria-label="Resumo Financeiro do Plano">
+      <div class="calc-field">
+        <label for="qtdPcs">Qtd. de Computadores</label>
+        <input type="number" id="qtdPcs" min="1" max="100" value="8" oninput="recalcular()" />
+      </div>
+      <div class="calc-field">
+        <label for="valorPorPc">Valor por Máquina (R$ 60–90)</label>
+        <input type="number" id="valorPorPc" min="60" max="90" step="5" value="75" oninput="recalcular()" />
+      </div>
+      <div class="calc-field">
+        <label for="diaVenc">Dia do Vencimento</label>
+        <select id="diaVenc">
+          <option value="05">Todo dia 05</option>
+          <option value="10" selected>Todo dia 10</option>
+          <option value="15">Todo dia 15</option>
+          <option value="20">Todo dia 20</option>
+        </select>
+      </div>
+      <div class="calc-result">
+        Mensalidade (piso R$ 500):<br />
+        <span id="totalMensal">R$ 600,00 / mês</span>
+      </div>
+    </section>
+
+    <article class="clause">
+      <h3>Cláusula 1ª — Do Objeto</h3>
+      <p>
+        O presente contrato tem por objeto a prestação de serviços contínuos de manutenção preventiva, manutenção corretiva e suporte técnico de informática para o parque de máquinas da <strong>CONTRATANTE</strong>, composto inicialmente por <strong id="textoQtd">8</strong> computador(es)/notebook(s) em operação no endereço acima informado.
+      </p>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 2ª — Dos Serviços Inclusos no Plano Mensal</h3>
+      <ul>
+        <li><strong>01 (uma) visita técnica preventiva mensal agendada:</strong> limpeza interna física, remoção de poeira, troca de pasta térmica de alta condutividade quando necessário, verificação de temperatura, saúde de SSD/HD, organização interna de cabos e otimização do sistema operacional.</li>
+        <li><strong>Suporte corretivo ilimitado:</strong> atendimento remoto prioritário (em horário comercial) e chamadas presenciais em João Pessoa para resolução de falhas de software, lentidão, erros de rede local, impressoras e travamentos, sem cobrança adicional de mão de obra ou taxa de deslocamento.</li>
+        <li><strong>Inventário e recomendações:</strong> orientações preventivas de backup e upgrades (SSD/RAM) para manter a equipe produtiva.</li>
+      </ul>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 3ª — Do Valor e Condições de Pagamento</h3>
+      <p>
+        Pela prestação dos serviços descritos, a <strong>CONTRATANTE</strong> pagará mensalmente à <strong>CONTRATADA</strong> o valor de <strong id="textoPorPc">R$ 75,00</strong> por computador contratado (faixa comercial de R$ 60,00 a R$ 90,00 por máquina conforme porte e complexidade), respeitando o <strong>piso mínimo mensal de R$ 500,00 (quinhentos reais)</strong>, totalizando atualmente <strong id="textoTotal">R$ 600,00</strong> por mês, via PIX ou transferência até o vencimento acordado.
+      </p>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 4ª — Das Peças de Reposição e Upgrades</h3>
+      <p>
+        Componentes físicos e peças de reposição (tais como SSDs, memórias RAM, fontes, telas, baterias, teclados ou placas) <strong>não estão inclusos</strong> na mensalidade, sendo orçados e cobrados à parte somente após aprovação prévia e expressa da <strong>CONTRATANTE</strong>. A mão de obra de instalação dessas peças já está coberta pelo plano mensal.
+      </p>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 5ª — Da Garantia</h3>
+      <p>
+        A <strong>CONTRATADA</strong> oferece garantia de <strong>3 (três) a 6 (seis) meses</strong> sobre os serviços executados e sobre eventuais peças novas fornecidas diretamente pela Delaware Informática (conforme especificação da Ordem de Serviço de cada atendimento), não cobrindo mau uso, oscilações elétricas ou danos causados por líquidos e terceiros.
+      </p>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 6ª — Da Vigência e Rescisão sem Multa Abusiva</h3>
+      <p>
+        O contrato vigora por prazo indeterminado a partir da data de assinatura, podendo ser rescindido por qualquer das partes a qualquer momento, <strong>sem multa rescisória</strong>, mediante simples comunicação prévia por escrito (inclusive via WhatsApp) com antecedência mínima de <strong>30 (trinta) dias</strong>, quitando-se apenas o período proporcional já prestado.
+      </p>
+    </article>
+
+    <article class="clause">
+      <h3>Cláusula 7ª — Do Sigilo e Foro</h3>
+      <p>
+        A <strong>CONTRATADA</strong> compromete-se a manter absoluto sigilo sobre dados, documentos e informações comerciais acessadas durante os atendimentos, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Fica eleito o foro da Comarca de <strong>João Pessoa - PB</strong> para dirimir quaisquer dúvidas oriundas deste instrumento.
+      </p>
+    </article>
+
+    <div class="city-date">
+      João Pessoa - PB, <span class="editable" contenteditable="true" id="dataAssinatura">____ de ____________ de 2026</span>.
+    </div>
+
+    <section class="signatures">
+      <div class="sig-line">
+        <strong>DELAWARE INFORMÁTICA</strong>
+        Contratada — Miramar, João Pessoa - PB<br />
+        WhatsApp: (83) 98786-5353
+      </div>
+      <div class="sig-line">
+        <strong id="sigEmpresa">CONTRATANTE</strong>
+        Representante Legal / CNPJ
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function recalcular() {
+      const qtd = Math.max(1, parseInt(document.getElementById("qtdPcs").value || "1", 10));
+      const unit = Math.max(60, parseFloat(document.getElementById("valorPorPc").value || "75"));
+      const bruto = qtd * unit;
+      const final = Math.max(500, bruto);
+
+      document.getElementById("totalMensal").textContent = fmtBRL(final) + " / mês";
+      document.getElementById("textoQtd").textContent = qtd;
+      document.getElementById("textoPorPc").textContent = fmtBRL(unit);
+      document.getElementById("textoTotal").textContent = fmtBRL(final);
+    }
+
+    function resetarCampos() {
+      document.querySelectorAll(".editable[data-key]").forEach((el) => {
+        const defaults = {
+          cnpj_contratada: "Informe CPF ou CNPJ",
+          resp_contratada: "J. Vara / Técnico Responsável",
+          nome_empresa: "Nome da Empresa Contratante",
+          cnpj_empresa: "00.000.000/0001-00",
+          end_empresa: "Rua, Nº, Bairro — João Pessoa - PB",
+          tel_empresa: "(83) 9____-____",
+          rep_empresa: "Nome Completo"
+        };
+        el.textContent = defaults[el.dataset.key] || "";
+      });
+      document.getElementById("qtdPcs").value = 8;
+      document.getElementById("valorPorPc").value = 75;
+      recalcular();
+    }
+
+    recalcular();
+  </script>
+</body>
+</html>

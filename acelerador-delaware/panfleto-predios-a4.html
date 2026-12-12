@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panfleto Imprimível A4 — Prédios Comerciais &amp; Condomínios | Delaware Informática</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 40px;
+      background: #0f172a;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #334155;
+    }
+    .toolbar-info {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .toolbar-info strong { color: #38bdf8; }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mode {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    .btn-mode.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .btn-print {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .sheet {
+      width: 196mm;
+      height: 282mm;
+      margin: 0 auto;
+      background: #ffffff;
+      display: grid;
+      gap: 0;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .sheet.mode-4 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .sheet.mode-2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .flyer {
+      border: 1px dashed #94a3b8;
+      padding: 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .flyer-top {
+      background: #0b1120;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 9.5px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    .badge-fast {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .headline {
+      margin: 9px 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #0f172a;
+    }
+    .b2b-box {
+      background: #f0f9ff;
+      border: 1.5px solid #0284c7;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .b2b-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: #0369a1;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+    }
+    .b2b-text {
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+    .services-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .services-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 3.5px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .services-list strong { color: #0f172a; }
+    .services-list span { font-weight: 700; color: #0369a1; }
+    .flyer-bottom {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 2px solid #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .contact-info {
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .wa-big {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0b1120;
+      display: block;
+    }
+    .site-url {
+      font-size: 9px;
+      color: #475569;
+      font-weight: 600;
+    }
+    .qr-wrap {
+      text-align: center;
+      shrink: 0;
+    }
+    .qr-wrap img {
+      width: 52px;
+      height: 52px;
+      display: block;
+      border: 1px solid #cbd5e1;
+      padding: 2px;
+      border-radius: 4px;
+    }
+    .qr-wrap span {
+      display: block;
+      font-size: 7.5px;
+      color: #475569;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Ajustes quando em modo 2 por folha (A5 maior) */
+    .sheet.mode-2 .flyer { padding: 10mm 12mm; }
+    .sheet.mode-2 .brand-name { font-size: 18px; }
+    .sheet.mode-2 .brand-sub { font-size: 11px; }
+    .sheet.mode-2 .headline { font-size: 16px; margin: 12px 0 8px; }
+    .sheet.mode-2 .b2b-title, .sheet.mode-2 .b2b-text { font-size: 12px; }
+    .sheet.mode-2 .services-list { font-size: 11.5px; }
+    .sheet.mode-2 .services-list li { padding: 5px 0; }
+    .sheet.mode-2 .wa-big { font-size: 18px; }
+    .sheet.mode-2 .contact-info { font-size: 11.5px; }
+    .sheet.mode-2 .qr-wrap img { width: 68px; height: 68px; }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar { display: none !important; }
+      .sheet {
+        box-shadow: none;
+        width: 100%;
+        height: 282mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <strong>Panfleto A4 para Prédios Comerciais &amp; Condomínios:</strong> escolha o formato de corte e clique em Imprimir / Salvar PDF.
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btn4" class="btn btn-mode active" onclick="setMode(4)">4 por Folha (A6)</button>
+      <button type="button" id="btn2" class="btn btn-mode" onclick="setMode(2)">2 por Folha (A5)</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <main id="sheet" class="sheet mode-4"></main>
+
+  <template id="flyerTpl">
+    <article class="flyer">
+      <div>
+        <div class="flyer-top">
+          <div>
+            <h1 class="brand-name">Delaware Informática</h1>
+            <p class="brand-sub">Base no Miramar • Atendimento Rápido no Prédio</p>
+          </div>
+          <span class="badge-fast">Chegada Expressa</span>
+        </div>
+
+        <p class="headline">PC travando, lento ou aquecendo na sua sala ou escritório?</p>
+
+        <div class="b2b-box">
+          <p class="b2b-title">Plano Mensal para Empresas &amp; Clínicas (5 a 20 PCs)</p>
+          <p class="b2b-text">
+            <strong>R$ 60 a R$ 90/máquina</strong> (planos a partir de R$ 500/mês):
+            1 visita preventiva mensal (limpeza + pasta térmica) e <strong>suporte corretivo ilimitado</strong>.
+            <em>*Diagnóstico inicial gratuito para empresas do prédio.</em>
+          </p>
+        </div>
+
+        <ul class="services-list">
+          <li><strong>Formatação Completa c/ Programas</strong><span>R$ 100</span></li>
+          <li><strong>Limpeza + Pasta Térmica (PC / Notebook)</strong><span>R$ 120 / R$ 190</span></li>
+          <li><strong>Combo Limpeza + Formatação (PC / Note)</strong><span>R$ 140 / R$ 210</span></li>
+          <li><strong>Montagem PC Gamer / Workstation</strong><span>R$ 180</span></li>
+        </ul>
+      </div>
+
+      <div class="flyer-bottom">
+        <div class="contact-info">
+          <span class="wa-big">WhatsApp: (83) 98786-5353</span>
+          Atendimento em Miramar, Manaíra, Tambaú, Cabo Branco, Bessa e Jardim Oceania.<br />
+          <span class="site-url">delaware-informatica.vercel.app • Garantia de 3 a 6 meses</span>
+        </div>
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fdelaware-informatica.vercel.app%2F" alt="QR Code Delaware Informática" />
+          <span>Ver Tabela Online</span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    function setMode(count) {
+      const sheet = document.getElementById("sheet");
+      const tpl = document.getElementById("flyerTpl");
+      sheet.className = `sheet mode-${count}`;
+      sheet.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        sheet.appendChild(tpl.content.cloneNode(true));
+      }
+      document.getElementById("btn4").classList.toggle("active", count === 4);
+      document.getElementById("btn2").classList.toggle("active", count === 2);
+    }
+    setMode(4);
+  </script>
+</body>
+</html>

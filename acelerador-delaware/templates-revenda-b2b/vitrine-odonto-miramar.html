@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Odontológica em Miramar, João Pessoa - PB | Agendamento Direto</title>
+  <meta name="description" content="Odontologia estética, implantes, lentes, clareamento e urgência dental em João Pessoa - PB. Triagem rápida e agendamento direto pelo WhatsApp." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      background-color: #080c0f;
+      color: #ebf2f0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-hero { font-family: "Instrument Serif", Georgia, serif; }
+    .spec-pill {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0f161b;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .spec-pill:hover { border-color: rgba(45, 212, 191, 0.5); }
+    .spec-pill.selected {
+      border-color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.14);
+    }
+    details summary { list-style: none; cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+
+    /* Multi-Tema & Multi-Layout */
+    body[data-tema="safira"], body[data-tema="safira"] header { background-color: #060b14 !important; }
+    body[data-tema="safira"] .text-teal-300, body[data-tema="safira"] .text-teal-400 { color: #38bdf8 !important; }
+    body[data-tema="safira"] .bg-teal-400 { background-color: #38bdf8 !important; }
+    body[data-tema="safira"] .border-teal-400\/40, body[data-tema="safira"] .border-teal-400\/30 { border-color: rgba(56, 189, 248, 0.45) !important; }
+    body[data-tema="safira"] .spec-pill.selected { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+
+    body[data-tema="dourado"], body[data-tema="dourado"] header { background-color: #0e0c0a !important; }
+    body[data-tema="dourado"] .text-teal-300, body[data-tema="dourado"] .text-teal-400 { color: #e5b98b !important; }
+    body[data-tema="dourado"] .bg-teal-400 { background-color: #e5b98b !important; }
+    body[data-tema="dourado"] .border-teal-400\/40, body[data-tema="dourado"] .border-teal-400\/30 { border-color: rgba(229, 185, 139, 0.45) !important; }
+    body[data-tema="dourado"] .spec-pill.selected { border-color: #e5b98b; background: rgba(229, 185, 139, 0.14); }
+
+    body.layout-editorial #inicio .grid { grid-template-columns: 1fr !important; max-width: 820px; margin: 0 auto; text-align: center; }
+    body.layout-editorial #inicio .flex { justify-content: center; }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-teal-400/25 selection:text-teal-200">
+
+  <!-- Barra Editor Rápido (oculta quando &preview=1) -->
+  <div id="customizerBar" class="border-b border-teal-500/30 bg-[#0c1418] px-4 py-2.5 text-xs text-slate-200">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-teal-300">Editor Rápido Odonto:</span>
+        <input id="edNome" type="text" placeholder="Nome da Clínica" class="rounded border border-white/15 bg-[#080c0f] px-2.5 py-1 text-xs text-white" />
+        <input id="edBairro" type="text" placeholder="Bairro" class="w-28 rounded border border-white/15 bg-[#080c0f] px-2.5 py-1 text-xs text-white" />
+        <input id="edTel" type="text" placeholder="(83) 99999-9999" class="w-32 rounded border border-white/15 bg-[#080c0f] px-2.5 py-1 text-xs text-white" />
+        <select id="edTema" onchange="applyFromBar()" class="rounded border border-white/15 bg-[#080c0f] px-2 py-1 text-xs text-white">
+          <option value="esmeralda">Tema: Esmeralda</option>
+          <option value="safira">Tema: Safira</option>
+          <option value="dourado">Tema: Dourado</option>
+        </select>
+        <select id="edLayout" onchange="applyFromBar()" class="rounded border border-white/15 bg-[#080c0f] px-2 py-1 text-xs text-white">
+          <option value="split">Layout: Split</option>
+          <option value="editorial">Layout: Editorial</option>
+        </select>
+        <button type="button" onclick="applyFromBar()" class="rounded bg-teal-400 px-3 py-1 font-semibold text-slate-950 hover:bg-teal-300">Aplicar</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="copyShareUrl(this)" class="rounded border border-white/20 px-2.5 py-1 text-slate-200 hover:border-teal-400">Copiar Link</button>
+        <button type="button" onclick="downloadCleanHtml(this)" class="rounded border border-sky-400/40 bg-sky-500/15 px-2.5 py-1 font-semibold text-sky-200 hover:bg-sky-500/25">Baixar HTML Pronto</button>
+        <button type="button" onclick="document.getElementById('customizerBar').style.display='none'" class="px-1.5 text-slate-400 hover:text-white">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#080c0f]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
+      <a href="#inicio" class="flex min-w-0 items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-teal-400/40 bg-teal-400/10 text-teal-300">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 3c-2.5 0-5 1.8-5 5.2 0 3.2 1.1 5.6 1.8 9.2.3 1.5 1.1 2.6 1.8 2.6.8 0 1-.9 1.4-2.4.4 1.5.6 2.4 1.4 2.4.7 0 1.5-1.1 1.8-2.6.7-3.6 1.8-6 1.8-9.2C17 4.8 14.5 3 12 3z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span id="hdrNome" class="block truncate text-sm font-bold tracking-tight text-white">Clínica Domo — Odontologia</span>
+          <span id="hdrSub" class="block truncate text-xs text-slate-400">Miramar • João Pessoa - PB</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm text-slate-300 md:flex" aria-label="Menu">
+        <a href="#triagem-odonto" class="hover:text-white">Triagem 5 Especialidades</a>
+        <a href="#protocolos" class="hover:text-white">Cuidados Antes/Depois</a>
+        <a href="#biosseguranca" class="hover:text-white">Biossegurança</a>
+        <a href="#mapa" class="hover:text-white">Localização</a>
+      </nav>
+
+      <a id="hdrWa" href="#" target="_blank" rel="noopener noreferrer"
+         class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-teal-400 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-teal-300 sm:px-4 sm:py-2.5 sm:text-sm">
+        Agendar Consulta
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Odontológico com Imagem Real e Selo CRO-PB -->
+    <section class="relative overflow-hidden border-b border-white/10">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="" aria-hidden="true"
+           class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" onerror="this.style.opacity='0'" />
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 80% 20%, rgba(45,212,191,0.16), transparent 46%), linear-gradient(110deg, rgba(8,12,15,0.96) 40%, rgba(8,12,15,0.75) 75%, rgba(8,12,15,0.95) 100%);" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-8 sm:pt-16">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="min-w-0 lg:col-span-7">
+            <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-400/35 bg-teal-400/10 px-3 py-1 text-xs font-semibold text-teal-300">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="heroBadge">CRO-PB Regular • Hora Marcada em Miramar</span>
+            </div>
+            <h1 class="font-serif-hero text-4xl leading-[1.06] tracking-tight text-white sm:text-6xl">
+              Sorriso natural, diagnóstico digital e consulta pontual em João Pessoa.
+            </h1>
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Do alívio imediato de dor à reabilitação estética e implantes. Selecione sua necessidade abaixo e receba horário reservado direto no WhatsApp.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#triagem-odonto"
+                 class="inline-flex items-center gap-2 rounded-lg bg-teal-400 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300">
+                Escolher Especialidade Agora
+              </a>
+              <a href="#protocolos"
+                 class="inline-flex items-center rounded-lg border border-white/20 bg-[#0f161b]/85 px-6 py-3.5 text-sm font-medium text-slate-200 transition hover:border-white/40">
+                Ver Cuidados e Protocolos
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-4 lg:col-span-5">
+            <div class="overflow-hidden rounded-xl border border-white/15 bg-[#0f161b] shadow-2xl">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Consultório odontológico moderno" class="h-full w-full object-cover" onerror="this.style.opacity='0.15'" />
+              </div>
+              <div class="flex items-center justify-between border-t border-white/10 px-4 py-2.5 text-xs">
+                <span class="font-semibold text-teal-300">Estrutura Climatizada &amp; Esterilização 100%</span>
+                <span id="badgeSub" class="text-slate-400">Miramar, PB</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-[#0f161b]/95 p-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Ficha da Clínica</span>
+                <span class="rounded bg-teal-400/15 px-2 py-0.5 text-[11px] font-semibold text-teal-300">CRO-PB Ativo</span>
+              </div>
+              <dl class="mt-3.5 grid gap-3 text-sm sm:grid-cols-2">
+                <div>
+                  <dt class="text-xs text-slate-400">Unidade</dt>
+                  <dd id="cardNome" class="mt-0.5 font-semibold text-white">Clínica Domo — Odontologia</dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-slate-400">Localização</dt>
+                  <dd id="cardBairro" class="mt-0.5 font-medium text-slate-200">Miramar, João Pessoa - PB</dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-slate-400">Horário</dt>
+                  <dd class="mt-0.5 font-medium text-slate-200">Seg a Sex 08h–18h • Encaixe Urgência</dd>
+                </div>
+                <div>
+                  <dt class="text-xs text-slate-400">WhatsApp Recepção</dt>
+                  <dd id="cardTel" class="mt-0.5 font-semibold text-teal-300">(83) 99658-6759</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Triagem Interativa de 5 Especialidades -->
+    <section id="triagem-odonto" class="border-b border-white/10 bg-[#0c1216] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold tracking-wider text-teal-300 uppercase">Triagem Odontológica Inteligente</span>
+          <h2 class="mt-1 font-serif-hero text-3xl text-white sm:text-4xl">Agende em 3 Cliques por Especialidade</h2>
+          <p class="mt-2 text-sm text-slate-400 sm:text-base">Escolha uma das 5 áreas abaixo para já iniciar seu atendimento com prioridade na recepção.</p>
+        </div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12">
+          <div class="space-y-6 lg:col-span-8">
+            <div>
+              <p class="mb-3 text-xs font-semibold tracking-wider text-teal-300 uppercase">1. Selecione o foco do seu sorriso ou urgência (5 Especialidades)</p>
+              <div id="specGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+            </div>
+
+            <div>
+              <p class="mb-3 text-xs font-semibold tracking-wider text-teal-300 uppercase">2. Preferência de dia / turno</p>
+              <div id="turnoGrid" class="grid gap-3 sm:grid-cols-3"></div>
+            </div>
+
+            <div>
+              <label for="sintomaInput" class="mb-2 block text-xs font-semibold tracking-wider text-teal-300 uppercase">3. Alguma observação rápida? (Opcional)</label>
+              <input id="sintomaInput" type="text" placeholder="Ex.: dor ao mastigar, dente lascado ou avaliação para lentes..." oninput="updateMsg()"
+                class="w-full rounded-lg border border-white/15 bg-[#080c0f] px-3.5 py-2.5 text-sm text-white focus:border-teal-400 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="sticky top-24 rounded-xl border border-teal-400/35 bg-[#0f161b] p-6">
+              <h3 class="text-sm font-bold text-white">Pré-Agendamento Pronto</h3>
+              <p class="mt-1 text-xs text-slate-400">Envie esta ficha organizada para confirmar o melhor horário livre:</p>
+              <div id="msgPreview" class="mt-4 whitespace-pre-line rounded-lg border border-white/10 bg-[#080c0f] p-3.5 text-xs leading-relaxed text-slate-200"></div>
+              <a id="triageWa" href="#" target="_blank" rel="noopener noreferrer"
+                 class="mt-5 flex w-full items-center justify-center rounded-lg bg-teal-400 px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-teal-300">
+                Reservar Horário no WhatsApp
+              </a>
+              <p class="mt-3 text-center text-[11px] text-slate-400">Emissão de nota/recibo clínico completo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protocolos de Cuidados Antes e Depois -->
+    <section id="protocolos" class="border-b border-white/10 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold tracking-wider text-teal-300 uppercase">Transparência Clínica</span>
+          <h2 class="mt-1 font-serif-hero text-3xl text-white sm:text-4xl">Cuidados Antes e Depois dos Principais Procedimentos</h2>
+          <p class="mt-2 text-sm text-slate-400">Você sabe exatamente o que esperar antes de sentar na cadeira e como proteger o resultado em casa.</p>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article class="rounded-xl border border-white/10 bg-[#0f161b] p-6">
+            <span class="font-mono text-xs font-semibold text-teal-300">CLAREAMENTO &amp; LENTES</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Estética com Preservação</h3>
+            <p class="mt-3 text-xs font-semibold text-slate-300 uppercase">Antes do Procedimento</p>
+            <p class="mt-1 text-sm text-slate-400">Profilaxia detalhada, avaliação de sensibilidade e planejamento fotográfico do tom natural.</p>
+            <p class="mt-4 text-xs font-semibold text-teal-300 uppercase">Depois em Casa</p>
+            <p class="mt-1 text-sm text-slate-300">Protocolo dessensibilizante e guia alimentar nas primeiras 48h para fixação da cor.</p>
+          </article>
+
+          <article class="rounded-xl border border-white/10 bg-[#0f161b] p-6">
+            <span class="font-mono text-xs font-semibold text-teal-300">IMPLANTES &amp; PRÓTESES</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Reabilitação Funcional</h3>
+            <p class="mt-3 text-xs font-semibold text-slate-300 uppercase">Antes do Procedimento</p>
+            <p class="mt-1 text-sm text-slate-400">Planejamento tomográfico guiado, checklist de saúde e explicação transparente de etapas.</p>
+            <p class="mt-4 text-xs font-semibold text-teal-300 uppercase">Depois em Casa</p>
+            <p class="mt-1 text-sm text-slate-300">Acompanhamento direto via WhatsApp nas primeiras 72h e revisão programada sem pressa.</p>
+          </article>
+
+          <article class="rounded-xl border border-white/10 bg-[#0f161b] p-6">
+            <span class="font-mono text-xs font-semibold text-teal-300">PROFILAXIA &amp; CANAL</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Conforto &amp; Prevenção</h3>
+            <p class="mt-3 text-xs font-semibold text-slate-300 uppercase">Antes do Procedimento</p>
+            <p class="mt-1 text-sm text-slate-400">Anestesia confortável computadorizada ou tópica e ultrassom suave sem desconforto.</p>
+            <p class="mt-4 text-xs font-semibold text-teal-300 uppercase">Depois em Casa</p>
+            <p class="mt-1 text-sm text-slate-300">Orientações personalizadas de escovação e retorno preventivo semestral programado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linha do Tempo de Biossegurança -->
+    <section id="biosseguranca" class="border-b border-white/10 bg-[#0c1216] py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold tracking-wider text-teal-300 uppercase">Protocolo Sanitário Rigoroso</span>
+          <h2 class="mt-1 font-serif-hero text-3xl text-white sm:text-4xl">Linha do Tempo de Biossegurança em Cada Paciente</h2>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-4">
+          <div class="rounded-xl border border-white/10 bg-[#0f161b] p-5">
+            <span class="font-mono text-xs font-bold text-teal-300">ETAPA 01</span>
+            <h3 class="mt-2 text-base font-bold text-white">Lavagem Ultrassônica</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Remoção microscópica de resíduos em cuba ultrassônica com detergente enzimático hospitalar.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#0f161b] p-5">
+            <span class="font-mono text-xs font-bold text-teal-300">ETAPA 02</span>
+            <h3 class="mt-2 text-base font-bold text-white">Selagem Individual</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Instrumental embalado individualmente em grau cirúrgico com indicador químico de esterilidade.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#0f161b] p-5">
+            <span class="font-mono text-xs font-bold text-teal-300">ETAPA 03</span>
+            <h3 class="mt-2 text-base font-bold text-white">Autoclave Monitorada</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Esterilização a vapor sob alta pressão validada por testes biológicos semanais.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-[#0f161b] p-5">
+            <span class="font-mono text-xs font-bold text-teal-300">ETAPA 04</span>
+            <h3 class="mt-2 text-base font-bold text-white">Abertura na Sua Frente</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Os pacotes lacrados são abertos na sala somente no momento da sua consulta + barreiras descartáveis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa e Localização -->
+    <section id="mapa" class="py-16">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <h2 id="mapTitle" class="font-serif-hero text-3xl text-white">Localização em Miramar</h2>
+          <p id="mapDesc" class="mt-2 text-sm text-slate-300">Fácil acesso e estacionamento próximo em Miramar, João Pessoa - PB.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center rounded-lg bg-teal-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-300">
+              Agendar pelo WhatsApp
+            </a>
+            <a id="mapLink" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-slate-200 hover:border-white/40">
+              Ver Rota no Maps
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0f161b]">
+            <iframe id="gmapFrame" title="Localização da Clínica Odontológica" class="h-64 w-full border-0" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-7 text-center text-xs text-slate-500">
+    <p id="ftrCopy">Clínica Domo — Odontologia — Miramar, João Pessoa - PB • CRO-PB Regular.</p>
+  </footer>
+
+  <script>
+    const SPECIALTIES = [
+      { id: "urgencia", label: "Urgência / Alívio de Dor", desc: "Dor aguda, dente quebrado ou curativo no dia" },
+      { id: "estetica", label: "Clareamento & Lentes", desc: "Estética do sorriso e restaurações naturais" },
+      { id: "implantes", label: "Implantes & Próteses", desc: "Reabilitação completa para mastigar seguro" },
+      { id: "ortodontia", label: "Ortodontia / Alinhadores", desc: "Aparelho estético ou alinhadores transparentes" },
+      { id: "prevencao", label: "Limpeza & Check-up Digital", desc: "Remoção de tártaro e avaliação preventiva" }
+    ];
+    const TURNOS = ["Manhã (08h–12h)", "Tarde (14h–18h)", "Encaixe Mais Próximo"];
+
+    const params = new URLSearchParams(window.location.search);
+    const cfg = {
+      nome: params.get("nome") || "Clínica Domo — Odontologia",
+      bairro: params.get("bairro") || "Miramar",
+      tel: params.get("tel") || "(83) 99658-6759",
+      wa: (params.get("wa") || params.get("tel") || "5583996586759").replace(/\D/g, ""),
+      tema: ["esmeralda", "safira", "dourado"].includes(params.get("tema")) ? params.get("tema") : "esmeralda",
+      layout: params.get("layout") === "editorial" ? "editorial" : "split"
+    };
+    if (cfg.wa && !cfg.wa.startsWith("55")) cfg.wa = "55" + cfg.wa;
+    if (params.get("preview") === "1") {
+      document.getElementById("customizerBar").style.display = "none";
+    }
+
+    let selSpecIdx = 0;
+    let selTurnoIdx = 0;
+
+    function applyConfig() {
+      document.body.dataset.tema = cfg.tema;
+      document.body.classList.toggle("layout-editorial", cfg.layout === "editorial");
+      document.title = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB`;
+      document.getElementById("hdrNome").textContent = cfg.nome;
+      document.getElementById("hdrSub").textContent = `${cfg.bairro} • João Pessoa - PB`;
+      document.getElementById("heroBadge").textContent = `CRO-PB Regular • Hora Marcada em ${cfg.bairro}`;
+      document.getElementById("badgeSub").textContent = `${cfg.bairro}, PB`;
+      document.getElementById("cardNome").textContent = cfg.nome;
+      document.getElementById("cardBairro").textContent = `${cfg.bairro}, João Pessoa - PB`;
+      document.getElementById("cardTel").textContent = cfg.tel;
+      document.getElementById("mapTitle").textContent = `Localização em ${cfg.bairro}`;
+      document.getElementById("mapDesc").textContent = `Fácil acesso em ${cfg.bairro}, João Pessoa - PB. Peça o ponto de referência exato pelo WhatsApp.`;
+      document.getElementById("ftrCopy").textContent = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB • CRO-PB Regular.`;
+
+      const qMap = encodeURIComponent(`${cfg.nome} ${cfg.bairro} Joao Pessoa PB`);
+      document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(cfg.bairro + ", Joao Pessoa PB")}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${qMap}`;
+
+      const directUrl = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Olá, equipe da ${cfg.nome}! Vi o site e gostaria de agendar uma consulta.`)}`;
+      document.getElementById("hdrWa").href = directUrl;
+      document.getElementById("footerWa").href = directUrl;
+
+      document.getElementById("edNome").value = cfg.nome;
+      document.getElementById("edBairro").value = cfg.bairro;
+      document.getElementById("edTel").value = cfg.tel;
+      document.getElementById("edTema").value = cfg.tema;
+      document.getElementById("edLayout").value = cfg.layout;
+
+      renderTriage();
+    }
+
+    function renderTriage() {
+      document.getElementById("specGrid").innerHTML = SPECIALTIES.map((s, idx) => `
+        <button type="button" onclick="selSpecIdx=${idx};renderTriage()"
+          class="spec-pill rounded-xl p-4 text-left ${selSpecIdx === idx ? 'selected' : ''}">
+          <span class="block text-sm font-semibold text-white">${s.label}</span>
+          <span class="mt-1 block text-xs text-slate-400">${s.desc}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("turnoGrid").innerHTML = TURNOS.map((t, idx) => `
+        <button type="button" onclick="selTurnoIdx=${idx};renderTriage()"
+          class="spec-pill rounded-xl px-4 py-3 text-left text-xs font-semibold text-white ${selTurnoIdx === idx ? 'selected' : ''}">
+          ${t}
+        </button>
+      `).join("");
+
+      updateMsg();
+    }
+
+    function updateMsg() {
+      const sp = SPECIALTIES[selSpecIdx];
+      const obs = document.getElementById("sintomaInput").value.trim();
+      const msg = `Olá, recepção da ${cfg.nome} (${cfg.bairro})! Gostaria de agendar consulta:\n• Especialidade: ${sp.label}\n• Preferência de turno: ${TURNOS[selTurnoIdx]}${obs ? `\n• Detalhe: ${obs}` : ""}`;
+      document.getElementById("msgPreview").textContent = msg;
+      document.getElementById("triageWa").href = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function applyFromBar() {
+      cfg.nome = document.getElementById("edNome").value.trim() || cfg.nome;
+      cfg.bairro = document.getElementById("edBairro").value.trim() || cfg.bairro;
+      cfg.tema = document.getElementById("edTema").value || "esmeralda";
+      cfg.layout = document.getElementById("edLayout").value || "split";
+      const tel = document.getElementById("edTel").value.trim();
+      if (tel) {
+        cfg.tel = tel;
+        let digits = tel.replace(/\D/g, "");
+        if (!digits.startsWith("55")) digits = "55" + digits;
+        cfg.wa = digits;
+      }
+      applyConfig();
+    }
+
+    async function copyShareUrl(btn) {
+      const u = new URL(window.location.href.split("?")[0]);
+      u.searchParams.set("nome", cfg.nome);
+      u.searchParams.set("bairro", cfg.bairro);
+      u.searchParams.set("tel", cfg.tel);
+      u.searchParams.set("wa", cfg.wa);
+      u.searchParams.set("tema", cfg.tema);
+      u.searchParams.set("layout", cfg.layout);
+      u.searchParams.set("preview", "1");
+      try {
+        await navigator.clipboard.writeText(u.toString());
+        const o = btn.textContent;
+        btn.textContent = "Link Copiado!";
+        setTimeout(() => { btn.textContent = o; }, 1400);
+      } catch {}
+    }
+
+    function downloadCleanHtml(btn) {
+      const clone = document.documentElement.cloneNode(true);
+      const bar = clone.querySelector("#customizerBar");
+      if (bar) bar.remove();
+      const slug = cfg.nome.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "site-odonto";
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      const o = btn.textContent; btn.textContent = "HTML Baixado!";
+      setTimeout(() => { btn.textContent = o; }, 1500);
+    }
+
+    applyConfig();
+  </script>
+</body>
+</html>

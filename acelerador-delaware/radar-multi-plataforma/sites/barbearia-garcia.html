@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Garcia | Barbearia Adulto &amp; Infantil em Planalto Boa Esperança, João Pessoa</title>
+  <meta name="description" content="Corte adulto e infantil, barba e acabamentos até às 20h no Planalto Boa Esperança. Endereço: Rua Flodoaldo Peixoto Filho, 101 (ao lado do Bar do Gil) – Planalto Boa Esperança, João Pessoa - PB. WhatsApp (83) 99139-1257." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas%20Neue:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F4;
+      --surface: #FFFFFF;
+      --surface-alt: #E3ECE5;
+      --text: #111827;
+      --muted: #4B5563;
+      --accent: #1B4332;
+      --accent-text: #FFFFFF;
+      --accent2: #2D6A4F;
+      --border: rgba(27,67,50,0.18);
+      --font-display: 'Bebas Neue', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* React Bits Subtle DotGrid & Cursor Spotlight */
+    .rb-dot-backdrop {
+      background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* SplitText Word Reveal */
+    .split-word { display: inline-block; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes wordIn {
+        from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      .split-word { opacity: 0; animation: wordIn 0.45s cubic-bezier(.22,1,.36,1) forwards; }
+    }
+
+    /* Magic UI BorderBeam Container */
+    .beam-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px -18px rgba(15,23,42,0.12);
+    }
+    .beam-ring {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.78;
+    }
+    .beam-ring::before {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 265deg, var(--accent) 315deg, var(--accent2) 350deg, transparent 360deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes beamSpin { to { transform: rotate(360deg); } }
+      .beam-ring::before { animation: beamSpin 7s linear infinite; }
+    }
+
+    /* Tilted Card 3D */
+    .tilted-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .tilted-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px -12px rgba(15,23,42,0.12);
+    }
+
+    /* Uiverse Shimmer Button & Status Pill */
+    .uiverse-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .uiverse-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: #10b981; flex-shrink: 0; }
+    .uiverse-dot.closed { background: #f59e0b; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes pulseDot { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+      .uiverse-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: inherit;
+        animation: pulseDot 1.9s ease-out infinite;
+      }
+    }
+
+    .cta-shimmer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 24px -8px var(--accent);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .cta-shimmer:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes streak { 0% { transform: translateX(-160%) skewX(-20deg); } 50%,100% { transform: translateX(350%) skewX(-20deg); } }
+      .cta-shimmer::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: -40%;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+        animation: streak 4s ease-in-out infinite;
+      }
+    }
+
+    .cta-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .cta-outline:hover { border-color: var(--accent); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand-mark { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    /* Hero Typography & Media */
+    h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.12; }
+    .hero-sec { padding: 56px 0 64px; position: relative; border-bottom: 1px solid var(--border); }
+    .hero-title { font-size: clamp(2.1rem, 4.4vw, 3.5rem); margin-top: 16px; color: var(--text); }
+    .hero-lead { margin-top: 16px; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--muted); max-width: 60ch; }
+    .hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-img-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      aspect-ratio: 4/3;
+    }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Stats Strip */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 28px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stat-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* Marquee Strip */
+    .marquee-wrap { padding: 20px 0; border-bottom: 1px solid var(--border); background: var(--surface-alt); overflow: hidden; }
+    .marquee-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; font-size: 12px; color: var(--muted); }
+    .pause-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .marquee-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; gap: 12px; width: max-content; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .marquee-track { animation: marqueeMove 28s linear infinite; }
+    }
+    .marquee-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    /* Bento Grid */
+    .section-pad { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .section-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .section-heading { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-top: 8px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 28px; }
+    @media (min-width: 900px) {
+      .bento-span-2 { grid-column: span 2; }
+    }
+    .service-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .service-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-alt); color: var(--accent); border: 1px solid var(--border); width: fit-content; }
+
+    /* Interactive Tabs / Options */
+    .option-list { display: grid; gap: 10px; margin-top: 16px; }
+    .option-btn {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .option-btn[aria-selected="true"], .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+    .option-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      border-bottom: 3px solid var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Native Details Accordion */
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+    .faq-item > summary {
+      list-style: none;
+      padding: 16px 20px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-item > summary::-webkit-details-marker { display: none; }
+    .faq-ans { padding: 0 20px 18px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .faq-item::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    .faq-item:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .faq-item::details-content { transition: block-size 0.25s ease, content-visibility 0.25s ease; transition-behavior: allow-discrete; }
+    }
+
+    /* Layout Helpers */
+    .split-2 { display: grid; gap: 32px; align-items: center; }
+    @media (min-width: 900px) { .split-2 { grid-template-columns: 1.1fr 0.9fr; } }
+    .split-editorial { display: grid; gap: 36px; align-items: stretch; }
+    @media (min-width: 900px) { .split-editorial { grid-template-columns: 0.95fr 1.05fr; } }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); }
+
+    footer { padding: 48px 0 88px; }
+    .sticky-wa {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      border-radius: 999px;
+      padding: 13px 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+    @media (min-width: 900px) { .sticky-wa { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-mark">Barbearia Garcia <span style="font-size:12px;font-weight:500;color:var(--muted);">· Planalto Boa Esperança</span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#interativo">Atendimento</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#localizacao">Endereço</a>
+      </nav>
+      <a class="cta-shimmer" style="padding:9px 16px;font-size:13px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Garcia%20(Planalto%20Boa%20Esperan%C3%A7a)%20e%20gostaria%20de%20agendar%20um%20atendimento.">WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    
+      <section class="hero-sec rb-dot-backdrop" id="topo">
+        <div class="container">
+          <div class="split-2">
+            <div>
+              <span class="uiverse-status"><span class="uiverse-dot" id="live-dot"></span><span id="live-text">Seg a Sex 09h–20h · Sáb 09h–18h</span></span>
+              <h1 class="hero-title"><span class="split-word" style="animation-delay:0ms">Barbearia</span> <span class="split-word" style="animation-delay:38ms">Garcia</span></h1>
+              <p class="hero-lead">Corte adulto e infantil, barba e acabamentos até às 20h no Planalto Boa Esperança.</p>
+              <div class="hero-actions">
+                <a class="cta-shimmer magnet-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Garcia%20(Planalto%20Boa%20Esperan%C3%A7a)%20e%20gostaria%20de%20agendar%20um%20atendimento.">Chamar no WhatsApp</a>
+                <a class="cta-outline" href="#interativo">Montar Atendimento / Pedido</a>
+              </div>
+              <p style="margin-top:16px;font-size:13px;color:var(--muted);">📍 Rua Flodoaldo Peixoto Filho, 101 (ao lado do Bar do Gil) – Planalto Boa Esperança, João Pessoa - PB</p>
+              
+    <div class="stats-grid">
+      
+        <div class="stat-box tilted-card">
+          <div class="stat-num" data-ticker="20" data-prefix="" data-suffix="h00">20h00</div>
+          <div class="stat-label">Aberto até 20h de Seg a Sex</div>
+        </div>
+        <div class="stat-box tilted-card">
+          <div class="stat-num" data-ticker="101" data-prefix="Nº " data-suffix="">Nº 101</div>
+          <div class="stat-label">Ao lado do Bar do Gil</div>
+        </div>
+        <div class="stat-box tilted-card">
+          <div class="stat-num" data-ticker="100" data-prefix="" data-suffix="%">100%</div>
+          <div class="stat-label">Adulto, Infantil, PIX &amp; Cartões</div>
+        </div>
+    </div>
+            </div>
+            <div>
+    <div class="hero-img-box">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Barbearia Garcia — Barbearia Adulto &amp; Infantil em Planalto Boa Esperança" loading="eager" />
+    </div></div>
+          </div>
+          <div style="margin-top:36px;">
+    <div class="beam-card" id="interativo">
+      <div class="beam-ring" aria-hidden="true"></div>
+      <span class="section-kicker">Seg a Sex até 20h · Planalto Boa Esperança</span>
+      <h3 style="margin-top:6px;font-size:1.45rem;">Reserve seu Horário sem Fila</h3>
+      <p style="margin-top:6px;font-size:14px;color:var(--muted);">Atendimento de segunda a sexta até 20h e sábado até 18h — escolha abaixo:</p>
+      <div class="option-list" role="tablist" aria-label="Reserve seu Horário sem Fila">
+        
+          <button type="button" role="tab" aria-selected="true" class="option-btn" data-opt-idx="0">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Corte Adulto + Acabamento</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Degradê, social ou navalhado com atendimento ágil pós-expediente.</div>
+            </div>
+            <span class="service-tag" style="flex-shrink:0;">Até 20h</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="option-btn" data-opt-idx="1">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Corte Infantil / Pai &amp; Filho</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Ambiente paciente e familiar para trazer os filhos juntos.</div>
+            </div>
+            <span class="service-tag" style="flex-shrink:0;">Família</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="option-btn" data-opt-idx="2">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Combo Corte + Barba Completa</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Desenho limpo da barba com hidratação e corte alinhado.</div>
+            </div>
+            <span class="service-tag" style="flex-shrink:0;">Combo</span>
+          </button>
+      </div>
+      <div id="widget-summary" style="margin-top:16px;padding:14px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);font-size:13px;">
+        <strong>Selecionado:</strong> <span id="selected-name">Corte Adulto + Acabamento</span> — atendimento direto no Planalto Boa Esperança.
+      </div>
+      <a id="widget-wa-link" class="cta-shimmer magnet-btn" style="width:100%;margin-top:16px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Garcia%20(Planalto%20Boa%20Esperan%C3%A7a)%20e%20tenho%20interesse%20em%3A%20Corte%20Adulto%20%2B%20Acabamento.">
+        Agendar via WhatsApp · (83) 99139-1257
+      </a>
+    </div></div>
+        </div>
+      </section>
+
+    <section class="marquee-wrap" aria-label="Destaques e serviços">
+      <div class="container marquee-top">
+        <span><strong>Barbearia Garcia</strong> · Planalto Boa Esperança, João Pessoa - PB</span>
+        <button type="button" class="pause-btn" id="marquee-toggle" aria-label="Pausar faixa informativa">Pausar faixa</button>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track">
+          <span class="marquee-pill">✦ Corte Adulto &amp; Infantil</span><span class="marquee-pill">✦ Barba Tradicional</span><span class="marquee-pill">✦ Pai &amp; Filho</span><span class="marquee-pill">✦ Horário até 20h (Seg–Sex)</span><span class="marquee-pill">✦ Aceita PIX e Cartão</span><span class="marquee-pill">✦ Rua Flodoaldo Peixoto, 101</span><span class="marquee-pill">✦ Corte Adulto &amp; Infantil</span><span class="marquee-pill">✦ Barba Tradicional</span><span class="marquee-pill">✦ Pai &amp; Filho</span><span class="marquee-pill">✦ Horário até 20h (Seg–Sex)</span><span class="marquee-pill">✦ Aceita PIX e Cartão</span><span class="marquee-pill">✦ Rua Flodoaldo Peixoto, 101</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="servicos">
+      <div class="container">
+        <span class="section-kicker">Barbearia Adulto &amp; Infantil · Sem Intermediários</span>
+        <h2 class="section-heading">Especialidades & Atendimento Direto</h2>
+        <div class="bento-grid">
+          
+            <article class="tilted-card service-card bento-span-2">
+              <div>
+                <span class="service-tag">Adulto</span>
+                <h3 style="margin-top:12px;font-size:1.25rem;">Corte Masculino Moderno ou Social</h3>
+                <p style="margin-top:8px;font-size:14px;color:var(--muted);">Precisão na tesoura e degradê limpo sem marcar o corte.</p>
+              </div>
+              <a class="cta-outline" style="width:fit-content;padding:9px 15px;font-size:13px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20sobre%20Corte%20Masculino%20Moderno%20ou%20Social%20na%20Barbearia%20Garcia.">
+                Consultar horário →
+              </a>
+            </article>
+            <article class="tilted-card service-card ">
+              <div>
+                <span class="service-tag">Infantil</span>
+                <h3 style="margin-top:12px;font-size:1.25rem;">Atendimento Infantil Paciente</h3>
+                <p style="margin-top:8px;font-size:14px;color:var(--muted);">Cuidado tranquilo para crianças se sentirem à vontade.</p>
+              </div>
+              <a class="cta-outline" style="width:fit-content;padding:9px 15px;font-size:13px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20sobre%20Atendimento%20Infantil%20Paciente%20na%20Barbearia%20Garcia.">
+                Consultar horário →
+              </a>
+            </article>
+            <article class="tilted-card service-card ">
+              <div>
+                <span class="service-tag">Barba</span>
+                <h3 style="margin-top:12px;font-size:1.25rem;">Barba Alinhada na Lâmina</h3>
+                <p style="margin-top:8px;font-size:14px;color:var(--muted);">Simetria de costeletas, bigode e pescoço.</p>
+              </div>
+              <a class="cta-outline" style="width:fit-content;padding:9px 15px;font-size:13px;" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20sobre%20Barba%20Alinhada%20na%20L%C3%A2mina%20na%20Barbearia%20Garcia.">
+                Consultar horário →
+              </a>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="duvidas" aria-labelledby="faq-title">
+      <div class="container" style="max-width:860px;">
+        <span class="section-kicker">Transparência</span>
+        <h2 class="section-heading" id="faq-title" style="margin-bottom:24px;">Perguntas Frequentes</h2>
+        
+          <details class="faq-item" open>
+            <summary><span>Como encontrar fácil a Barbearia Garcia?</span><span aria-hidden="true">+</span></summary>
+            <div class="faq-ans">Ficamos na Rua Flodoaldo Peixoto Filho, 101, bem ao lado do Bar do Gil, no Planalto Boa Esperança.</div>
+          </details>
+          <details class="faq-item" >
+            <summary><span>Aceitam cartão e PIX?</span><span aria-hidden="true">+</span></summary>
+            <div class="faq-ans">Sim! Dinheiro, PIX, débito e crédito (Visa, Master, Elo, Amex e Hipercard).</div>
+          </details>
+      </div>
+    </section>
+
+    <section class="section-pad" id="localizacao" style="border-bottom:0;">
+      <div class="container">
+        <div class="beam-card" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;">
+          <div class="beam-ring" aria-hidden="true"></div>
+          <div>
+            <span class="section-kicker">Onde Estamos</span>
+            <h2 style="margin-top:8px;font-size:1.6rem;">Barbearia Garcia</h2>
+            <p style="margin-top:10px;color:var(--muted);font-size:15px;">📍 Rua Flodoaldo Peixoto Filho, 101 (ao lado do Bar do Gil) – Planalto Boa Esperança, João Pessoa - PB</p>
+            <p style="margin-top:6px;color:var(--muted);font-size:14px;">🕒 Seg a Sex 09h–20h · Sáb 09h–18h</p>
+            <p style="margin-top:6px;color:var(--muted);font-size:14px;">📞 WhatsApp: <strong>(83) 99139-1257</strong> · Canal: <a href="https://wa.me/5583991391257" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">Ao lado do Bar do Gil · Até 20h</a></p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;">
+            <a class="cta-shimmer magnet-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Garcia%20(Planalto%20Boa%20Esperan%C3%A7a)%20e%20gostaria%20de%20agendar%20um%20atendimento.">Chamar no WhatsApp</a>
+            <a class="cta-outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Rua%20Flodoaldo%20Peixoto%20Filho%2C%20101%20(ao%20lado%20do%20Bar%20do%20Gil)%20%E2%80%93%20Planalto%20Boa%20Esperan%C3%A7a%2C%20Jo%C3%A3o%20Pessoa%20-%20PB">Abrir Rota no Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+    <span>© 2026 Barbearia Garcia — Planalto Boa Esperança, João Pessoa - PB</span>
+    <span>Página demonstrativa exclusiva · Delaware Digital</span>
+  </footer>
+
+  <a class="cta-shimmer sticky-wa magnet-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/5583991391257?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barbearia%20Garcia%20(Planalto%20Boa%20Esperan%C3%A7a)%20e%20gostaria%20de%20agendar%20um%20atendimento." aria-label="Falar no WhatsApp (83) 99139-1257">
+    WhatsApp · Barbearia Garcia
+  </a>
+
+  <script>
+    (function() {
+      const siteName = "Barbearia Garcia";
+      const siteNeighborhood = "Planalto Boa Esperança";
+      const waNum = "5583991391257";
+      const options = [{"id":"adulto","label":"Corte Adulto + Acabamento","desc":"Degradê, social ou navalhado com atendimento ágil pós-expediente.","tag":"Até 20h"},{"id":"infantil","label":"Corte Infantil / Pai & Filho","desc":"Ambiente paciente e familiar para trazer os filhos juntos.","tag":"Família"},{"id":"barba-corte","label":"Combo Corte + Barba Completa","desc":"Desenho limpo da barba com hidratação e corte alinhado.","tag":"Combo"}];
+      const isCart = false;
+      const waLink = document.getElementById('widget-wa-link');
+
+      if (isCart) {
+        const counts = options.map((_, i) => i === 0 ? 1 : 0);
+        const totalEl = document.getElementById('cart-total');
+        function refreshCart() {
+          let total = 0;
+          const lines = [];
+          counts.forEach((q, idx) => {
+            const valEl = document.querySelector('.qty-val[data-idx="' + idx + '"]');
+            if (valEl) valEl.textContent = String(q);
+            if (q > 0) {
+              total += q * options[idx].price;
+              lines.push(q + 'x ' + options[idx].label);
+            }
+          });
+          if (totalEl) totalEl.textContent = 'R$ ' + total + ',00';
+          const summaryTxt = lines.length ? lines.join(', ') + ' (Total estimado: R$ ' + total + ',00)' : 'Informações sobre o cardápio / serviços';
+          if (waLink) waLink.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Olá! Vim pelo site da ' + siteName + ' e gostaria de solicitar: ' + summaryTxt + '.');
+        }
+        document.querySelectorAll('.qty-plus').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.idx); counts[i]++; refreshCart(); }));
+        document.querySelectorAll('.qty-minus').forEach(btn => btn.addEventListener('click', () => { const i = Number(btn.dataset.idx); if (counts[i] > 0) counts[i]--; refreshCart(); }));
+      } else {
+        const btns = document.querySelectorAll('[data-opt-idx]');
+        const nameEl = document.getElementById('selected-name');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.optIdx);
+            btns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+            const chosen = options[idx];
+            if (nameEl && chosen) nameEl.textContent = chosen.label;
+            if (waLink && chosen) {
+              waLink.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Olá! Vim pelo site da ' + siteName + ' (' + siteNeighborhood + ') e tenho interesse em: ' + chosen.label + '.');
+            }
+          });
+        });
+      }
+
+      // Magic UI Marquee Pause Button (WCAG 2.2.2)
+      const track = document.getElementById('marquee-track');
+      const mBtn = document.getElementById('marquee-toggle');
+      let paused = false;
+      if (mBtn && track) {
+        mBtn.addEventListener('click', () => {
+          paused = !paused;
+          track.style.animationPlayState = paused ? 'paused' : 'running';
+          mBtn.textContent = paused ? 'Retomar faixa' : 'Pausar faixa';
+        });
+      }
+
+      // NumberTicker viewport count-up
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.ticker);
+            const pre = el.dataset.prefix || '';
+            const suf = el.dataset.suffix || '';
+            if (Number.isNaN(target) || target <= 0) { io.unobserve(el); return; }
+            const t0 = performance.now();
+            function step(now) {
+              const p = Math.min(1, (now - t0) / 650);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = pre + Math.round(target * eased) + suf;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('[data-ticker]').forEach(el => io.observe(el));
+      }
+
+      // React Bits Subtle Magnet + TiltedCard on desktop pointers
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.tilted-card').forEach(card => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            const dx = (e.clientX - r.left) / r.width - 0.5;
+            const dy = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = 'perspective(800px) rotateX(' + (-dy * 4).toFixed(2) + 'deg) rotateY(' + (dx * 4).toFixed(2) + 'deg) translateY(-2px)';
+          });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

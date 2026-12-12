@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospecção + Gerador de Sites Sob Medida (32 Leads) — Delaware Informática</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #0b0e14;
+      color: #e2e8f0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .stat-pill {
+      background: #131924;
+      border: 1px solid #1e293b;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .stat-pill strong { color: #22c55e; }
+
+    /* Gerador Sob Medida */
+    .generator-box {
+      background: #101723;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .gen-title {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .gen-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 1fr 1.2fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .gen-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .gen-grid { grid-template-columns: 1fr; }
+    }
+    .btn-gen {
+      background: #0284c7;
+      color: #ffffff;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-gen:hover { background: #0369a1; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    select, input {
+      background: #131924;
+      border: 1px solid #263244;
+      color: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .filters input[type="search"] { min-width: 220px; flex: 1; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      background: #10151f;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: #161d2b;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #192130;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #141b28; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .tpl-clinica { background: rgba(45, 212, 191, 0.12); color: #5eead4; border-color: rgba(45, 212, 191, 0.25); }
+    .tpl-escritorio { background: rgba(201, 162, 93, 0.14); color: #e5c484; border-color: rgba(201, 162, 93, 0.3); }
+    .tpl-comercio { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+    .act-cell {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .btn-demo:hover { border-color: #38bdf8; background: #162235; }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .btn-wa:hover { background: #15803d; }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      background: #131924;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-copy:hover { border-color: #38bdf8; color: #38bdf8; }
+    .status-sel {
+      padding: 6px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Painel de Venda de Sites 10x (R$ 490 a R$ 800) — João Pessoa</h1>
+        <p class="sub">50 leads verificados (Maps, Trinks, Petlove, TotalPass &amp; Diretórios) + Tema/Layout único por empresa.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-pill">Total: <strong id="countTotal">50</strong></div>
+        <div class="stat-pill">Abordados: <strong id="countSent">0</strong></div>
+      </div>
+    </header>
+
+    <!-- Gerador Rápido Sob Medida -->
+    <section class="generator-box">
+      <p class="gen-title">Criar Site Demo Personalizado para Qualquer Loja em 5 Segundos</p>
+      <div class="gen-grid">
+        <input type="text" id="gNome" placeholder="Nome da Loja / Clínica (ex.: Odonto Manaíra)" />
+        <select id="gNicho">
+          <option value="clinica:odonto">Clínica Odontológica (Vitrine 10x)</option>
+          <option value="clinica:fisio">Fisioterapia / Pilates</option>
+          <option value="clinica:estetica">Estética &amp; Harmonização</option>
+          <option value="clinica:medica">Clínica Médica / Lab</option>
+          <option value="b2b:contabilidade">Escritório de Contabilidade</option>
+          <option value="b2b:advocacia">Escritório de Advocacia</option>
+          <option value="b2b:imobiliaria">Imobiliária / Corretor</option>
+          <option value="loja:oficina">Oficina Mecânica / Autopeças (Vitrine 10x)</option>
+          <option value="loja:barbearia">Barbearia / Clube VIP (Vitrine 10x)</option>
+          <option value="loja:pet">Pet Shop / Veterinária (Vitrine 10x)</option>
+          <option value="clinica:estetica">Estética / Beleza / Pilates (Vitrine 10x)</option>
+          <option value="loja:loja">Comércio / Assistência Local</option>
+        </select>
+        <input type="text" id="gBairro" placeholder="Bairro (ex.: Bessa)" value="Miramar" />
+        <input type="text" id="gTel" placeholder="(83) 99999-9999" />
+        <select id="gTema">
+          <option value="">Tema: Auto (Variado)</option>
+          <option value="esmeralda">Tema: Esmeralda</option>
+          <option value="safira">Tema: Safira / Oceano</option>
+          <option value="dourado">Tema: Dourado / Ouro</option>
+          <option value="champagne">Tema: Champagne</option>
+          <option value="rose">Tema: Rosé Quartz</option>
+          <option value="terracota">Tema: Terracota / Cobre</option>
+          <option value="ambar">Tema: Âmbar</option>
+          <option value="azul">Tema: Azul Tech</option>
+          <option value="vermelho">Tema: Vermelho</option>
+          <option value="verde">Tema: Verde</option>
+        </select>
+        <select id="gLayout">
+          <option value="split">Layout: Vitrine Split</option>
+          <option value="editorial">Layout: Editorial Central</option>
+        </select>
+        <button type="button" class="btn-gen" onclick="abrirCustomSite()">Abrir Prévia Local</button>
+        <button type="button" class="btn-copy" onclick="copiarCustomLiveUrl(this)">Copiar Link Online</button>
+      </div>
+    </section>
+
+    <div class="filters">
+      <input type="search" id="busca" placeholder="Buscar por nome ou nicho..." oninput="render()" />
+      <select id="filtroBairro" onchange="render()">
+        <option value="">Todos os Bairros</option>
+      </select>
+      <select id="filtroTemplate" onchange="render()">
+        <option value="">Todos os Templates</option>
+        <option value="Clínica">Template Clínica</option>
+        <option value="Escritório">Template Escritório</option>
+        <option value="Comércio Local">Template Comércio Local</option>
+      </select>
+      <select id="filtroStatus" onchange="render()">
+        <option value="">Todos os Status</option>
+        <option value="Pendente">Pendente</option>
+        <option value="Enviado">Enviado</option>
+        <option value="Respondeu">Respondeu</option>
+        <option value="Fechado">Fechado</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Empresa / Loja</th>
+            <th>Nicho</th>
+            <th>Bairro</th>
+            <th>WhatsApp</th>
+            <th>Template</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "delaware_venda_sites_status_v1";
+    const leads = [
+      { id: 1, nome: "Cinthia Maia Odontologia", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99125-7275", wa: "5583991257275", template: "Clínica", subnicho: "odonto" },
+      { id: 2, nome: "Odous Odontologia Especializada", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99119-3134", wa: "5583991193134", template: "Clínica", subnicho: "odonto" },
+      { id: 3, nome: "Consultório Dra. Caroliny Ribeiro", nicho: "Clínica Odontológica", bairro: "Tambaú", tel: "(83) 98720-0534", wa: "5583987200534", template: "Clínica", subnicho: "odonto" },
+      { id: 4, nome: "Consultório Odontológico Dra. Suellen Rabelo", nicho: "Clínica Odontológica", bairro: "Tambaú", tel: "(83) 99665-2267", wa: "5583996652267", template: "Clínica", subnicho: "odonto" },
+      { id: 5, nome: "Fisioclinic", nicho: "Clínica de Fisioterapia", bairro: "Manaíra", tel: "(83) 98802-0813", wa: "5583988020813", template: "Clínica", subnicho: "fisio" },
+      { id: 6, nome: "Oficina Mecânica e Auto Peças J. Júnior", nicho: "Oficina & Auto Peças", bairro: "Bessa", tel: "(83) 99952-2864", wa: "5583999522864", template: "Comércio Local", subnicho: "oficina" },
+      { id: 7, nome: "Oficina Equipe Car Bessa", nicho: "Oficina Mecânica", bairro: "Bessa", tel: "(83) 99986-8999", wa: "5583999868999", template: "Comércio Local", subnicho: "oficina" },
+      { id: 8, nome: "Auto Peça Bessa", nicho: "Auto Peças & Oficina", bairro: "Bessa", tel: "(83) 98780-8043", wa: "5583987808043", template: "Comércio Local", subnicho: "oficina" },
+      { id: 9, nome: "Oficina JR", nicho: "Oficina Multimarcas", bairro: "Torre", tel: "(83) 98804-7173", wa: "5583988047173", template: "Comércio Local", subnicho: "oficina" },
+      { id: 10, nome: "Retokar Oficina Multimarcas", nicho: "Lanternagem & Mecânica", bairro: "Torre", tel: "(83) 98852-0911", wa: "5583988520911", template: "Comércio Local", subnicho: "oficina" },
+      { id: 11, nome: "LH Contabilidade & Consultoria", nicho: "Contabilidade", bairro: "Cabo Branco", tel: "(83) 98666-1991", wa: "5583986661991", template: "Escritório", subnicho: "contabilidade" },
+      { id: 12, nome: "LCJ Contabilidade", nicho: "Contabilidade", bairro: "Torre", tel: "(83) 98842-7595", wa: "5583988427595", template: "Escritório", subnicho: "contabilidade" },
+      { id: 13, nome: "Vida Pet", nicho: "Pet Shop & Veterinária", bairro: "Bancários", tel: "(83) 98753-5394", wa: "5583987535394", template: "Comércio Local", subnicho: "pet" },
+      { id: 14, nome: "Los Miramar Barbearia", nicho: "Barbearia", bairro: "Miramar", tel: "(83) 99808-8945", wa: "5583998088945", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 15, nome: "NOHR For Men", nicho: "Barbearia & Moda Masculina", bairro: "Tambaú", tel: "(83) 99945-9497", wa: "5583999459497", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 16, nome: "Barbearia Flávio Bezerra", nicho: "Barbearia", bairro: "Tambaú", tel: "(83) 98675-1002", wa: "5583986751002", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 17, nome: "Barbearia Borges", nicho: "Barbearia", bairro: "Tambaú", tel: "(83) 99909-8718", wa: "5583999098718", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 18, nome: "El Patrón Barbearia", nicho: "Barbearia", bairro: "Manaíra", tel: "(83) 99965-5247", wa: "5583999655247", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 19, nome: "Barbearia Bragamen", nicho: "Barbearia", bairro: "Manaíra", tel: "(83) 98661-0100", wa: "5583986610100", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 20, nome: "Tom Barber JP", nicho: "Barbearia", bairro: "Manaíra", tel: "(83) 98892-8395", wa: "5583988928395", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 21, nome: "Clínica Domo - Odontologia", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99658-6759", wa: "5583996586759", template: "Clínica", subnicho: "odonto" },
+      { id: 22, nome: "Instituto Medeiros Odontologia", nicho: "Clínica Odontológica", bairro: "Miramar", tel: "(83) 99129-2872", wa: "5583991292872", template: "Clínica", subnicho: "odonto" },
+      { id: 23, nome: "Centralfisio Fisioterapia", nicho: "Clínica de Fisioterapia", bairro: "Tambaú", tel: "(83) 99377-7615", wa: "5583993777615", template: "Clínica", subnicho: "fisio" },
+      { id: 24, nome: "FisioCARE Tambaú", nicho: "Clínica de Fisioterapia", bairro: "Tambaú", tel: "(83) 99312-1221", wa: "5583993121221", template: "Clínica", subnicho: "fisio" },
+      { id: 25, nome: "Dom Ferraz Barbearia Miramar", nicho: "Barbearia", bairro: "Miramar", tel: "(83) 99105-4631", wa: "5583991054631", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 26, nome: "Barbearia El Patrón Bessa", nicho: "Barbearia", bairro: "Bessa", tel: "(83) 99639-3661", wa: "5583996393661", template: "Comércio Local", subnicho: "barbearia" },
+      { id: 27, nome: "Auto Mecânica Manaíra", nicho: "Oficina Mecânica", bairro: "Manaíra", tel: "(83) 98647-3860", wa: "5583986473860", template: "Comércio Local", subnicho: "oficina" },
+      { id: 28, nome: "Oficina Manaíra", nicho: "Oficina Mecânica", bairro: "Manaíra", tel: "(83) 98891-5570", wa: "5583988915570", template: "Comércio Local", subnicho: "oficina" },
+      { id: 29, nome: "Oficina Modelo JP", nicho: "Oficina Multimarcas", bairro: "Bairro dos Ipês / BR-230", tel: "(83) 98861-8074", wa: "5583988618074", template: "Comércio Local", subnicho: "oficina" },
+      { id: 30, nome: "Mima Pet Shop", nicho: "Pet Shop", bairro: "Manaíra", tel: "(83) 98737-6566", wa: "5583987376566", template: "Comércio Local", subnicho: "pet" },
+      { id: 31, nome: "Malucão PetShop e Clínica", nicho: "Pet Shop & Veterinária", bairro: "Bessa", tel: "(83) 99611-2747", wa: "5583996112747", template: "Comércio Local", subnicho: "pet" },
+      { id: 32, nome: "Maia Júnior Advocacia", nicho: "Advocacia", bairro: "Tambaú", tel: "(83) 99854-3194", wa: "5583998543194", template: "Escritório", subnicho: "advocacia" },
+      { id: 33, nome: "Royal Face João Pessoa", nicho: "Harmonização & Estética", bairro: "Tambaú", tel: "(83) 99113-7508", wa: "5583991137508", template: "Clínica", subnicho: "estetica" },
+      { id: 34, nome: "Dra. Carolina Bandeira Harmonização", nicho: "Estética Facial", bairro: "Tambaú", tel: "(83) 98838-2000", wa: "5583988382000", template: "Clínica", subnicho: "estetica" },
+      { id: 35, nome: "OdontoGalerie Manaíra", nicho: "Odontologia & Harmonização", bairro: "Manaíra", tel: "(83) 99828-5600", wa: "5583998285600", template: "Clínica", subnicho: "odonto" },
+      { id: 36, nome: "Dra. Rose Gurgel Harmonização", nicho: "Estética Facial (LivMall)", bairro: "Manaíra", tel: "(83) 99649-9780", wa: "5583996499780", template: "Clínica", subnicho: "estetica" },
+      { id: 37, nome: "Espaço Eduarda Barros Pilates", nicho: "Pilates & Terapias", bairro: "Jardim Oceania", tel: "(83) 99629-4152", wa: "5583996294152", template: "Clínica", subnicho: "fisio" },
+      { id: 38, nome: "Viva Pilates Studio", nicho: "Pilates & Bem-Estar", bairro: "Jardim Oceania", tel: "(83) 98673-0024", wa: "5583986730024", template: "Clínica", subnicho: "fisio" },
+      { id: 39, nome: "CTDor Bessa", nicho: "Fisioterapia & Pilates", bairro: "Bessa", tel: "(83) 98769-7058", wa: "5583987697058", template: "Clínica", subnicho: "fisio" },
+      { id: 40, nome: "MiraD'or Beleza e Bem Estar", nicho: "Salão & Esmalteria (Trinks)", bairro: "Manaíra", tel: "(83) 98138-9577", wa: "5583981389577", template: "Clínica", subnicho: "estetica" },
+      { id: 41, nome: "Studio EA Beauty & Hair", nicho: "Salão de Beleza", bairro: "Manaíra", tel: "(83) 99164-6014", wa: "5583991646014", template: "Clínica", subnicho: "estetica" },
+      { id: 42, nome: "Rede Mais Bonita Bessa", nicho: "Esmalteria & Estética (Trinks)", bairro: "Bessa", tel: "(83) 99382-3334", wa: "5583993823334", template: "Clínica", subnicho: "estetica" },
+      { id: 43, nome: "Spa Mediterrâneo & Salão", nicho: "Spa & Beleza", bairro: "Bessa", tel: "(83) 99896-0476", wa: "5583998960476", template: "Clínica", subnicho: "estetica" },
+      { id: 44, nome: "Miramar Pet Shop & Vet", nicho: "Pet Shop & Vet (Petlove)", bairro: "Miramar", tel: "(83) 99609-9427", wa: "5583996099427", template: "Comércio Local", subnicho: "pet" },
+      { id: 45, nome: "Patinhas VIP", nicho: "Banho, Tosa & Pet Shop", bairro: "Manaíra", tel: "(83) 99666-4133", wa: "5583996664133", template: "Comércio Local", subnicho: "pet" },
+      { id: 46, nome: "Lovely Pet Manaíra", nicho: "Pet Shop & Estética Pet", bairro: "Manaíra", tel: "(83) 98152-4735", wa: "5583981524735", template: "Comércio Local", subnicho: "pet" },
+      { id: 47, nome: "Pizza Now Manaíra", nicho: "Pizzaria Delivery (Direto)", bairro: "Manaíra", tel: "(83) 98786-1276", wa: "5583987861276", template: "Comércio Local", subnicho: "loja" },
+      { id: 48, nome: "Bella Terra Pizzaria", nicho: "Pizzaria Delivery", bairro: "Bessa", tel: "(83) 99604-0327", wa: "5583996040327", template: "Comércio Local", subnicho: "loja" },
+      { id: 49, nome: "MyBox Marcenaria Moderna", nicho: "Móveis Planejados", bairro: "Manaíra", tel: "(83) 99158-9761", wa: "5583991589761", template: "Escritório", subnicho: "imobiliaria" },
+      { id: 50, nome: "SA Assessoria Empresarial", nicho: "Contabilidade & Gestão", bairro: "Manaíra", tel: "(83) 99144-0509", wa: "5583991440509", template: "Escritório", subnicho: "contabilidade" }
+    ];
+
+    const DATES_KEY = "delaware_venda_sites_dates_v1";
+    let statusMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let datesMap = JSON.parse(localStorage.getItem(DATES_KEY) || "{}");
+
+    const bairroSel = document.getElementById("filtroBairro");
+    [...new Set(leads.map(l => l.bairro))].sort().forEach(b => {
+      const opt = document.createElement("option");
+      opt.value = b;
+      opt.textContent = b;
+      bairroSel.appendChild(opt);
+    });
+
+    const THEME_POOLS = {
+      "vitrine-odonto-miramar.html": ["esmeralda", "safira", "dourado"],
+      "vitrine-oficina-bessa.html": ["ambar", "azul", "vermelho"],
+      "vitrine-barbearia-miramar.html": ["ouro", "cobre", "verde"],
+      "vitrine-pet-vet.html": ["esmeralda", "terracota", "oceano"],
+      "vitrine-estetica-beleza.html": ["champagne", "rose", "esmeralda"]
+    };
+
+    function getTemplateFilename(tplGroup, subnicho) {
+      if (subnicho === "odonto") return "vitrine-odonto-miramar.html";
+      if (subnicho === "oficina") return "vitrine-oficina-bessa.html";
+      if (subnicho === "barbearia") return "vitrine-barbearia-miramar.html";
+      if (subnicho === "pet") return "vitrine-pet-vet.html";
+      if (subnicho === "estetica" || subnicho === "fisio") return "vitrine-estetica-beleza.html";
+      if (tplGroup === "Clínica" || tplGroup === "clinica") return "template-clinica-saude.html";
+      if (tplGroup === "Escritório" || tplGroup === "b2b") return "template-escritorio-b2b.html";
+      return "template-comercio-local.html";
+    }
+
+    function getLeadVariation(lead) {
+      const file = getTemplateFilename(lead.template, lead.subnicho);
+      const pool = THEME_POOLS[file] || [""];
+      const tema = pool[(lead.id - 1) % pool.length] || "";
+      const layout = lead.id % 2 === 0 ? "editorial" : "split";
+      return { file, tema, layout };
+    }
+
+    function buildQueryParams(nome, bairro, tel, wa, subnicho, tema, layout) {
+      const obj = { nome, bairro, tel, wa, subnicho, preview: "1" };
+      if (tema) obj.tema = tema;
+      if (layout) obj.layout = layout;
+      return new URLSearchParams(obj).toString();
+    }
+
+    function buildDemoUrl(nome, tplGroup, subnicho, bairro, tel, wa, tema, layout) {
+      const inSubfolder = window.location.pathname.replace(/\\/g, "/").includes("/prospeccao-sites/");
+      const prefix = inSubfolder ? "../templates-revenda-b2b/" : "./";
+      const file = prefix + getTemplateFilename(tplGroup, subnicho);
+      return `${file}?${buildQueryParams(nome, bairro, tel, wa, subnicho, tema, layout)}`;
+    }
+
+    function buildLiveVercelUrl(nome, tplGroup, subnicho, bairro, tel, wa, tema, layout) {
+      const file = getTemplateFilename(tplGroup, subnicho);
+      return `https://delaware-informatica.vercel.app/demos/${file}?${buildQueryParams(nome, bairro, tel, wa, subnicho, tema, layout)}`;
+    }
+
+    function getCustomFields() {
+      const nome = document.getElementById("gNome").value.trim() || "Sua Empresa em João Pessoa";
+      const [group, sub] = document.getElementById("gNicho").value.split(":");
+      const bairro = document.getElementById("gBairro").value.trim() || "Miramar";
+      const tel = document.getElementById("gTel").value.trim() || "(83) 98786-5353";
+      const tema = document.getElementById("gTema").value || "";
+      const layout = document.getElementById("gLayout").value || "split";
+      let wa = tel.replace(/\D/g, "");
+      if (wa && !wa.startsWith("55")) wa = "55" + wa;
+      return { nome, group, sub, bairro, tel, wa, tema, layout };
+    }
+
+    function abrirCustomSite() {
+      const c = getCustomFields();
+      const url = buildDemoUrl(c.nome, c.group, c.sub, c.bairro, c.tel, c.wa, c.tema, c.layout);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    async function copyLiveLink(url, btn) {
+      try {
+        await navigator.clipboard.writeText(url);
+        const old = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch {}
+    }
+
+    function copiarCustomLiveUrl(btn) {
+      const c = getCustomFields();
+      const url = buildLiveVercelUrl(c.nome, c.group, c.sub, c.bairro, c.tel, c.wa, c.tema, c.layout);
+      copyLiveLink(url, btn);
+    }
+
+    function getMsg(lead) {
+      const v = getLeadVariation(lead);
+      const liveUrl = buildLiveVercelUrl(lead.nome, lead.template, lead.subnicho, lead.bairro, lead.tel, lead.wa, v.tema, v.layout);
+      if (lead.template === "Clínica" || lead.template === "Escritório") {
+        return `Olá, equipe da ${lead.nome}! Tudo bem? Sou da Delaware Informática, aqui de João Pessoa.\n\nVi o destaque de vocês em ${lead.bairro} e montei um modelo de página exclusiva para a ${lead.nome} com agendamento/triagem caindo direto no WhatsApp, para vocês testarem:\n${liveUrl}\n\nVocês poderiam encaminhar para quem cuida da direção/marketing dar uma olhada e me dizer se gostou do visual?`;
+      }
+      return `Fala, pessoal da ${lead.nome} (${lead.bairro})! Tudo tranquilo? Sou da Delaware Informática, aqui de João Pessoa.\n\nPreparei um protótipo de página rápida para a ${lead.nome} com atendimento e orçamento direto no WhatsApp:\n${liveUrl}\n\nMontei como demonstração aqui na cidade (sem compromisso nenhum). Dá uma olhada rápida no celular: curtiu essa pegada visual ou mudaria alguma coisa?`;
+    }
+
+    function getFollowUpMsg(lead) {
+      return `Oi, pessoal da ${lead.nome}! Passando rapidinho só para saber se conseguiram abrir a prévia no celular. Caso queiram ajustar alguma cor, foto ou texto para testar, me avisem por aqui!`;
+    }
+
+    function getReplyMsg(lead) {
+      return `Que bom que curtiu! Como já deixei a estrutura da ${lead.nome} pré-montada e somos daqui de João Pessoa (Delaware Informática), não cobro preço de agência. Consigo entregar 100% personalizada com suas fotos, dados e no ar em 24h por R$ 490 (pode ser 50% na entrada e 50% só depois de entregue funcionando). Conheça nosso trabalho e tabela também no site oficial: https://delaware-informatica.vercel.app/ — quer que eu já ajuste algum detalhe nela hoje?`;
+    }
+
+    function copyReplyMsg(id, btn) {
+      const lead = leads.find(l => l.id === id);
+      if (!lead) return;
+      copyLiveLink(getReplyMsg(lead), btn);
+    }
+
+    function setStatus(id, val) {
+      statusMap[id] = val;
+      if (val === "Enviado" && !datesMap[id]) {
+        datesMap[id] = Date.now();
+        localStorage.setItem(DATES_KEY, JSON.stringify(datesMap));
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+      updateStats();
+      render();
+    }
+
+    function marcarEnviado(id) {
+      if ((statusMap[id] || "Pendente") === "Pendente") {
+        setStatus(id, "Enviado");
+      }
+    }
+
+    function formatSentAge(id, st) {
+      if (st !== "Enviado" || !datesMap[id]) return "";
+      const days = Math.floor((Date.now() - datesMap[id]) / 86400000);
+      if (days >= 2) return `<span style="display:block;font-size:10px;color:#fbbf24;margin-top:3px;">Há ${days}d • Cobrar Follow-up!</span>`;
+      if (days === 1) return `<span style="display:block;font-size:10px;color:#94a3b8;margin-top:3px;">Enviado ontem</span>`;
+      return `<span style="display:block;font-size:10px;color:#6ee79d;margin-top:3px;">Enviado hoje</span>`;
+    }
+
+    function updateStats() {
+      const sent = leads.filter(l => (statusMap[l.id] || "Pendente") !== "Pendente").length;
+      document.getElementById("countSent").textContent = sent;
+    }
+
+    function badgeClass(tpl) {
+      if (tpl === "Clínica") return "tpl-clinica";
+      if (tpl === "Escritório") return "tpl-escritorio";
+      return "tpl-comercio";
+    }
+
+    function render() {
+      const q = document.getElementById("busca").value.trim().toLowerCase();
+      const b = document.getElementById("filtroBairro").value;
+      const t = document.getElementById("filtroTemplate").value;
+      const s = document.getElementById("filtroStatus").value;
+
+      const filtered = leads.filter(l => {
+        const st = statusMap[l.id] || "Pendente";
+        if (q && !l.nome.toLowerCase().includes(q) && !l.nicho.toLowerCase().includes(q)) return false;
+        if (b && l.bairro !== b) return false;
+        if (t && l.template !== t) return false;
+        if (s && st !== s) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = filtered.map(l => {
+        const st = statusMap[l.id] || "Pendente";
+        const v = getLeadVariation(l);
+        const url = `https://wa.me/${l.wa}?text=${encodeURIComponent(getMsg(l))}`;
+        const fuUrl = `https://wa.me/${l.wa}?text=${encodeURIComponent(getFollowUpMsg(l))}`;
+        const demoUrl = buildDemoUrl(l.nome, l.template, l.subnicho, l.bairro, l.tel, l.wa, v.tema, v.layout);
+        const liveUrl = buildLiveVercelUrl(l.nome, l.template, l.subnicho, l.bairro, l.tel, l.wa, v.tema, v.layout);
+        return `
+          <tr>
+            <td><strong>${l.nome}</strong><div style="font-size:11px;color:#64748b;">Estilo: ${v.tema || "padrão"} • ${v.layout}</div></td>
+            <td>${l.nicho}</td>
+            <td>${l.bairro}</td>
+            <td>${l.tel}</td>
+            <td><span class="badge ${badgeClass(l.template)}">${l.template}</span></td>
+            <td>
+              <select class="status-sel" onchange="setStatus(${l.id}, this.value)">
+                ${["Pendente", "Enviado", "Respondeu", "Fechado"].map(opt =>
+                  `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+              ${formatSentAge(l.id, st)}
+            </td>
+            <td>
+              <div class="act-cell">
+                <a class="btn-demo" href="${demoUrl}" target="_blank" rel="noopener noreferrer">
+                  Ver Site Pronto
+                </a>
+                <button type="button" class="btn-copy" onclick="copyLiveLink('${liveUrl.replace(/'/g, "\\'")}', this)">
+                  Copiar Link Online
+                </button>
+                <a class="btn-wa" href="${url}" target="_blank" rel="noopener noreferrer" onclick="marcarEnviado(${l.id})">
+                  Ofertar no WhatsApp
+                </a>
+                <button type="button" class="btn-copy" onclick="copyReplyMsg(${l.id}, this)">
+                  Copiar 2º Toque (Valor)
+                </button>
+                ${st === "Enviado" ? `<a class="btn-copy" href="${fuUrl}" target="_blank" rel="noopener noreferrer">Follow-up</a>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("countTotal").textContent = filtered.length;
+      updateStats();
+    }
+
+    render();
+  </script>
+</body>
+</html>

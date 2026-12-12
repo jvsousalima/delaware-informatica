@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugins, Repositórios GitHub &amp; Skills — Stack Completa</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d1526;
+      --card2: #111c33;
+      --border: #1e2d4a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #101f3d 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 26px 18px 70px;
+      line-height: 1.55;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 26px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.55rem; font-weight: 800; color: #fff; }
+    .hero p { color: var(--muted); font-size: 0.94rem; margin-top: 6px; max-width: 900px; }
+
+    .diagnosis {
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 20px;
+    }
+    .diagnosis h2 { font-size: 1rem; color: #fbbf24; margin-bottom: 6px; }
+    .diagnosis ul { margin-left: 18px; font-size: 0.88rem; color: #cbd5e1; }
+    .diagnosis li { margin-bottom: 4px; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; background: var(--card); border: 1px solid var(--border);
+      padding: 12px 16px; border-radius: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      background: var(--card2); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    .search {
+      background: #08101e; border: 1px solid var(--border); color: #fff;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; min-width: 240px; outline: none;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item h3 { font-size: 1rem; color: #fff; font-weight: 700; }
+    .badge {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-sites { background: rgba(56,189,248,.14); color: #38bdf8; border: 1px solid rgba(56,189,248,.3); }
+    .b-blender { background: rgba(245,158,11,.14); color: #fbbf24; border: 1px solid rgba(245,158,11,.3); }
+    .b-roblox { background: rgba(168,85,247,.14); color: #d8b4fe; border: 1px solid rgba(168,85,247,.3); }
+    .b-video { background: rgba(244,63,94,.14); color: #fda4af; border: 1px solid rgba(244,63,94,.3); }
+    .b-installed { background: rgba(34,197,94,.14); color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+
+    .item p { font-size: 0.85rem; color: var(--muted); }
+    .cmd-box {
+      background: #060b14; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: #7dd3fc;
+      word-break: break-all;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #04101d; }
+    .btn-dark { background: #16223b; color: #e2e8f0; border-color: #27385c; }
+    .btn-green { background: var(--green); color: #052e16; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #052e16;
+      font-weight: 800; padding: 10px 16px; border-radius: 10px; display: none; z-index: 9999; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>🧩 Plugins, Repositórios GitHub &amp; Skills — Stack Completa</h1>
+      <p>Inventário curado e verificado para turbinar esta conversa (sites de alta conversão, UI/UX, prospecção), destravar geração real 3D no <strong>Blender</strong>, arquitetar jogos/mapas profissionais no <strong>Roblox Studio</strong> e substituir o <strong>Higgsfield</strong> com alternativas gratuitas / open source.</p>
+    </div>
+
+    <div class="diagnosis">
+      <h2>⚠️ Por que os mapas do Roblox e modelos 3D gerados só por IA decepcionam (Diagnóstico Técnico Direto)</h2>
+      <ul>
+        <li><strong>No Blender:</strong> Pedir para uma IA escrever scripts Python criando geometria do zero resulta em "cubos/cilindros empilhados" sem forma orgânica. O fluxo profissional gratuito é gerar a malha base com <strong>Hunyuan3D-2.1</strong> ou <strong>TripoSR</strong> (Image/Text-to-3D neural com textura PBR) e usar o <strong>mcp-for-blender</strong> para a IA só fazer limpeza de malha, decimate, UV, materiais, iluminação e exportação <code>.glb/.fbx</code>.</li>
+        <li><strong>No Roblox Studio:</strong> Montar cenário inteiro com <code>Instance.new("Part")</code> gera mapas quadrados e sem atmosfera, e scripts gigantes fora do <strong>Rojo</strong> viram código espaguete. O padrão profissional é: modelar os props hero no Blender -> importar MeshParts com <code>SurfaceAppearance</code> (PBR) -> gerenciar código modular em Luau/TypeScript via <strong>Rojo</strong> + <strong>Knit</strong>/<strong>Flamework</strong> -> ajustar <code>Lighting</code> (Atmosphere, ColorCorrection, Bloom) por último.</li>
+      </ul>
+    </div>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab active" data-cat="all">Todos</button>
+        <button class="tab" data-cat="sites">Sites &amp; Conversão (Conversa)</button>
+        <button class="tab" data-cat="blender">Blender &amp; 3D IA</button>
+        <button class="tab" data-cat="roblox">Roblox Studio &amp; Luau</button>
+        <button class="tab" data-cat="video">Vídeo/Imagem Open Source</button>
+        <button class="tab" data-cat="installed">Já Instalados Aqui</button>
+      </div>
+      <input type="text" id="searchInput" class="search" placeholder="Filtrar por nome, uso ou repo..." />
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const ITEMS = [
+      // SITES & CONVERSAO
+      {
+        cat: "sites", badge: "Sites & UI", cls: "b-sites",
+        name: "Anthropic Agent Skills — frontend-design",
+        desc: "Força o agente a rejeitar layouts genéricos e criar sistemas visuais autorais com tipografia, paleta de profundidade e estrutura diferenciada por nicho.",
+        cmd: "npx skills add anthropics/skills@frontend-design",
+        url: "https://github.com/anthropics/skills"
+      },
+      {
+        cat: "sites", badge: "Sites & UI", cls: "b-sites",
+        name: "Jakub Krehel UI Skills (jakubkrehel/skills)",
+        desc: "Pacote de skills focado em design de interface real: tokens de cor, tipografia, micro-interações, responsividade e acessibilidade (better-interface, better-colors, better-typography).",
+        cmd: "npx skills add jakubkrehel/skills",
+        url: "https://github.com/jakubkrehel/skills"
+      },
+      {
+        cat: "sites", badge: "Componentes UI", cls: "b-sites",
+        name: "Magic UI Skill (freshtechbro/claudedesignskills)",
+        desc: "Ensina o agente a puxar mais de 150 componentes animados (Tailwind + Framer Motion) via CLI sem alucinar CSS quebrado.",
+        cmd: "npx shadcn@latest add @magicui/animated-beam",
+        url: "https://github.com/freshtechbro/claudedesignskills"
+      },
+      {
+        cat: "sites", badge: "Componentes UI", cls: "b-sites",
+        name: "React Bits Skill (Philotheephilix/reactbits.dev-skill)",
+        desc: "Conecta o agente ao registro oficial reactbits.dev para puxar código atualizado de seções, cards interativos e efeitos modernos.",
+        cmd: "git clone https://github.com/Philotheephilix/reactbits.dev-skill",
+        url: "https://github.com/Philotheephilix/reactbits.dev-skill"
+      },
+      {
+        cat: "sites", badge: "Marketplace Plugin", cls: "b-sites",
+        name: "Mobbin (Antigravity Marketplace)",
+        desc: "Dá ao agente acesso a +600.000 telas reais de apps e sites publicados no mercado + skill de redesign baseado em padrões comprovados de conversão.",
+        cmd: "Instalar via card no chat: antigravity-plugins-partners/plugin/mobbin",
+        url: ""
+      },
+      {
+        cat: "sites", badge: "Marketplace Plugin", cls: "b-sites",
+        name: "Modern Web Guidance (Antigravity Marketplace)",
+        desc: "Mantém o agente atualizado com as melhores práticas modernas de Web, performance e UI responsiva.",
+        cmd: "Instalar via card no chat: antigravity-plugins-official/plugin/modern-web-guidance-plugin",
+        url: ""
+      },
+      {
+        cat: "sites", badge: "Marketplace Plugin", cls: "b-sites",
+        name: "Figma MCP (Antigravity Marketplace)",
+        desc: "Transforma designs/referências do Figma direto em código de produção com fidelidade visual.",
+        cmd: "Instalar via card no chat: antigravity-plugins-partners/plugin/figma",
+        url: ""
+      },
+
+      // BLENDER & 3D
+      {
+        cat: "blender", badge: "Blender MCP", cls: "b-blender",
+        name: "ahujasid/mcp-for-blender (antigo blender-mcp)",
+        desc: "Ponte MCP principal que conecta o agente direto ao Blender via RPC local para criar cenas, ajustar materiais, câmeras, iluminação e exportar assets.",
+        cmd: "uvx mcp-for-blender",
+        url: "https://github.com/ahujasid/mcp-for-blender"
+      },
+      {
+        cat: "blender", badge: "3D Generativo PBR", cls: "b-blender",
+        name: "Tencent-Hunyuan/Hunyuan3D-2 / Hunyuan3D-2.1",
+        desc: "Melhor modelo open-source atual para gerar malhas 3D de alta resolução com texturas PBR reais a partir de imagem ou texto (substitui criação manual de base).",
+        cmd: "git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+        url: "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1"
+      },
+      {
+        cat: "blender", badge: "Image-to-3D MIT", cls: "b-blender",
+        name: "VAST-AI-Research/TripoSR",
+        desc: "Image-to-3D super leve e rápido (licença MIT): gere uma imagem 2D limpa, transforme em .glb/.obj e limpe/texturize no Blender via MCP.",
+        cmd: "git clone https://github.com/VAST-AI-Research/TripoSR",
+        url: "https://github.com/VAST-AI-Research/TripoSR"
+      },
+      {
+        cat: "blender", badge: "FastMCP Blender", cls: "b-blender",
+        name: "sandraschi/blender-mcp",
+        desc: "Variante FastMCP focada em automação headless no Blender (ótimo para pipeline em lote de modelos, retopo e render).",
+        cmd: "git clone https://github.com/sandraschi/blender-mcp",
+        url: "https://github.com/sandraschi/blender-mcp"
+      },
+      {
+        cat: "blender", badge: "Auxiliar Blender", cls: "b-blender",
+        name: "dwgx/blender-copilot & RFingAdam/meshwire",
+        desc: "Ferramentas complementares para automação de malha e copilot dentro do fluxo Blender + MCP.",
+        cmd: "https://github.com/dwgx/blender-copilot",
+        url: "https://github.com/dwgx/blender-copilot"
+      },
+
+      // ROBLOX STUDIO & LUAU
+      {
+        cat: "roblox", badge: "Arquitetura Base", cls: "b-roblox",
+        name: "rojo-rbx/rojo",
+        desc: "Obrigatório para sair de scripts amadores: sincroniza VS Code, Git e arquitetura profissional direto com o Roblox Studio.",
+        cmd: "aftman add rojo-rbx/rojo",
+        url: "https://github.com/rojo-rbx/rojo"
+      },
+      {
+        cat: "roblox", badge: "Framework Luau", cls: "b-roblox",
+        name: "Sleitnick/Knit",
+        desc: "Framework leve Service/Controller em Luau para organizar comunicação Cliente-Servidor sem espaguete.",
+        cmd: "https://github.com/Sleitnick/Knit",
+        url: "https://github.com/Sleitnick/Knit"
+      },
+      {
+        cat: "roblox", badge: "TypeScript + DI", cls: "b-roblox",
+        name: "roblox-ts + rbxts-flamework/flamework",
+        desc: "Escreva sistemas de Roblox em TypeScript estritamente tipado com Flamework (evita 90% dos bugs de runtime que IAs cometem em Luau solto).",
+        cmd: "npm init roblox-ts",
+        url: "https://github.com/roblox-ts/roblox-ts"
+      },
+      {
+        cat: "roblox", badge: "Runtime Luau", cls: "b-roblox",
+        name: "lune-org/lune",
+        desc: "Executor Luau standalone fora do Studio — ótimo para rodar testes automatizados, build de mapas e scripts CI/CD.",
+        cmd: "aftman add lune-org/lune",
+        url: "https://github.com/lune-org/lune"
+      },
+      {
+        cat: "roblox", badge: "Agent Skills Roblox", cls: "b-roblox",
+        name: "EL4CTEO/roblox-skills & MSayib/roblox-dev-skill",
+        desc: "Skills prontas de arquitetura Roblox, segurança anti-exploit, networking correto e boas práticas de Luau com MCP.",
+        cmd: "git clone https://github.com/MSayib/roblox-dev-skill",
+        url: "https://github.com/MSayib/roblox-dev-skill"
+      },
+      {
+        cat: "roblox", badge: "MCP Studio Extras", cls: "b-roblox",
+        name: "jundayoo/roblox-studio-ultimate-mcp (+ weppy-roblox-mcp / Chrrxs)",
+        desc: "Servidores MCP da comunidade com edição granular de scripts, backups automáticos, terreno ao vivo e captura de tela por peer.",
+        cmd: "https://github.com/jundayoo/roblox-studio-ultimate-mcp",
+        url: "https://github.com/jundayoo/roblox-studio-ultimate-mcp"
+      },
+
+      // VIDEO & IMAGEM OPEN SOURCE (ALTERNATIVAS HIGGSFIELD)
+      {
+        cat: "video", badge: "Vídeo por Código", cls: "b-video",
+        name: "remotion-dev/skills (Remotion Agent Skills)",
+        desc: "Grátis para uso pessoal/pequeno porte: ensina o agente a criar Reels, vinhetas e vídeos de divulgação profissionais em React/código (zero marca d'água).",
+        cmd: "npx skills add remotion-dev/skills",
+        url: "https://github.com/remotion-dev/skills"
+      },
+      {
+        cat: "video", badge: "Pipeline Local", cls: "b-video",
+        name: "comfyanonymous/ComfyUI",
+        desc: "Engine local modular (sem mensalidade nem limites da nuvem) para encadear geração de imagem + upscaling + vídeo em sua própria GPU.",
+        cmd: "git clone https://github.com/comfyanonymous/ComfyUI",
+        url: "https://github.com/comfyanonymous/ComfyUI"
+      },
+      {
+        cat: "video", badge: "Vídeo Open Source", cls: "b-video",
+        name: "Wan-Video/Wan2.1 & Lightricks/LTX-Video",
+        desc: "Principais modelos open-weights Text-to-Video / Image-to-Video (inclui Wan2.1 1.3B para GPU doméstica via ComfyUI).",
+        cmd: "git clone https://github.com/Wan-Video/Wan2.1",
+        url: "https://github.com/Wan-Video/Wan2.1"
+      },
+      {
+        cat: "video", badge: "Imagem Open Source", cls: "b-video",
+        name: "black-forest-labs/flux (FLUX.1 Schnell / Dev)",
+        desc: "Família open-weights líder em qualidade fotorrealista e texto em imagem (roda local dentro do ComfyUI sem créditos pagos).",
+        cmd: "git clone https://github.com/black-forest-labs/flux",
+        url: "https://github.com/black-forest-labs/flux"
+      },
+
+      // JA INSTALADOS NO ANTIGRAVITY
+      {
+        cat: "installed", badge: "Já Ativo", cls: "b-installed",
+        name: "Roblox_Studio MCP (31 ferramentas) + skill roblox-master-builder",
+        desc: "Conectado nativamente ao seu Studio (execute_luau, generate_scene, generate_mesh, generate_material, start_stop_play, screen_capture, etc.).",
+        cmd: "C:\\Users\\jvara\\.gemini\\config\\skills\\roblox-master-builder\\SKILL.md",
+        url: ""
+      },
+      {
+        cat: "installed", badge: "Já Ativo", cls: "b-installed",
+        name: "chrome-devtools-plugin (6 skills + MCP)",
+        desc: "Inclui chrome-devtools, a11y-debugging, cookie-debugging, debug-optimize-lcp, memory-leak-debugging e troubleshooting.",
+        cmd: "C:\\Users\\jvara\\.gemini\\config\\plugins\\chrome-devtools-plugin",
+        url: ""
+      },
+      {
+        cat: "installed", badge: "Já Ativo", cls: "b-installed",
+        name: "Skills Nativas do Antigravity (ECC + Built-in)",
+        desc: "generative_ui (widgets visuais interativos), agy-customizations, swarm, automation e plugin manager já prontos para usar.",
+        cmd: "C:\\Users\\jvara\\.gemini\\antigravity\\builtin\\skills",
+        url: ""
+      }
+    ];
+
+    let activeCat = "all";
+    const grid = document.getElementById("grid");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      grid.innerHTML = "";
+      ITEMS.filter(it => {
+        if (activeCat !== "all" && it.cat !== activeCat) return false;
+        if (q && !`${it.name} ${it.desc} ${it.cmd}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).forEach(it => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div>
+            <div class="item-head">
+              <h3>${it.name}</h3>
+              <span class="badge ${it.cls}">${it.badge}</span>
+            </div>
+            <p style="margin-top:8px;">${it.desc}</p>
+          </div>
+          <div>
+            <div class="cmd-box">${it.cmd}</div>
+            <div class="actions" style="margin-top:10px;">
+              <button class="btn btn-primary btn-copy">Copiar Comando / Caminho</button>
+              ${it.url ? `<a class="btn btn-dark" href="${it.url}" target="_blank" rel="noopener">Abrir GitHub</a>` : ""}
+            </div>
+          </div>
+        `;
+        div.querySelector(".btn-copy").addEventListener("click", () => {
+          navigator.clipboard.writeText(it.cmd).then(() => showToast("Copiado!"));
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+    document.getElementById("searchInput").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

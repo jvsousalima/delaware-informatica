@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordem de Serviço e Recibo — Delaware Informática</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #111827;
+        background: #f3f4f6;
+        font-size: 12.5px;
+      }
+      .sheet {
+        max-width: 800px;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 28px 34px;
+        border: 1px solid #d1d5db;
+      }
+      @media print {
+        body {
+          background: #fff;
+        }
+        .sheet {
+          margin: 0;
+          border: none;
+          padding: 0;
+          max-width: 100%;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #111827;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      .top h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .os-num {
+        text-align: right;
+        font-family: monospace;
+        font-size: 13px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .box {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .box h2 {
+        margin: 0 0 8px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #065f46;
+      }
+      .field {
+        margin-bottom: 6px;
+      }
+      .checks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        font-size: 12px;
+      }
+      .terms {
+        font-size: 11px;
+        color: #4b5563;
+        line-height: 1.45;
+      }
+      .sigs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 28px;
+      }
+      .sig {
+        border-top: 1px solid #374151;
+        padding-top: 5px;
+        text-align: center;
+        font-size: 11.5px;
+      }
+      .btn-print {
+        background: #10b981;
+        color: #090b0e;
+        border: none;
+        padding: 9px 16px;
+        font-weight: 700;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-bottom: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <div class="no-print">
+        <button class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+
+      <div class="top">
+        <div>
+          <h1>Delaware Informática</h1>
+          <div>Miramar, João Pessoa - PB · WhatsApp: (83) 98786-5353</div>
+        </div>
+        <div class="os-num">
+          <strong>ORDEM DE SERVIÇO Nº ________</strong><br />
+          Entrada: ____/____/2026 &nbsp; Hora: ____:____
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h2>Dados do Cliente</h2>
+          <div class="field">Nome / Empresa: ___________________________________</div>
+          <div class="field">Telefone / WhatsApp: ______________________________</div>
+          <div class="field">Bairro / Endereço: _________________________________</div>
+        </div>
+        <div class="box">
+          <h2>Dados do Equipamento</h2>
+          <div class="field">Tipo: ( ) Notebook &nbsp; ( ) PC Desktop &nbsp; ( ) Outro</div>
+          <div class="field">Marca / Modelo: ___________________________________</div>
+          <div class="field">Nº de Série / Senha: _______________________________</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Checklist Visual e Acessórios na Entrada</h2>
+        <div class="checks">
+          <span>[ ] Carregador / Fonte</span>
+          <span>[ ] Bolsa / Case</span>
+          <span>[ ] Bateria</span>
+          <span>[ ] Liga na entrada</span>
+          <span>[ ] Tela sem trincas</span>
+          <span>[ ] Carcaça sem avarias</span>
+        </div>
+        <div class="field" style="margin-top: 8px;">
+          Observações / Defeito relatado: ______________________________________________________________________
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Serviços Executados &amp; Valores</h2>
+        <div class="field">Descrição do serviço: _______________________________________________________________________________</div>
+        <div class="field">Peças substituídas: _________________________________________________________________________________</div>
+        <div class="field" style="margin-top: 8px;">
+          Atendimento: ( ) Base Miramar (Taxa R$ 0,00) &nbsp;|&nbsp; ( ) Domicílio João Pessoa (Taxa R$ 60,00)
+        </div>
+        <div class="field" style="margin-top: 8px; font-size: 14px;">
+          <strong>Valor Total: R$ ______________</strong> &nbsp;&nbsp;|&nbsp;&nbsp;
+          Forma de pagamento: ( ) Pix &nbsp; ( ) Cartão &nbsp; ( ) Dinheiro
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Termo de Garantia e Retirada</h2>
+        <p class="terms">
+          1. A Delaware Informática oferece garantia de <strong>3 a 6 meses</strong> sobre os serviços executados e peças fornecidas, conforme especificado neste recibo, contada a partir da data de entrega.<br />
+          2. A garantia não cobre danos físicos, derramamento de líquidos, quedas, oscilações elétricas, vírus ou intervenções de terceiros após a entrega.<br />
+          3. Backup de dados é de responsabilidade do cliente, salvo quando contratado expressamente na Ordem de Serviço.
+        </p>
+      </div>
+
+      <div class="sigs">
+        <div class="sig">Delaware Informática · Técnico Responsável</div>
+        <div class="sig">Cliente · Recebi o equipamento testado e funcionando</div>
+      </div>
+    </div>
+  </body>
+</html>

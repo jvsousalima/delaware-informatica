@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospecção B2B TI (20 Empresas) — Delaware Informática</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #090c12;
+      color: #e2e8f0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .counters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .pill {
+      background: #111722;
+      border: 1px solid #1e293b;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .pill strong { color: #38bdf8; }
+    .pill.green strong { color: #22c55e; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input, select {
+      background: #111722;
+      border: 1px solid #263347;
+      color: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: #0f141e;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .company-name {
+      margin: 0;
+      font-size: 16px;
+      color: #f8fafc;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .tag {
+      background: #161f2e;
+      border: 1px solid #253348;
+      color: #cbd5e1;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .tag.bairro { color: #7dd3fc; border-color: #1e3a5f; }
+    .tag.tel { color: #e2e8f0; font-weight: 600; }
+    .status-select {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .msg-box {
+      width: 100%;
+      min-height: 112px;
+      background: #0a0d14;
+      border: 1px solid #1e293b;
+      color: #dbeafe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .msg-box:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-wa:hover { background: #15803d; }
+    .btn-copy {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #273549; }
+    .hint {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Painel B2B — Contratos Mensais de TI (5 a 20 PCs)</h1>
+        <p class="subtitle">20 empresas reais em João Pessoa - PB | Plano R$ 60 a R$ 90/PC (a partir de R$ 500/mês) | Base Miramar</p>
+      </div>
+      <div class="counters">
+        <div class="pill">Visíveis: <strong id="cTotal">20</strong></div>
+        <div class="pill green">Enviados: <strong id="cEnviados">0</strong></div>
+        <div class="pill">Responderam: <strong id="cResp">0</strong></div>
+        <div class="pill green">Fechados: <strong id="cFechados">0</strong></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input type="search" id="fBusca" placeholder="Buscar empresa, nicho ou telefone..." oninput="render()" />
+      <select id="fNicho" onchange="render()">
+        <option value="">Todos os Nichos</option>
+        <option value="Contabilidade">Contabilidade (5)</option>
+        <option value="Clínica / Diagnóstico">Clínica / Diagnóstico (5)</option>
+        <option value="Imobiliária">Imobiliária (4)</option>
+        <option value="Advocacia">Advocacia (3)</option>
+        <option value="Escola / Autopeças">Escola / Autopeças (3)</option>
+      </select>
+      <select id="fBairro" onchange="render()">
+        <option value="">Todos os Bairros</option>
+      </select>
+      <select id="fStatus" onchange="render()">
+        <option value="">Todos os Status</option>
+        <option value="Pendente">Pendente</option>
+        <option value="Enviado">Enviado</option>
+        <option value="Respondeu">Respondeu</option>
+        <option value="Fechado">Fechado</option>
+      </select>
+    </div>
+
+    <section class="cards" id="lista"></section>
+  </div>
+
+  <script>
+    const KEY = "delaware_b2b_manutencao_v1";
+    const leads = [
+      {
+        id: 1,
+        nome: "MW Consultoria & Assessoria Contábil",
+        categoria: "Contabilidade",
+        nicho: "Escritório de Contabilidade",
+        bairro: "Miramar",
+        telefone: "(83) 99636-6660",
+        wa: "5583996366660",
+        msg: "Olá, equipe da MW Consultoria & Assessoria Contábil (Miramar)! Tudo bem? Sou técnico da Delaware Informática, aqui do Miramar mesmo, com atendimento rápido em toda João Pessoa.\n\nSabemos que computador travando ou lento em época de fechamento fiscal atrasa toda a equipe. Trabalhamos com um Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês) para manter as estações sempre estáveis.\n\nPosso passar uma proposta rápida sem compromisso? Nosso site: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 2,
+        nome: "Consultab Assessoria Contábil",
+        categoria: "Contabilidade",
+        nicho: "Escritório de Contabilidade",
+        bairro: "Miramar",
+        telefone: "(83) 3244-1470",
+        wa: "558332441470",
+        msg: "Olá, equipe da Consultab Assessoria Contábil, aqui no Miramar! Sou técnico da Delaware Informática (também com base no Miramar e atendimento ágil em João Pessoa).\n\nEm escritório contábil, máquina parada durante entrega de obrigações gera gargalo imediato. Oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nSe fizer sentido conversarmos sobre o parque de máquinas de vocês, fico à disposição: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 3,
+        nome: "LH Contabilidade & Consultoria",
+        categoria: "Contabilidade",
+        nicho: "Escritório de Contabilidade",
+        bairro: "Cabo Branco",
+        telefone: "(83) 98666-1991",
+        wa: "5583986661991",
+        msg: "Olá, pessoal da LH Contabilidade & Consultoria (Cabo Branco)! Tudo certo? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nPara evitar computadores lentos ou parados em dias de fechamento fiscal e folha, temos um Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) entre R$ 60 e R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nQuer que eu envie uma simulação rápida para o tamanho da sua equipe? Site: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 4,
+        nome: "LCJ Contabilidade",
+        categoria: "Contabilidade",
+        nicho: "Escritório de Contabilidade",
+        bairro: "Torre",
+        telefone: "(83) 98842-7595",
+        wa: "5583988427595",
+        msg: "Olá, equipe da LCJ Contabilidade (Torre)! Sou técnico da Delaware Informática, com base próxima no Miramar e atendimento em toda João Pessoa.\n\nCuidamos de escritórios contábeis para evitar aquecimento, lentidão e paradas inesperadas na semana de guias e declarações. Nosso Plano Mensal de Suporte e Manutenção Preventiva inclui limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado por R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPodemos conversar 5 minutinhos sobre a estrutura de TI de vocês? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 5,
+        nome: "Contabilizze Assessoria Contábil",
+        categoria: "Contabilidade",
+        nicho: "Escritório de Contabilidade",
+        bairro: "Torre",
+        telefone: "(83) 3512-4370",
+        wa: "558335124370",
+        msg: "Olá, equipe da Contabilizze Assessoria Contábil, na Torre! Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nAjudamos contabilidades a eliminar travamentos em sistemas fiscais com nosso Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nCaso queiram comparar com o suporte atual de vocês, deixo nosso site: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 6,
+        nome: "Dental Gold",
+        categoria: "Clínica / Diagnóstico",
+        nicho: "Clínica Odontológica",
+        bairro: "Miramar",
+        telefone: "(83) 2107-8900",
+        wa: "558321078900",
+        msg: "Olá, equipe da Dental Gold (Miramar)! Tudo bem? Sou técnico da Delaware Informática, aqui do Miramar, com atendimento rápido em toda João Pessoa.\n\nNa recepção e nos consultórios, um computador travando atrasa agenda e prontuário de pacientes. Oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso enviar os detalhes para a administração avaliar sem compromisso? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 7,
+        nome: "Cinthia Maia Odontologia",
+        categoria: "Clínica / Diagnóstico",
+        nicho: "Clínica Odontológica",
+        bairro: "Miramar",
+        telefone: "(83) 99125-7275",
+        wa: "5583991257275",
+        msg: "Olá, equipe da Cinthia Maia Odontologia (Miramar)! Tudo bem? Sou técnico da Delaware Informática, também no Miramar, atendendo toda João Pessoa.\n\nPara manter os computadores da recepção e das salas sempre rápidos e sem risco de parar no meio de um atendimento, temos o Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nSe quiserem conhecer melhor nosso trabalho: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 8,
+        nome: "Aya Imagem Diagnóstico",
+        categoria: "Clínica / Diagnóstico",
+        nicho: "Diagnóstico por Imagem",
+        bairro: "Manaíra",
+        telefone: "(83) 99824-4018",
+        wa: "5583998244018",
+        msg: "Olá, equipe da Aya Imagem (Manaíra)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em João Pessoa).\n\nEm diagnóstico por imagem, estações de laudo e recepção não podem ficar lentas nem superaquecer. Nosso Plano Mensal de Suporte e Manutenção Preventiva cobre limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado por R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso encaminhar uma apresentação rápida para a gestão? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 9,
+        nome: "Promedica Laboratório",
+        categoria: "Clínica / Diagnóstico",
+        nicho: "Laboratório Clínico",
+        bairro: "Manaíra",
+        telefone: "(83) 3222-3003",
+        wa: "558332223003",
+        msg: "Olá, equipe do Promedica Laboratório (Manaíra)! Sou técnico da Delaware Informática (base no Miramar, atendimento ágil em toda João Pessoa).\n\nPara evitar lentidão no cadastro de exames e entrega de laudos, oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nFico à disposição caso queiram avaliar uma parceria preventiva: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 10,
+        nome: "Laboratório Análise",
+        categoria: "Clínica / Diagnóstico",
+        nicho: "Laboratório de Análises",
+        bairro: "Expedicionários",
+        telefone: "(83) 3208-5353",
+        wa: "558332085353",
+        msg: "Olá, equipe do Laboratório Análise (Expedicionários)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nSabemos que cada minuto com PC parado no atendimento ao paciente pesa na rotina do laboratório. Temos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nNosso portfólio de atendimento B2B está em: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 11,
+        nome: "Eduardo Torres Consultoria Imobiliária",
+        categoria: "Imobiliária",
+        nicho: "Imobiliária",
+        bairro: "Manaíra",
+        telefone: "(83) 98832-6098",
+        wa: "5583988326098",
+        msg: "Olá, equipe da Eduardo Torres Consultoria Imobiliária (Manaíra)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em João Pessoa).\n\nPara que os computadores de atendimento, contratos e CRM da imobiliária não fiquem lentos no meio das negociações, oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso mandar uma proposta enxuta sem compromisso? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 12,
+        nome: "Trovu Imobiliária",
+        categoria: "Imobiliária",
+        nicho: "Imobiliária",
+        bairro: "Manaíra",
+        telefone: "(83) 98841-8272",
+        wa: "5583988418272",
+        msg: "Olá, pessoal da Trovu Imobiliária (Manaíra)! Tudo certo? Sou técnico da Delaware Informática (base no Miramar, atendimento em toda João Pessoa).\n\nCuidamos da manutenção preventiva de escritórios imobiliários para evitar máquina travando com sistemas de locação, fichas e contratos. Nosso Plano Mensal inclui limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado por R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nQuer ver como funciona na prática? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 13,
+        nome: "PLANO 83 Imobiliária",
+        categoria: "Imobiliária",
+        nicho: "Imobiliária",
+        bairro: "Altiplano",
+        telefone: "(83) 99112-6529",
+        wa: "5583991126529",
+        msg: "Olá, equipe da PLANO 83 Imobiliária (Altiplano)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nPara manter os PCs e notebooks da equipe rodando sem engasgos no atendimento aos clientes, trabalhamos com Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso te enviar os detalhes sem compromisso? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 14,
+        nome: "Oliveira Corretor de Imóveis",
+        categoria: "Imobiliária",
+        nicho: "Imobiliária",
+        bairro: "Bancários",
+        telefone: "(83) 98860-2684",
+        wa: "5583988602684",
+        msg: "Olá, equipe da Oliveira Corretor de Imóveis (Bancários)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nSe os computadores do escritório começarem a aquecer ou travar durante atendimento e emissão de contratos, temos um Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nConfira nosso trabalho em: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 15,
+        nome: "Vita Advocacia e Consultoria",
+        categoria: "Advocacia",
+        nicho: "Escritório de Advocacia",
+        bairro: "Miramar",
+        telefone: "(83) 3222-0222",
+        wa: "558332220222",
+        msg: "Olá, equipe da Vita Advocacia e Consultoria (Miramar)! Tudo bem? Sou técnico da Delaware Informática, aqui do Miramar, com atendimento rápido em João Pessoa.\n\nEm escritório de advocacia, computador travando em protocolo no PJe ou audiência gera estresse desnecessário. Oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nFico à disposição caso queiram conhecer nossos planos: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 16,
+        nome: "Mouzalas Azevedo Advocacia",
+        categoria: "Advocacia",
+        nicho: "Escritório de Advocacia",
+        bairro: "Miramar",
+        telefone: "(83) 3225-8010",
+        wa: "558332258010",
+        msg: "Olá, equipe do escritório Mouzalas Azevedo Advocacia (Miramar)! Sou técnico da Delaware Informática, também com base no Miramar.\n\nPara manter todas as estações de trabalho estáveis, silenciosas e livres de lentidão nos prazos processuais, contamos com Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nMais detalhes em: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 17,
+        nome: "CR Advocacia",
+        categoria: "Advocacia",
+        nicho: "Escritório de Advocacia",
+        bairro: "Altiplano",
+        telefone: "(83) 98827-5971",
+        wa: "5583988275971",
+        msg: "Olá, equipe da CR Advocacia (Altiplano)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nPara evitar paradas inesperadas de computadores durante peticionamento ou reuniões, temos o Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso enviar uma proposta rápida para o escritório? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 18,
+        nome: "Cultura Inglesa (Tambauzinho)",
+        categoria: "Escola / Autopeças",
+        nicho: "Escola de Idiomas",
+        bairro: "Tambauzinho",
+        telefone: "(83) 98827-3798",
+        wa: "5583988273798",
+        msg: "Olá, equipe da Cultura Inglesa (Tambauzinho)! Tudo bem? Sou técnico da Delaware Informática (base próxima no Miramar, atendimento rápido em João Pessoa).\n\nEntre secretaria, recepção e computadores de apoio às aulas, máquina lenta atrapalha a rotina escolar. Oferecemos Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nPosso enviar os detalhes para a coordenação? https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 19,
+        nome: "Wizard João Pessoa (Bancários)",
+        categoria: "Escola / Autopeças",
+        nicho: "Escola de Idiomas",
+        bairro: "Bancários",
+        telefone: "(83) 3204-0101",
+        wa: "558332040101",
+        msg: "Olá, equipe da Wizard Bancários! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nPara manter os computadores da secretaria, comercial e laboratório sempre rápidos e sem travar em horário de aula, temos o Plano Mensal de Suporte e Manutenção Preventiva (limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado) de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nConheça nosso atendimento B2B: https://delaware-informatica.vercel.app/"
+      },
+      {
+        id: 20,
+        nome: "Auri Auto Peças",
+        categoria: "Escola / Autopeças",
+        nicho: "Autopeças Estruturada",
+        bairro: "Bancários",
+        telefone: "(83) 3255-7000",
+        wa: "558332557000",
+        msg: "Olá, equipe da Auri Auto Peças (Bancários)! Tudo bem? Sou técnico da Delaware Informática (base no Miramar, atendimento rápido em toda João Pessoa).\n\nEm autopeças, balcão e caixa não podem parar com computador lento por poeira ou aquecimento. Nosso Plano Mensal de Suporte e Manutenção Preventiva inclui limpeza interna, troca de pasta térmica, otimização e suporte corretivo ilimitado de R$ 60 a R$ 90 por computador/mês (planos a partir de R$ 500/mês).\n\nFico à disposição caso queiram avaliar: https://delaware-informatica.vercel.app/"
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (!state.status) state.status = {};
+    if (!state.customMsg) state.customMsg = {};
+
+    const bSel = document.getElementById("fBairro");
+    [...new Set(leads.map(l => l.bairro))].sort().forEach(b => {
+      const o = document.createElement("option");
+      o.value = b;
+      o.textContent = b;
+      bSel.appendChild(o);
+    });
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      updateCounters();
+    }
+
+    function updateCounters() {
+      const sts = leads.map(l => state.status[l.id] || "Pendente");
+      document.getElementById("cEnviados").textContent = sts.filter(s => s !== "Pendente").length;
+      document.getElementById("cResp").textContent = sts.filter(s => s === "Respondeu").length;
+      document.getElementById("cFechados").textContent = sts.filter(s => s === "Fechado").length;
+    }
+
+    function changeStatus(id, val) {
+      state.status[id] = val;
+      save();
+    }
+
+    function updateMsg(id, val) {
+      state.customMsg[id] = val;
+      save();
+      const link = document.getElementById(`wa-${id}`);
+      const lead = leads.find(l => l.id === id);
+      if (link && lead) {
+        link.href = `https://wa.me/${lead.wa}?text=${encodeURIComponent(val)}`;
+      }
+    }
+
+    function markSent(id) {
+      if ((state.status[id] || "Pendente") === "Pendente") {
+        state.status[id] = "Enviado";
+        save();
+        const sel = document.getElementById(`st-${id}`);
+        if (sel) sel.value = "Enviado";
+      }
+    }
+
+    async function copyMsg(id, btn) {
+      const box = document.getElementById(`msg-${id}`);
+      try {
+        await navigator.clipboard.writeText(box.value);
+        const orig = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      } catch {
+        box.select();
+        document.execCommand("copy");
+      }
+    }
+
+    function render() {
+      const q = document.getElementById("fBusca").value.trim().toLowerCase();
+      const n = document.getElementById("fNicho").value;
+      const b = document.getElementById("fBairro").value;
+      const s = document.getElementById("fStatus").value;
+
+      const filtered = leads.filter(l => {
+        const st = state.status[l.id] || "Pendente";
+        if (q && !l.nome.toLowerCase().includes(q) && !l.nicho.toLowerCase().includes(q) && !l.telefone.includes(q)) return false;
+        if (n && l.categoria !== n) return false;
+        if (b && l.bairro !== b) return false;
+        if (s && st !== s) return false;
+        return true;
+      });
+
+      document.getElementById("cTotal").textContent = filtered.length;
+      const lista = document.getElementById("lista");
+
+      lista.innerHTML = filtered.map(l => {
+        const st = state.status[l.id] || "Pendente";
+        const texto = state.customMsg[l.id] !== undefined ? state.customMsg[l.id] : l.msg;
+        const waUrl = `https://wa.me/${l.wa}?text=${encodeURIComponent(texto)}`;
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="company-name">${l.id}. ${l.nome}</h2>
+                <div class="meta">
+                  <span class="tag">${l.nicho}</span>
+                  <span class="tag bairro">${l.bairro}</span>
+                  <span class="tag tel">${l.telefone}</span>
+                </div>
+              </div>
+              <select id="st-${l.id}" class="status-select" onchange="changeStatus(${l.id}, this.value)">
+                ${["Pendente", "Enviado", "Respondeu", "Fechado"].map(opt =>
+                  `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+            </div>
+
+            <textarea id="msg-${l.id}" class="msg-box" oninput="updateMsg(${l.id}, this.value)">${texto}</textarea>
+
+            <div class="actions">
+              <div class="btn-group">
+                <a id="wa-${l.id}" class="btn-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="markSent(${l.id})">
+                  Enviar no WhatsApp
+                </a>
+                <button type="button" class="btn-copy" onclick="copyMsg(${l.id}, this)">
+                  Copiar Texto
+                </button>
+              </div>
+              <span class="hint">Você pode editar a mensagem acima antes de enviar.</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateCounters();
+    }
+
+    render();
+  </script>
+</body>
+</html>

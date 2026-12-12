@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #090b0e;
+    color: #f4f6f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #090b0e;
+    color: #f4f6f8;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Magic UI BorderBeam conic rotation */
+@keyframes magic-spin {
+  to {
+    transform: translate(-25%, -25%) rotate(360deg);
+  }
+}
+
+.magic-border-spin {
+  transform: translate(-25%, -25%) rotate(0deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .magic-border-spin {
+    animation: magic-spin 6s linear infinite;
+  }
+}
+
+/* Magic UI Marquee horizontal loop */
+@keyframes magic-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: magic-marquee 26s linear infinite;
+  }
+}
+
+/* Uiverse ping dot & shimmer CTA sweep */
+@keyframes uiverse-ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .uiverse-ping {
+    animation: uiverse-ping-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes uiverse-streak {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .uiverse-shimmer-streak {
+    animation: uiverse-streak 4.2s ease-in-out infinite;
+  }
+}
+
+/* Accessible Tabs indicator via aria-selected (WCAG 1.4.1 non-color shape cue) */
+.dlw-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-end: 0;
+  border-block-end: 3px solid #10b981;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Native <details> Accordion animation (modern-web-guidance) */
+.dlw-faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.dlw-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dlw-faq-item > summary .dlw-chevron {
+  transform: rotate(0deg);
+}
+
+.dlw-faq-item[open] > summary .dlw-chevron {
+  transform: rotate(180deg);
+  color: #34d399;
+}
+
+.dlw-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.dlw-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dlw-faq-item > summary .dlw-chevron {
+    transition: transform 0.22s ease, color 0.2s ease;
+  }
+
+  .dlw-faq-item::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

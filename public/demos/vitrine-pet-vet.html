@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Shop & Clínica Veterinária em João Pessoa - PB | Agendamento Direto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #071310;
+      --surface: #0d1d18;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --hero-glow: rgba(16, 185, 129, 0.22);
+      --btn-fg: #052e22;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: #f4f7f6;
+      transition: background-color 0.25s ease;
+    }
+    .font-display { font-family: var(--font-display); }
+    .theme-accent { color: var(--accent); }
+    .theme-bg { background-color: var(--accent); color: var(--btn-fg); }
+    .theme-soft { background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .hero-surface {
+      background: radial-gradient(circle at 82% 18%, var(--hero-glow), transparent 46%),
+                  linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); }
+    .pill-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    body.layout-editorial .hero-grid {
+      grid-template-columns: 1fr !important;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    body.layout-editorial .hero-cta-row { justify-content: center; }
+    body.layout-editorial .hero-badge-row { justify-content: center; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Barra de Personalização (?preview=1) -->
+  <div id="customizerBar" class="sticky top-0 z-50 border-b border-emerald-500/30 bg-slate-950/95 backdrop-blur px-4 py-2.5 text-xs">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-semibold text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span>MODO DEMONSTRAÇÃO • PERSONALIZE &amp; EXPORTE EM 1 CLIQUE</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="edNome" type="text" placeholder="Nome do Pet Shop" class="rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-white w-40 outline-none focus:border-emerald-400" />
+        <input id="edBairro" type="text" placeholder="Bairro" class="rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-white w-28 outline-none focus:border-emerald-400" />
+        <input id="edTel" type="text" placeholder="(83) 99999-9999" class="rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-white w-32 outline-none focus:border-emerald-400" />
+        <select id="edTema" onchange="applyFromBar()" class="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-white outline-none">
+          <option value="esmeralda">Tema: Verde Botânico</option>
+          <option value="terracota">Tema: Terracota Caramelo</option>
+          <option value="oceano">Tema: Azul PetCare</option>
+        </select>
+        <select id="edLayout" onchange="applyFromBar()" class="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-white outline-none">
+          <option value="split">Layout: Vitrine Split</option>
+          <option value="editorial">Layout: Editorial Central</option>
+        </select>
+        <button type="button" onclick="applyFromBar()" class="rounded bg-emerald-500 px-3 py-1 font-bold text-slate-950 hover:bg-emerald-400">Aplicar</button>
+        <button type="button" onclick="copyShareUrl(this)" class="rounded border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-200 hover:bg-emerald-500/20">Copiar Link</button>
+        <button type="button" onclick="downloadCleanHtml(this)" class="rounded border border-sky-500/40 bg-sky-500/15 px-3 py-1 font-semibold text-sky-200 hover:bg-sky-500/25">Baixar HTML Pronto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-white/10 bg-black/30 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 theme-accent">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
+            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+          </svg>
+        </div>
+        <div>
+          <strong id="hdrNome" class="block text-base font-bold tracking-tight text-white">Miramar Pet Shop &amp; Vet</strong>
+          <span id="hdrSub" class="block text-xs text-slate-400">Miramar • João Pessoa - PB</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#checkin" class="hover:text-white transition">Agendar Banho &amp; Vet</a>
+        <a href="#cuidados" class="hover:text-white transition">Estrutura &amp; Cuidados</a>
+        <a href="#localizacao" class="hover:text-white transition">Localização</a>
+      </nav>
+      <a id="hdrWa" href="#" target="_blank" rel="noopener noreferrer" class="theme-bg inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold shadow-lg transition hover:opacity-90">
+        <span>Chamar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-surface relative overflow-hidden border-b border-white/10">
+    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=80" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15" />
+    <div class="relative mx-auto max-w-6xl px-4 py-16 md:py-22">
+      <div class="hero-grid grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <div class="hero-badge-row flex flex-wrap items-center gap-2 mb-5">
+            <span id="heroBadge" class="theme-soft inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold">
+              <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+              Banho, Tosa &amp; Veterinária em Miramar
+            </span>
+          </div>
+          <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+            Cuidado carinhoso, banho sem estresse e saúde em dia para o seu melhor amigo.
+          </h1>
+          <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Atendimento com hora marcada para evitar espera na gaiola, produtos hipoalergênicos, acompanhamento veterinário e delivery rápido no bairro.
+          </p>
+          <div class="hero-cta-row mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#checkin" class="theme-bg inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold shadow-xl transition hover:opacity-90">
+              Agendar Banho ou Consulta
+            </a>
+            <a href="#cuidados" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition">
+              Conhecer Estrutura
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-2xl">
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=80" alt="Banho e cuidados pet" class="h-full w-full object-cover" onerror="this.style.opacity='0.15'" />
+            </div>
+            <div class="flex items-center justify-between px-4 py-3 text-xs border-t border-white/10 bg-black/40">
+              <span class="font-semibold theme-accent">Ambiente Climatizado &amp; Toalhas Esterilizadas</span>
+              <span id="badgeSub" class="text-slate-400">Miramar, PB</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/35 p-5">
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="font-bold uppercase tracking-wider text-slate-400">Atendimento Pet</span>
+              <span class="theme-soft rounded border px-2 py-0.5 font-semibold">Leva &amp; Traz no Bairro</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div><span class="block text-xs text-slate-400">Unidade</span><strong id="cardNome" class="text-white">Miramar Pet Shop &amp; Vet</strong></div>
+              <div><span class="block text-xs text-slate-400">Bairro</span><strong id="cardBairro" class="text-white">Miramar, João Pessoa - PB</strong></div>
+              <div><span class="block text-xs text-slate-400">Funcionamento</span><strong class="text-white">Seg a Sáb 08h–18h</strong></div>
+              <div><span class="block text-xs text-slate-400">WhatsApp Direto</span><strong id="cardTel" class="theme-accent">(83) 99609-9427</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Check-in Rápido do Pet -->
+  <section id="checkin" class="mx-auto max-w-6xl px-4 py-16">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest theme-accent">Check-in Pet em 3 Cliques</span>
+      <h2 class="font-display mt-2 text-3xl font-bold text-white">Reserve o Horário ou Peça Delivery no WhatsApp</h2>
+      <p class="mt-2 text-sm text-slate-400">Selecione o perfil do seu pet e o serviço desejado para já enviar tudo organizado para nossa equipe.</p>
+    </div>
+
+    <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8 grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7 space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Espécie e Porte</label>
+          <div id="petGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. Serviço / Pedido</label>
+          <div id="svcGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">3. Turno ou Leva &amp; Traz</label>
+          <div id="turnoGrid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+        <div>
+          <label for="petNomeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nome do Pet ou Raça (Opcional)</label>
+          <input id="petNomeInput" type="text" oninput="updateMsg()" placeholder="Ex.: Thor (Shih-tzu), precisa de tosa higiênica..." class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-400" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-white/10 bg-black/40 p-5">
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Prévia da Mensagem no WhatsApp</span>
+          <pre id="msgPreview" class="whitespace-pre-wrap rounded-lg border border-white/10 bg-white/[0.03] p-4 text-xs leading-relaxed text-slate-200 font-sans"></pre>
+        </div>
+        <a id="checkinWa" href="#" target="_blank" rel="noopener noreferrer" class="theme-bg mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold shadow-lg transition hover:opacity-90">
+          Confirmar Atendimento no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estrutura e Galeria -->
+  <section id="cuidados" class="border-t border-white/10 bg-white/[0.02] py-16">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest theme-accent">Carinho &amp; Segurança</span>
+        <h2 class="font-display mt-2 text-3xl font-bold text-white">Estrutura Pensada para o Bem-Estar do Seu Pet</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+          <div class="aspect-[16/10] w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80" alt="Banho e tosa" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-base font-bold text-white">Banho Terapêutico &amp; Tosa</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Shampoos suaves, secagem silenciosa e hora marcada para zero estresse.</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+          <div class="aspect-[16/10] w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=800&q=80" alt="Consultório veterinário" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-base font-bold text-white">Consultório &amp; Vacinas</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Acompanhamento clínico preventivo, protocolo de vacinação e vermifugação.</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+          <div class="aspect-[16/10] w-full overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Pet shop e delivery" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-base font-bold text-white">Pet Shop &amp; Delivery Rápido</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Rações super premium, petiscos e antipulgas entregues rápido no seu prédio.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização & Footer -->
+  <section id="localizacao" class="mx-auto max-w-6xl px-4 py-14">
+    <div class="grid gap-6 md:grid-cols-12 items-center rounded-2xl border border-white/10 bg-black/30 p-6">
+      <div class="md:col-span-5 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest theme-accent">Como Chegar</span>
+        <h2 id="mapTitle" class="font-display text-2xl font-bold text-white">Localização em Miramar</h2>
+        <p id="mapDesc" class="text-sm text-slate-400">Fácil acesso e opção de Leva &amp; Traz no bairro e região em João Pessoa - PB.</p>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a id="mapLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10">Abrir no Google Maps</a>
+          <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer" class="theme-bg rounded-lg px-4 py-2 text-xs font-bold">Chamar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="md:col-span-7 overflow-hidden rounded-xl border border-white/10 h-60">
+        <iframe id="gmapFrame" title="Mapa" class="h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+      </div>
+    </div>
+    <footer class="mt-8 text-center text-xs text-slate-500">
+      <span id="ftrCopy">Miramar Pet Shop &amp; Vet — João Pessoa - PB.</span>
+    </footer>
+  </section>
+
+  <script>
+    const THEMES = {
+      esmeralda: { bg: "#071310", surface: "#0d1d18", accent: "#34d399", soft: "rgba(52, 211, 153, 0.14)", glow: "rgba(16, 185, 129, 0.22)", btnFg: "#052e22" },
+      terracota: { bg: "#140c09", surface: "#21130e", accent: "#fb923c", soft: "rgba(251, 146, 60, 0.15)", glow: "rgba(234, 88, 12, 0.22)", btnFg: "#2a1205" },
+      oceano:    { bg: "#08101c", surface: "#0e1a2d", accent: "#38bdf8", soft: "rgba(56, 189, 248, 0.14)", glow: "rgba(14, 165, 233, 0.22)", btnFg: "#062033" }
+    };
+    const PET_TYPES = ["Cão Pequeno", "Cão Médio/Grande", "Gato", "Filhote"];
+    const SERVICES = [
+      { label: "Banho & Tosa Higiênica", desc: "Produtos suaves + secagem calma" },
+      { label: "Tosa Completa / Tesoura", desc: "Corte na raça com carinho" },
+      { label: "Consulta Veterinária / Vacina", desc: "Check-up e carteira em dia" },
+      { label: "Delivery Ração & Antipulgas", desc: "Entrega rápida no bairro" }
+    ];
+    const TURNOS = ["Manhã", "Tarde", "Preciso Leva & Traz"];
+
+    const params = new URLSearchParams(window.location.search);
+    const cfg = {
+      nome: params.get("nome") || "Miramar Pet Shop & Vet",
+      bairro: params.get("bairro") || "Miramar",
+      tel: params.get("tel") || "(83) 99609-9427",
+      wa: params.get("wa") || "5583996099427",
+      tema: THEMES[params.get("tema")] ? params.get("tema") : "esmeralda",
+      layout: params.get("layout") === "editorial" ? "editorial" : "split"
+    };
+    if (params.get("preview") !== "1") {
+      document.getElementById("customizerBar").style.display = "none";
+    }
+
+    let selPet = 0, selSvc = 0, selTurno = 0;
+
+    function applyThemeAndLayout() {
+      const t = THEMES[cfg.tema] || THEMES.esmeralda;
+      const root = document.documentElement.style;
+      root.setProperty("--bg", t.bg);
+      root.setProperty("--surface", t.surface);
+      root.setProperty("--accent", t.accent);
+      root.setProperty("--accent-soft", t.soft);
+      root.setProperty("--hero-glow", t.glow);
+      root.setProperty("--btn-fg", t.btnFg);
+      document.body.classList.toggle("layout-editorial", cfg.layout === "editorial");
+    }
+
+    function applyConfig() {
+      applyThemeAndLayout();
+      document.title = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB`;
+      document.getElementById("hdrNome").textContent = cfg.nome;
+      document.getElementById("hdrSub").textContent = `${cfg.bairro} • João Pessoa - PB`;
+      document.getElementById("heroBadge").lastChild.textContent = ` Banho, Tosa & Veterinária em ${cfg.bairro}`;
+      document.getElementById("badgeSub").textContent = `${cfg.bairro}, PB`;
+      document.getElementById("cardNome").textContent = cfg.nome;
+      document.getElementById("cardBairro").textContent = `${cfg.bairro}, João Pessoa - PB`;
+      document.getElementById("cardTel").textContent = cfg.tel;
+      document.getElementById("mapTitle").textContent = `Localização em ${cfg.bairro}`;
+      document.getElementById("mapDesc").textContent = `Fácil acesso e opção de Leva & Traz em ${cfg.bairro}, João Pessoa - PB.`;
+      document.getElementById("ftrCopy").textContent = `${cfg.nome} — ${cfg.bairro}, João Pessoa - PB.`;
+
+      const qMap = encodeURIComponent(`${cfg.nome} ${cfg.bairro} Joao Pessoa PB`);
+      document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(cfg.bairro + ", Joao Pessoa PB")}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${qMap}`;
+
+      const directUrl = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Olá, equipe da ${cfg.nome}! Gostaria de agendar um atendimento para meu pet.`)}`;
+      document.getElementById("hdrWa").href = directUrl;
+      document.getElementById("footerWa").href = directUrl;
+
+      document.getElementById("edNome").value = cfg.nome;
+      document.getElementById("edBairro").value = cfg.bairro;
+      document.getElementById("edTel").value = cfg.tel;
+      document.getElementById("edTema").value = cfg.tema;
+      document.getElementById("edLayout").value = cfg.layout;
+
+      renderTriage();
+    }
+
+    function renderTriage() {
+      document.getElementById("petGrid").innerHTML = PET_TYPES.map((p, i) => `
+        <button type="button" onclick="selPet=${i};renderTriage()" class="pill-btn rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-white ${selPet === i ? 'selected' : ''}">${p}</button>
+      `).join("");
+      document.getElementById("svcGrid").innerHTML = SERVICES.map((s, i) => `
+        <button type="button" onclick="selSvc=${i};renderTriage()" class="pill-btn rounded-xl p-3.5 text-left ${selSvc === i ? 'selected' : ''}">
+          <span class="block text-xs font-bold text-white">${s.label}</span>
+          <span class="mt-0.5 block text-[11px] text-slate-400">${s.desc}</span>
+        </button>
+      `).join("");
+      document.getElementById("turnoGrid").innerHTML = TURNOS.map((t, i) => `
+        <button type="button" onclick="selTurno=${i};renderTriage()" class="pill-btn rounded-xl px-3 py-2.5 text-center text-xs font-semibold text-white ${selTurno === i ? 'selected' : ''}">${t}</button>
+      `).join("");
+      updateMsg();
+    }
+
+    function updateMsg() {
+      const petObs = document.getElementById("petNomeInput").value.trim();
+      const msg = `Olá, equipe da ${cfg.nome} (${cfg.bairro})! Gostaria de agendar/pedir:\n• Pet: ${PET_TYPES[selPet]}\n• Serviço: ${SERVICES[selSvc].label}\n• Preferência: ${TURNOS[selTurno]}${petObs ? `\n• Detalhe: ${petObs}` : ""}`;
+      document.getElementById("msgPreview").textContent = msg;
+      document.getElementById("checkinWa").href = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function applyFromBar() {
+      cfg.nome = document.getElementById("edNome").value.trim() || cfg.nome;
+      cfg.bairro = document.getElementById("edBairro").value.trim() || cfg.bairro;
+      cfg.tema = document.getElementById("edTema").value || "esmeralda";
+      cfg.layout = document.getElementById("edLayout").value || "split";
+      const tel = document.getElementById("edTel").value.trim();
+      if (tel) {
+        cfg.tel = tel;
+        let d = tel.replace(/\D/g, "");
+        if (!d.startsWith("55")) d = "55" + d;
+        cfg.wa = d;
+      }
+      applyConfig();
+    }
+
+    async function copyShareUrl(btn) {
+      const u = new URL(window.location.href.split("?")[0]);
+      u.searchParams.set("nome", cfg.nome);
+      u.searchParams.set("bairro", cfg.bairro);
+      u.searchParams.set("tel", cfg.tel);
+      u.searchParams.set("wa", cfg.wa);
+      u.searchParams.set("tema", cfg.tema);
+      u.searchParams.set("layout", cfg.layout);
+      u.searchParams.set("preview", "1");
+      try {
+        await navigator.clipboard.writeText(u.toString());
+        const o = btn.textContent; btn.textContent = "Link Copiado!";
+        setTimeout(() => { btn.textContent = o; }, 1400);
+      } catch {}
+    }
+
+    function downloadCleanHtml(btn) {
+      const clone = document.documentElement.cloneNode(true);
+      const bar = clone.querySelector("#customizerBar");
+      if (bar) bar.remove();
+      const slug = cfg.nome.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "site-pet";
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}.html`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      const o = btn.textContent; btn.textContent = "HTML Baixado!";
+      setTimeout(() => { btn.textContent = o; }, 1500);
+    }
+
+    applyConfig();
+  </script>
+</body>
+</html>

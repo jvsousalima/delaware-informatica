@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Bancada, OS &amp; Caixa — Delaware Informática</title>
+    <style>
+      :root {
+        --bg: #090b0e;
+        --surface: #11151b;
+        --surface2: #171c24;
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #f4f6f8;
+        --muted: #9ba3b0;
+        --accent: #10b981;
+        --accent-hover: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      header {
+        background: #0d1015;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      header h1 { margin: 0; font-size: 18px; }
+      header small { color: var(--accent); font-family: Consolas, monospace; font-size: 12px; }
+      .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn:hover { border-color: rgba(255, 255, 255, 0.3); }
+      .btn-primary { background: var(--accent); color: #090b0e; border-color: var(--accent); }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 22px; }
+      .tab-btn {
+        background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+        padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      }
+      .tab-btn.active { background: rgba(16, 185, 129, 0.14); border-color: var(--accent); color: #6ee7b7; }
+      .panel { display: none; }
+      .panel.active { display: block; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+      .card h2 { margin: 0 0 12px; font-size: 15px; color: #fff; }
+      label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+      input, select, textarea {
+        width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+        padding: 9px 11px; border-radius: 8px; font-size: 13px; font-family: inherit;
+      }
+      input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--accent); }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+      .service-list { display: grid; gap: 8px; margin-bottom: 14px; }
+      .service-item {
+        display: flex; justify-content: space-between; align-items: center;
+        background: var(--bg); border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      }
+      .mono { font-family: Consolas, monospace; color: var(--accent); font-weight: 700; }
+      pre.wa-preview {
+        background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+        padding: 14px; white-space: pre-wrap; font-family: inherit; font-size: 13px; color: #e2e8f0; min-height: 220px;
+      }
+      .checklist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; font-size: 12.5px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+      th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+      th { color: var(--muted); font-size: 11px; text-transform: uppercase; font-family: Consolas, monospace; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+      .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+      .kpi span { font-size: 11px; font-family: Consolas, monospace; color: var(--muted); display: block; }
+      .kpi strong { font-size: 22px; font-family: Consolas, monospace; color: var(--accent); }
+
+      /* Área de Impressão A4 da Ordem de Serviço */
+      #os-print-sheet { display: none; }
+      @media print {
+        body { background: #fff; color: #111; }
+        header, .tabs, #tab-orcamento, #tab-financeiro, .no-print { display: none !important; }
+        .container { max-width: 100%; padding: 0; margin: 0; }
+        #tab-os { display: block !important; }
+        #os-form-wrap { display: none !important; }
+        #os-print-sheet { display: block !important; color: #111; font-size: 12.5px; }
+        #os-print-sheet .p-head { display: flex; justify-content: space-between; border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 14px; }
+        #os-print-sheet .p-box { border: 1px solid #999; padding: 10px 12px; border-radius: 4px; margin-bottom: 10px; }
+        #os-print-sheet .p-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 34px; }
+        #os-print-sheet .p-sig { border-top: 1px solid #111; text-align: center; padding-top: 6px; font-size: 11.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>SISTEMA OFFLINE DE BANCADA · MIRAMAR, JOÃO PESSOA - PB</small>
+        <h1>Delaware Informática — Orçamentos, OS &amp; Caixa</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn" onclick="exportBackupJSON()">Exportar Backup JSON</button>
+        <label class="btn" style="margin:0;cursor:pointer;">
+          Importar JSON
+          <input type="file" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+        </label>
+        <button class="btn" onclick="exportFinanceCSV()">Exportar Caixa CSV</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('orcamento', this)">1. Gerador de Orçamento WhatsApp</button>
+        <button class="tab-btn" onclick="switchTab('os', this)">2. Ordem de Serviço (OS) &amp; Garantia</button>
+        <button class="tab-btn" onclick="switchTab('financeiro', this)">3. Controle Financeiro</button>
+      </div>
+
+      <!-- ABA 1: ORÇAMENTO WHATSAPP -->
+      <section id="tab-orcamento" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Selecione os Serviços &amp; Logística</h2>
+            <div class="row">
+              <div>
+                <label>Nome do Cliente</label>
+                <input id="orc-cliente" placeholder="Ex: Marcos" oninput="renderQuote()" />
+              </div>
+              <div>
+                <label>Prazo Estimado</label>
+                <input id="orc-prazo" value="Mesmo dia / até 24h" oninput="renderQuote()" />
+              </div>
+            </div>
+
+            <div class="service-list" id="orc-services"></div>
+
+            <div class="row">
+              <div>
+                <label>Atendimento / Logística</label>
+                <select id="orc-logistica" onchange="renderQuote()">
+                  <option value="0">Entrega/Retirada agendada no Miramar (Taxa R$ 0)</option>
+                  <option value="60">Atendimento a domicílio João Pessoa (+ R$ 60)</option>
+                </select>
+              </div>
+              <div>
+                <label>Valor Peças Avulsas (R$)</label>
+                <input id="orc-peca-valor" type="number" min="0" value="0" oninput="renderQuote()" />
+              </div>
+            </div>
+            <div>
+              <label>Descrição de Peças Avulsas (opcional)</label>
+              <input id="orc-peca-desc" placeholder="Ex: SSD NVMe 480GB + Memória RAM 8GB DDR4" oninput="renderQuote()" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Mensagem Pronta para WhatsApp</h2>
+            <pre id="orc-preview" class="wa-preview"></pre>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="btn btn-primary" onclick="copyQuote()" id="btn-copy-quote">Copiar para WhatsApp</button>
+              <a id="btn-open-wa" target="_blank" rel="noopener noreferrer" class="btn">Abrir WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: ORDEM DE SERVIÇO -->
+      <section id="tab-os" class="panel">
+        <div id="os-form-wrap" class="grid-2">
+          <div class="card">
+            <h2>Nova Ordem de Serviço</h2>
+            <div class="row">
+              <div>
+                <label>Número da OS</label>
+                <input id="os-num" readonly />
+              </div>
+              <div>
+                <label>Data de Entrada</label>
+                <input id="os-data" type="date" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Cliente</label>
+                <input id="os-cliente" placeholder="Nome completo ou empresa" />
+              </div>
+              <div>
+                <label>WhatsApp</label>
+                <input id="os-tel" placeholder="(83) 9..." />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Equipamento / Modelo</label>
+                <input id="os-modelo" placeholder="Ex: Notebook Dell Inspiron 15" />
+              </div>
+              <div>
+                <label>Nº de Série / Senha</label>
+                <input id="os-serial" placeholder="Serial ou senha de acesso" />
+              </div>
+            </div>
+
+            <label>Checklist Visual na Entrada</label>
+            <div class="checklist">
+              <label><input type="checkbox" class="os-chk" value="Carcaça íntegra" checked /> Carcaça íntegra</label>
+              <label><input type="checkbox" class="os-chk" value="Tela sem trincas" checked /> Tela sem trincas</label>
+              <label><input type="checkbox" class="os-chk" value="Teclado OK" checked /> Teclado OK</label>
+              <label><input type="checkbox" class="os-chk" value="Parafusos completos" checked /> Parafusos completos</label>
+              <label><input type="checkbox" class="os-chk" value="Com fonte/carregador" /> Com fonte/carregador</label>
+              <label><input type="checkbox" class="os-chk" value="Liga na entrada" checked /> Liga na entrada</label>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label>Descrição do Serviço / Defeito</label>
+              <textarea id="os-desc" rows="3" placeholder="Ex: Combo Limpeza + Formatação + Troca de pasta térmica"></textarea>
+            </div>
+            <div class="row">
+              <div>
+                <label>Valor Total (R$)</label>
+                <input id="os-valor" type="number" min="0" value="140" />
+              </div>
+              <div>
+                <label>Garantia</label>
+                <select id="os-garantia">
+                  <option value="3 meses">3 meses (serviço padrão)</option>
+                  <option value="6 meses">6 meses (peças/serviço premium)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="btn btn-primary" onclick="saveAndPrintOS(true)">Imprimir / Salvar PDF (A4)</button>
+              <button class="btn" onclick="saveAndPrintOS(false)">Apenas Salvar OS</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Histórico de OS Salvas</h2>
+            <table>
+              <thead><tr><th>OS</th><th>Cliente</th><th>Equipamento</th><th>Valor</th><th></th></tr></thead>
+              <tbody id="os-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Folha A4 para Impressão -->
+        <div id="os-print-sheet"></div>
+      </section>
+
+      <!-- ABA 3: CONTROLE FINANCEIRO -->
+      <section id="tab-financeiro" class="panel">
+        <div class="kpi-grid">
+          <div class="kpi"><span>RECEITA BRUTA</span><strong id="fin-receita">R$ 0,00</strong></div>
+          <div class="kpi"><span>CUSTO DE PEÇAS</span><strong id="fin-custo" style="color:#fbbf24;">R$ 0,00</strong></div>
+          <div class="kpi"><span>LUCRO LÍQUIDO</span><strong id="fin-lucro">R$ 0,00</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Registrar Serviço Concluído</h2>
+            <div style="margin-bottom:10px;">
+              <label>Descrição / Cliente</label>
+              <input id="fin-desc" placeholder="Ex: Combo Notebook - João (Miramar)" />
+            </div>
+            <div class="row">
+              <div>
+                <label>Receita Bruta (R$)</label>
+                <input id="fin-val-bruto" type="number" min="0" step="0.01" value="0" />
+              </div>
+              <div>
+                <label>Custo de Peças (R$)</label>
+                <input id="fin-val-custo" type="number" min="0" step="0.01" value="0" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Forma de Pagamento</label>
+                <select id="fin-pgto">
+                  <option value="Pix">Pix</option>
+                  <option value="Cartão">Cartão</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+              <div>
+                <label>Data</label>
+                <input id="fin-data" type="date" />
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="addFinanceEntry()" style="margin-top:8px;">Lançar no Caixa</button>
+          </div>
+
+          <div class="card">
+            <h2>Lançamentos</h2>
+            <table>
+              <thead><tr><th>Data</th><th>Descrição</th><th>Pgto</th><th>Lucro</th><th></th></tr></thead>
+              <tbody id="fin-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const SERVICES = [
+        { id: 'diag', name: 'Diagnóstico / Orçamento', price: 30 },
+        { id: 'office', name: 'Office 365 oficial', price: 60 },
+        { id: 'fmt', name: 'Formatação com programas', price: 100 },
+        { id: 'lpc', name: 'Limpeza interna de PC', price: 120 },
+        { id: 'cpc', name: 'Combo Limpeza + Formatação PC', price: 140 },
+        { id: 'mont', name: 'Montagem de PC', price: 180 },
+        { id: 'lnb', name: 'Limpeza completa de Notebook', price: 190 },
+        { id: 'cnb', name: 'Combo Limpeza + Formatação Notebook', price: 210 },
+      ];
+
+      const KEY_OS = 'delaware_bancada_os_v1';
+      const KEY_FIN = 'delaware_bancada_fin_v1';
+
+      let osList = JSON.parse(localStorage.getItem(KEY_OS) || '[]');
+      let finList = JSON.parse(localStorage.getItem(KEY_FIN) || '[]');
+
+      function switchTab(id, btn) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + id).classList.add('active');
+        btn.classList.add('active');
+      }
+
+      // ABA 1: ORÇAMENTO
+      const orcWrap = document.getElementById('orc-services');
+      SERVICES.forEach(s => {
+        const lbl = document.createElement('label');
+        lbl.className = 'service-item';
+        lbl.innerHTML = `<span><input type="checkbox" value="${s.id}" onchange="renderQuote()" /> ${s.name}</span><span class="mono">A partir de R$ ${s.price}</span>`;
+        orcWrap.appendChild(lbl);
+      });
+
+      function renderQuote() {
+        const cliente = document.getElementById('orc-cliente').value.trim();
+        const prazo = document.getElementById('orc-prazo').value.trim() || 'A combinar';
+        const logistica = Number(document.getElementById('orc-logistica').value);
+        const pecaVal = Number(document.getElementById('orc-peca-valor').value) || 0;
+        const pecaDesc = document.getElementById('orc-peca-desc').value.trim();
+
+        const checked = Array.from(document.querySelectorAll('#orc-services input:checked')).map(el =>
+          SERVICES.find(s => s.id === el.value)
+        );
+
+        let total = logistica + pecaVal;
+        const lines = [];
+        lines.push(`Olá${cliente ? ', ' + cliente : ''}! Segue o orçamento da *Delaware Informática* (Miramar, João Pessoa - PB):`);
+        lines.push('');
+
+        if (checked.length) {
+          lines.push('*Serviços selecionados (valores iniciais):*');
+          checked.forEach(s => {
+            total += s.price;
+            lines.push(`• ${s.name}: a partir de R$ ${s.price},00`);
+          });
+        }
+        if (pecaVal > 0 || pecaDesc) {
+          lines.push(`• Peças (${pecaDesc || 'avulsas'}): R$ ${pecaVal.toFixed(2).replace('.', ',')}`);
+        }
+        lines.push(`• Logística: ${logistica === 0 ? 'Entrega/retirada agendada no Miramar (Taxa R$ 0,00)' : 'Atendimento a domicílio João Pessoa (R$ 60,00)'}`);
+        lines.push('');
+        lines.push(`*Estimativa Total: R$ ${total.toFixed(2).replace('.', ',')}*`);
+        lines.push(`*Prazo estimado:* ${prazo}`);
+        lines.push('*Garantia:* 3 a 6 meses nos serviços e peças.');
+        lines.push('');
+        lines.push('Posso confirmar o agendamento?');
+
+        const msg = lines.join('\n');
+        document.getElementById('orc-preview').textContent = msg;
+        document.getElementById('btn-open-wa').href = `https://wa.me/5583987865353?text=${encodeURIComponent(msg)}`;
+      }
+
+      function copyQuote() {
+        navigator.clipboard.writeText(document.getElementById('orc-preview').textContent);
+        const btn = document.getElementById('btn-copy-quote');
+        btn.textContent = 'Copiado!';
+        setTimeout(() => (btn.textContent = 'Copiar para WhatsApp'), 1500);
+      }
+
+      // ABA 2: OS
+      function nextOsNumber() {
+        const num = String(osList.length + 1).padStart(3, '0');
+        return `OS-2026-${num}`;
+      }
+
+      function initOsForm() {
+        document.getElementById('os-num').value = nextOsNumber();
+        const today = new Date().toISOString().slice(0, 10);
+        document.getElementById('os-data').value = today;
+        document.getElementById('fin-data').value = today;
+      }
+
+      function buildPrintHtml(os) {
+        return `
+          <div class="p-head">
+            <div><strong style="font-size:18px;">Delaware Informática</strong><br/>Miramar, João Pessoa - PB · WhatsApp: (83) 98786-5353</div>
+            <div style="text-align:right;font-family:monospace;"><strong>${os.num}</strong><br/>Data: ${os.data}</div>
+          </div>
+          <div class="p-box">
+            <strong>Cliente:</strong> ${os.cliente || '—'} &nbsp;|&nbsp; <strong>Tel:</strong> ${os.tel || '—'}<br/>
+            <strong>Equipamento:</strong> ${os.modelo || '—'} &nbsp;|&nbsp; <strong>Serial/Senha:</strong> ${os.serial || '—'}
+          </div>
+          <div class="p-box">
+            <strong>Checklist de Entrada:</strong> ${os.checklist.join(' · ') || 'Padrão'}
+          </div>
+          <div class="p-box">
+            <strong>Serviço / Defeito:</strong><br/>${os.desc || '—'}<br/><br/>
+            <strong>Valor Total:</strong> R$ ${Number(os.valor).toFixed(2).replace('.', ',')} &nbsp;|&nbsp; <strong>Garantia:</strong> ${os.garantia}
+          </div>
+          <div class="p-box" style="font-size:11px;">
+            <strong>Termo de Garantia:</strong> A Delaware Informática garante os serviços e peças fornecidas pelo prazo de ${os.garantia} (3 a 6 meses conforme serviço), não cobrindo mau uso, quedas, líquidos, oscilações elétricas ou intervenção de terceiros.
+          </div>
+          <div class="p-sigs">
+            <div class="p-sig">Delaware Informática · Técnico</div>
+            <div class="p-sig">Cliente · Recebi testado e funcionando</div>
+          </div>
+        `;
+      }
+
+      function saveAndPrintOS(doPrint) {
+        const os = {
+          num: document.getElementById('os-num').value,
+          data: document.getElementById('os-data').value,
+          cliente: document.getElementById('os-cliente').value.trim(),
+          tel: document.getElementById('os-tel').value.trim(),
+          modelo: document.getElementById('os-modelo').value.trim(),
+          serial: document.getElementById('os-serial').value.trim(),
+          checklist: Array.from(document.querySelectorAll('.os-chk:checked')).map(c => c.value),
+          desc: document.getElementById('os-desc').value.trim(),
+          valor: Number(document.getElementById('os-valor').value) || 0,
+          garantia: document.getElementById('os-garantia').value,
+        };
+        osList.unshift(os);
+        localStorage.setItem(KEY_OS, JSON.stringify(osList));
+        renderOsHistory();
+        document.getElementById('os-print-sheet').innerHTML = buildPrintHtml(os);
+        initOsForm();
+        if (doPrint) window.print();
+      }
+
+      function printSavedOS(idx) {
+        document.getElementById('os-print-sheet').innerHTML = buildPrintHtml(osList[idx]);
+        window.print();
+      }
+
+      function renderOsHistory() {
+        const tbody = document.getElementById('os-history-body');
+        tbody.innerHTML = osList.map((o, i) => `
+          <tr>
+            <td class="mono">${o.num}</td>
+            <td>${o.cliente || '—'}</td>
+            <td>${o.modelo || '—'}</td>
+            <td class="mono">R$ ${Number(o.valor).toFixed(2)}</td>
+            <td><button class="btn" onclick="printSavedOS(${i})">PDF</button></td>
+          </tr>
+        `).join('');
+      }
+
+      // ABA 3: FINANCEIRO
+      function addFinanceEntry() {
+        const desc = document.getElementById('fin-desc').value.trim();
+        const bruto = Number(document.getElementById('fin-val-bruto').value) || 0;
+        const custo = Number(document.getElementById('fin-val-custo').value) || 0;
+        const pgto = document.getElementById('fin-pgto').value;
+        const data = document.getElementById('fin-data').value;
+        if (!desc) return;
+        finList.unshift({ desc, bruto, custo, lucro: bruto - custo, pgto, data });
+        localStorage.setItem(KEY_FIN, JSON.stringify(finList));
+        document.getElementById('fin-desc').value = '';
+        renderFinance();
+      }
+
+      function removeFin(idx) {
+        finList.splice(idx, 1);
+        localStorage.setItem(KEY_FIN, JSON.stringify(finList));
+        renderFinance();
+      }
+
+      function renderFinance() {
+        const receita = finList.reduce((a, f) => a + f.bruto, 0);
+        const custo = finList.reduce((a, f) => a + f.custo, 0);
+        const lucro = receita - custo;
+        document.getElementById('fin-receita').textContent = `R$ ${receita.toFixed(2).replace('.', ',')}`;
+        document.getElementById('fin-custo').textContent = `R$ ${custo.toFixed(2).replace('.', ',')}`;
+        document.getElementById('fin-lucro').textContent = `R$ ${lucro.toFixed(2).replace('.', ',')}`;
+
+        document.getElementById('fin-body').innerHTML = finList.map((f, i) => `
+          <tr>
+            <td class="mono">${f.data}</td>
+            <td>${f.desc}</td>
+            <td>${f.pgto}</td>
+            <td class="mono">R$ ${f.lucro.toFixed(2)}</td>
+            <td><button class="btn" onclick="removeFin(${i})">X</button></td>
+          </tr>
+        `).join('');
+      }
+
+      // BACKUP JSON / CSV
+      function exportBackupJSON() {
+        const blob = new Blob([JSON.stringify({ osList, finList }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `delaware-bancada-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      }
+
+      function importBackupJSON(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.osList)) { osList = data.osList; localStorage.setItem(KEY_OS, JSON.stringify(osList)); }
+          if (Array.isArray(data.finList)) { finList = data.finList; localStorage.setItem(KEY_FIN, JSON.stringify(finList)); }
+          renderOsHistory();
+          renderFinance();
+          initOsForm();
+        };
+        reader.readAsText(file);
+      }
+
+      function exportFinanceCSV() {
+        const rows = [['Data', 'Descricao', 'Receita', 'CustoPecas', 'LucroLiquido', 'Pagamento']];
+        finList.forEach(f => rows.push([f.data, `"${f.desc}"`, f.bruto, f.custo, f.lucro, f.pgto]));
+        const csv = rows.map(r => r.join(';')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `delaware-caixa-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      }
+
+      renderQuote();
+      initOsForm();
+      renderOsHistory();
+      renderFinance();
+    </script>
+  </body>
+</html>

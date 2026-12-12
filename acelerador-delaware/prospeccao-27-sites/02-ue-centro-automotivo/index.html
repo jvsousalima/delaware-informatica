@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UE Centro Automotivo — Funilaria, Pintura e Teto Solar em João Pessoa</title>
+  <meta name="description" content="Funilaria, pintura, teto solar e elétrica automotiva no Bairro da Torre, João Pessoa. Nota 4,9★ no Google. Orçamento grátis pelo WhatsApp. Pague só após o serviço." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0A0B0D;
+      --steel:    #111318;
+      --plate:    #1A1D24;
+      --border:   #2A2D35;
+      --muted:    #6B7280;
+      --silver:   #9CA3AF;
+      --white:    #F4F5F7;
+      --orange:   #E8650A;
+      --orange-h: #FF7A1A;
+      --amber:    #F59E0B;
+      --green:    #16A34A;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAVBAR / LOGO ──────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,11,13,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* LOGO */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: var(--orange);
+      border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.04em;
+      position: relative;
+      /* subtle inset shadow to give depth */
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(232,101,10,0.35);
+    }
+    .logo-mark::after {
+      /* small decorative slash */
+      content: '';
+      position: absolute;
+      bottom: 5px; right: 5px;
+      width: 8px; height: 2px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 1px;
+    }
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--white);
+    }
+    .logo-tagline {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse-green 2s infinite;
+      flex-shrink: 0;
+    }
+    .status-dot.closed { background: var(--muted); animation: none; }
+    @keyframes pulse-green {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.5; transform:scale(1.4); }
+    }
+    .status-text { color: var(--white); }
+    .status-hours { color: var(--muted); font-weight: 400; font-size: 11px; }
+    @media (max-width: 540px) { .status-hours { display: none; } }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .15s, background .15s;
+      flex-shrink: 0;
+    }
+    .nav-cta:hover { background: #1db954; transform: scale(1.03); }
+    .nav-cta svg { width: 15px; height: 15px; }
+
+    /* ─── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      padding: 90px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,11,13,0.95) 40%, rgba(10,11,13,0.55) 100%),
+        linear-gradient(to bottom, rgba(10,11,13,0.3) 0%, rgba(10,11,13,0.9) 100%),
+        url('https://images.unsplash.com/photo-1616455579100-2ceaa4eb6d37?w=1600&q=85') center/cover no-repeat;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,101,10,0.12);
+      border: 1px solid rgba(232,101,10,0.35);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(46px, 10vw, 90px);
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.3vw, 17px);
+      color: var(--silver);
+      max-width: 480px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .stars     { color: var(--amber); font-size: 17px; letter-spacing: 2px; }
+    .proof-text { color: var(--silver); font-size: 14px; }
+    .proof-sep  { color: var(--border); }
+    .proof-tag  {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--orange-h); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--silver); color: var(--white); }
+
+    /* ─── SECTION SHARED ─────────────────────────── */
+    section { padding: 72px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 6vw, 54px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .section-desc {
+      color: var(--silver);
+      font-size: 15px;
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+    }
+
+    /* ─── STRIPE ─────────────────────────────────── */
+    .diferenciais-stripe {
+      background: var(--steel);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+    .stripe-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+    .stripe-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--silver);
+    }
+    .stripe-item .s-icon { font-size: 18px; }
+    .stripe-item strong { color: var(--white); }
+
+    /* ─── SERVIÇOS com bg imagem fosca ───────────── */
+    .servicos-bg { background: var(--steel); }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    @media (min-width: 700px)  { .servicos-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) {
+      .servicos-grid { grid-template-columns: 2fr 1fr 1fr; }
+      .servico-card:first-child { grid-row: span 2; }
+    }
+
+    .servico-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      transition: border-color .25s;
+    }
+    .servico-card:hover { border-color: var(--orange); }
+    .servico-card:first-child { min-height: 400px; }
+
+    /* Imagem de fundo */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .6s ease;
+    }
+    .servico-card:hover .card-bg { transform: scale(1.05); }
+
+    /* Overlay fosco escuro */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,11,13,0.97) 0%,
+        rgba(10,11,13,0.78) 55%,
+        rgba(10,11,13,0.45) 100%
+      );
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+    }
+
+    /* Conteúdo sobre a imagem */
+    .card-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .servico-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.12);
+      line-height: 1;
+    }
+    .servico-card:first-child .servico-num { font-size: 68px; }
+
+    .servico-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(22px, 3.5vw, 28px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .servico-card:first-child .servico-title { font-size: clamp(28px, 4.5vw, 38px); }
+
+    .servico-desc { color: var(--silver); font-size: 14px; line-height: 1.6; }
+    .servico-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .servico-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--silver);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .servico-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      transition: gap .2s;
+    }
+    .servico-link:hover { gap: 10px; }
+
+    /* ─── MICRO-TRIAGEM ──────────────────────────── */
+    .triagem-bg { background: var(--black); }
+
+    .triagem-box {
+      background: var(--plate);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .triagem-steps { display: flex; flex-direction: column; gap: 28px; }
+    .triagem-step { display: none; }
+    .triagem-step.active { display: block; }
+
+    .triagem-step-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+    .triagem-step h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .triagem-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) { .triagem-options { grid-template-columns: 1fr; } }
+
+    /* Botões da triagem — SEM emoji, clean */
+    .triagem-btn {
+      background: var(--steel);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 16px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color .2s, background .2s;
+      line-height: 1.3;
+    }
+    .triagem-btn:hover, .triagem-btn.selected {
+      border-color: var(--orange);
+      background: rgba(232,101,10,0.08);
+    }
+    .triagem-btn .t-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .triagem-btn .t-desc {
+      color: var(--silver);
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .triagem-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    .progress-dot {
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      flex: 1;
+      transition: background .3s;
+    }
+    .progress-dot.done { background: var(--orange); }
+
+    .triagem-wa-result {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+    .triagem-wa-result.active { display: flex; }
+    .triagem-wa-result p { color: var(--silver); font-size: 14px; }
+    .wa-preview {
+      background: rgba(37,211,102,0.07);
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 14px;
+      color: #ccc;
+      text-align: left;
+      font-style: italic;
+      line-height: 1.65;
+    }
+    .btn-wa-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: #000;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .btn-wa-send:hover { background: #1db954; transform: scale(1.03); }
+    .btn-reiniciar {
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; text-decoration: underline;
+    }
+
+    /* ─── DIFERENCIAIS ───────────────────────────── */
+    .dif-bg { background: var(--steel); }
+    .dif-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 600px) { .dif-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .dif-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .dif-card {
+      background: var(--plate);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dif-icon { font-size: 30px; }
+    .dif-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .dif-desc { color: var(--silver); font-size: 14px; line-height: 1.55; }
+
+    /* ─── REVIEWS ────────────────────────────────── */
+    .reviews-bg { background: var(--black); }
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .rating-big {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--amber);
+    }
+    .rating-info { display: flex; flex-direction: column; gap: 4px; }
+    .rating-stars { color: var(--amber); font-size: 20px; letter-spacing: 3px; }
+    .rating-count { color: var(--muted); font-size: 14px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 700px)  { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .review-card {
+      background: var(--plate);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-header { display: flex; align-items: center; gap: 10px; }
+    .review-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), #c0392b);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
+    }
+    .review-name { font-weight: 600; font-size: 14px; }
+    .review-stars { color: var(--amber); font-size: 13px; letter-spacing: 1px; }
+    .review-text { color: var(--silver); font-size: 14px; line-height: 1.6; font-style: italic; }
+
+    /* ─── LOCALIZAÇÃO ────────────────────────────── */
+    .local-bg { background: var(--steel); }
+    .local-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 800px) { .local-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .local-info { display: flex; flex-direction: column; gap: 22px; }
+    .local-item { display: flex; gap: 14px; align-items: flex-start; }
+    .local-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .local-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 3px; }
+    .local-val { font-size: 15px; color: var(--white); line-height: 1.5; }
+    .local-val small { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
+
+    .map-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
+      filter: grayscale(1) invert(0.88) contrast(0.85);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background: #060708;
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .footer-logo-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-mark {
+      width: 42px; height: 42px;
+      background: var(--orange);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(232,101,10,0.3);
+    }
+    .footer-wm { display: flex; flex-direction: column; text-align: left; line-height: 1.1; }
+    .footer-wm-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .footer-wm-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-desc { color: var(--muted); font-size: 13px; max-width: 400px; line-height: 1.55; }
+    .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-divider { width: 100%; height: 1px; background: var(--border); }
+    .footer-credit { color: var(--border); font-size: 11px; }
+    .footer-credit a { color: var(--orange); text-decoration: none; }
+
+    /* ─── FLOATING WA (mobile) ───────────────────── */
+    .float-wa {
+      display: flex;
+      position: fixed;
+      bottom: 20px; right: 20px;
+      z-index: 90;
+      background: #25D366;
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform .2s;
+    }
+    .float-wa:hover { transform: scale(1.05); }
+    @media (min-width: 768px) { .float-wa { display: none; } }
+
+    /* ─── UTILS ──────────────────────────────────── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* SVG inline WA icon */
+    .wa-svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR COM LOGO -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" aria-label="UE Centro Automotivo">
+    <div class="logo-mark">UE</div>
+    <div class="logo-wordmark">
+      <span class="logo-name">Centro Automotivo</span>
+      <span class="logo-tagline">Bairro da Torre · João Pessoa</span>
+    </div>
+  </a>
+
+  <div class="status-pill">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="status-text" id="status-text">—</span>
+    <span class="status-hours" id="status-hours"></span>
+  </div>
+
+  <a href="https://wa.me/5583999460369?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento." class="nav-cta">
+    <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.272a.75.75 0 0 0 .921.921l5.413-1.476A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.933 0-3.741-.521-5.291-1.428l-.381-.221-3.956 1.078 1.078-3.956-.221-.381A9.954 9.954 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Orçamento
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content container">
+    <div class="badge">📍 Bairro da Torre — João Pessoa - PB · Desde 2018</div>
+    <h1>
+      Funilaria<br>
+      & Pintura<br>
+      com <span class="accent">Acabamento</span><br>
+      de Montadora
+    </h1>
+    <p class="hero-sub">
+      Orçamento gratuito, sem adiantamento — você paga só quando o serviço estiver concluído e aprovado.
+    </p>
+    <div class="hero-proof">
+      <span class="stars">★★★★★</span>
+      <span class="proof-text"><strong>4,9</strong> no Google</span>
+      <span class="proof-sep">·</span>
+      <span class="proof-text">81 avaliações reais</span>
+      <span class="proof-sep">·</span>
+      <span class="proof-tag">Pague só após a entrega</span>
+      <span class="proof-tag">Orçamento por foto</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5583999460369?text=Olá!%20Vim%20pelo%20site%20da%20UE%20Centro%20Automotivo.%20Gostaria%20de%20um%20orçamento." class="btn-primary">
+        <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.272a.75.75 0 0 0 .921.921l5.413-1.476A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.933 0-3.741-.521-5.291-1.428l-.381-.221-3.956 1.078 1.078-3.956-.221-.381A9.954 9.954 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Orçamento pelo WhatsApp
+      </a>
+      <a href="#triagem" class="btn-ghost">Ver serviços →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIPE -->
+<div class="diferenciais-stripe">
+  <div class="stripe-inner">
+    <div class="stripe-item"><span class="s-icon">✅</span><span><strong>Pague só após a entrega</strong></span></div>
+    <div class="stripe-item"><span class="s-icon">📸</span><span><strong>Orçamento grátis</strong> por foto ou presencial</span></div>
+    <div class="stripe-item"><span class="s-icon">💳</span><span>Parcelamento em até <strong>10x sem juros</strong></span></div>
+    <div class="stripe-item"><span class="s-icon">♿</span><span>Entrada e estacionamento <strong>acessíveis</strong></span></div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="servicos-bg">
+  <div class="container">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Serviços</h2>
+    <p class="section-desc">Do pequeno retoque à restauração completa. Orçamento claro antes de começar — sem surpresa no fim.</p>
+
+    <div class="servicos-grid">
+
+      <!-- Card 1: Funilaria e Pintura -->
+      <div class="servico-card">
+        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80');"></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <div class="servico-num">01</div>
+          <div class="servico-title">Funilaria & Pintura</div>
+          <p class="servico-desc">
+            Desde amassados pequenos e remoção de ferrugem até reparos de colisão e pintura geral. Tinta automotiva de primeira linha, cabine de pintura controlada — acabamento que se iguala ao original da montadora.
+          </p>
+          <div class="servico-tags">
+            <span class="servico-tag">Amassados</span>
+            <span class="servico-tag">Ferrugem</span>
+            <span class="servico-tag">Colisão</span>
+            <span class="servico-tag">Pintura geral</span>
+            <span class="servico-tag">Restauração</span>
+          </div>
+          <a href="https://wa.me/5583999460369?text=Olá!%20Preciso%20de%20orçamento%20para%20funilaria%20e%20pintura." class="servico-link">
+            Pedir orçamento →
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Teto Solar -->
+      <div class="servico-card">
+        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80');"></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <div class="servico-num">02</div>
+          <div class="servico-title">Teto Solar</div>
+          <p class="servico-desc">
+            Instalação, revisão preventiva e reparos. Para carros de passeio e caminhonetes — com persiana blackout e padrão de montadora.
+          </p>
+          <div class="servico-tags">
+            <span class="servico-tag">Instalação</span>
+            <span class="servico-tag">Manutenção</span>
+            <span class="servico-tag">Blackout</span>
+          </div>
+          <a href="https://wa.me/5583999460369?text=Olá!%20Tenho%20interesse%20em%20teto%20solar.%20Pode%20me%20passar%20um%20orçamento?" class="servico-link">
+            Pedir orçamento →
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Elétrica -->
+      <div class="servico-card">
+        <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&q=80');"></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <div class="servico-num">03</div>
+          <div class="servico-title">Elétrica & Acessórios</div>
+          <p class="servico-desc">
+            Manutenção elétrica automotiva e instalação de itens estéticos e de personalização no seu veículo.
+          </p>
+          <div class="servico-tags">
+            <span class="servico-tag">Elétrica</span>
+            <span class="servico-tag">Personalização</span>
+            <span class="servico-tag">Acessórios</span>
+          </div>
+          <a href="https://wa.me/5583999460369?text=Olá!%20Preciso%20de%20um%20serviço%20elétrico%20no%20meu%20veículo." class="servico-link">
+            Pedir orçamento →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MICRO-TRIAGEM -->
+<section class="triagem-bg" id="triagem">
+  <div class="container">
+    <div class="section-label">Orçamento rápido</div>
+    <h2 class="section-title">O que seu carro precisa?</h2>
+    <p class="section-desc">Duas perguntas e geramos a mensagem certa pra você mandar no WhatsApp. É só clicar.</p>
+
+    <div class="triagem-box">
+      <div class="triagem-progress">
+        <div class="progress-dot done" id="dot1"></div>
+        <div class="progress-dot" id="dot2"></div>
+        <div class="progress-dot" id="dot3"></div>
+      </div>
+
+      <!-- Passo 1 -->
+      <div class="triagem-step active" id="step1">
+        <div class="triagem-step-label">Passo 1 de 2</div>
+        <h3>Qual serviço você precisa?</h3>
+        <div class="triagem-options">
+          <button class="triagem-btn" onclick="escolher('servico','Funilaria e pintura', 1)">
+            <span class="t-label">Serviço 01</span>
+            Funilaria & Pintura
+            <span class="t-desc">Amassado, ferrugem, colisão, pintura geral</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('servico','Teto solar', 1)">
+            <span class="t-label">Serviço 02</span>
+            Teto Solar
+            <span class="t-desc">Instalação, revisão, blackout</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('servico','Elétrica automotiva', 1)">
+            <span class="t-label">Serviço 03</span>
+            Elétrica & Acessórios
+            <span class="t-desc">Manutenção elétrica, personalização</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('servico','Orçamento geral — ainda não sei o serviço exato', 1)">
+            <span class="t-label">Dúvida</span>
+            Não sei ainda
+            <span class="t-desc">Quero um orçamento presencial ou por foto</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="triagem-step" id="step2">
+        <div class="triagem-step-label">Passo 2 de 2</div>
+        <h3>Quando quer trazer o carro?</h3>
+        <div class="triagem-options">
+          <button class="triagem-btn" onclick="escolher('quando','O quanto antes — é urgente', 2)">
+            <span class="t-label">Urgente</span>
+            O quanto antes
+            <span class="t-desc">Preciso resolver rápido</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('quando','Esta semana', 2)">
+            <span class="t-label">Curto prazo</span>
+            Esta semana
+            <span class="t-desc">Já quero agendar</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('quando','Semana que vem ou depois', 2)">
+            <span class="t-label">Médio prazo</span>
+            Próximas semanas
+            <span class="t-desc">Ainda estou planejando</span>
+          </button>
+          <button class="triagem-btn" onclick="escolher('quando','Apenas orçamento por enquanto', 2)">
+            <span class="t-label">Pesquisa</span>
+            Só o valor por agora
+            <span class="t-desc">Quero saber o preço antes de decidir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="triagem-wa-result" id="step-result">
+        <p>Mensagem montada com base nas suas respostas. Clique para abrir o WhatsApp já preenchido:</p>
+        <div class="wa-preview" id="wa-preview-text"></div>
+        <a href="#" id="wa-result-link" class="btn-wa-send" target="_blank" rel="noopener">
+          <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.272a.75.75 0 0 0 .921.921l5.413-1.476A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.933 0-3.741-.521-5.291-1.428l-.381-.221-3.956 1.078 1.078-3.956-.221-.381A9.954 9.954 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Enviar mensagem agora
+        </a>
+        <button class="btn-reiniciar" onclick="reiniciar()">← Começar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="dif-bg">
+  <div class="container">
+    <div class="section-label">Por que a UE</div>
+    <h2 class="section-title">O que nos diferencia</h2>
+    <p class="section-desc">Não são promessas — são as condições comerciais que praticamos desde 2018.</p>
+    <div class="dif-grid">
+      <div class="dif-card">
+        <div class="dif-icon">🔐</div>
+        <div class="dif-title">Pague só depois</div>
+        <p class="dif-desc">Você só paga quando o serviço estiver concluído e aprovado. Sem adiantamento. Sem surpresa.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">📸</div>
+        <div class="dif-title">Orçamento por foto</div>
+        <p class="dif-desc">Manda a foto pelo WhatsApp e já te damos uma estimativa antes de você se deslocar até cá.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">💳</div>
+        <div class="dif-title">Até 10x sem juros</div>
+        <p class="dif-desc">Parcelamento em até 10 vezes sem juros. Débito, crédito, NFC e pix com desconto à vista.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">🏆</div>
+        <div class="dif-title">4,9★ em 81 avaliações</div>
+        <p class="dif-desc">Destaques reais das avaliações: transparência, honestidade e qualidade no acabamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg">
+  <div class="container">
+    <div class="reviews-header">
+      <div class="rating-big">4,9</div>
+      <div class="rating-info">
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">81 avaliações verificadas no Google</div>
+        <div class="rating-count" style="color:var(--orange);margin-top:4px;">Clientes reais de João Pessoa</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Marcos Oliveira</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="review-text">"Trouxe meu carro depois de uma colisão lateral. Ficou impecável — não dá pra saber onde estava o amassado. E o melhor: só paguei quando o carro ficou pronto e eu aprovei."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#0F5C54,#16A34A)">A</div>
+          <div>
+            <div class="review-name">Ana Beatriz</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="review-text">"Mandei a foto pelo WhatsApp antes de ir. Já me deram estimativa honesta. Quando fui lá, o preço final foi exatamente o que combinaram. Transparência total."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#1D4ED8,#2563EB)">R</div>
+          <div>
+            <div class="review-name">Rafael Souza</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="review-text">"Instalei o teto solar aqui e ficou idêntico ao de fábrica. Já passei por dois outros lugares antes que não me deram confiança. A UE foi diferente desde o orçamento."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="local-bg">
+  <div class="container">
+    <div class="section-label">Onde estamos</div>
+    <h2 class="section-title">Localização</h2>
+    <div class="local-grid">
+      <div class="local-info">
+        <div class="local-item">
+          <span class="local-icon">📍</span>
+          <div>
+            <div class="local-label">Endereço</div>
+            <div class="local-val">
+              Av. Juarez Távora, nº 1297 — Galpão
+              <small>Bairro da Torre, João Pessoa - PB, CEP 58040-021</small>
+              <small>Entre o Posto Opção e o Lactário da Torre</small>
+            </div>
+          </div>
+        </div>
+        <div class="local-item">
+          <span class="local-icon">🕐</span>
+          <div>
+            <div class="local-label">Horário de atendimento</div>
+            <div class="local-val">
+              Segunda a Sexta-feira
+              <small>08h00 às 17h30</small>
+            </div>
+          </div>
+        </div>
+        <div class="local-item">
+          <span class="local-icon">📱</span>
+          <div>
+            <div class="local-label">WhatsApp</div>
+            <div class="local-val">
+              <a href="https://wa.me/5583999460369" style="color:var(--orange);text-decoration:none;">(83) 99946-0369</a>
+              <small><a href="https://wa.me/5583999511884" style="color:var(--muted);text-decoration:none;">(83) 99951-1884</a></small>
+            </div>
+          </div>
+        </div>
+        <div class="local-item">
+          <span class="local-icon">♿</span>
+          <div>
+            <div class="local-label">Acessibilidade</div>
+            <div class="local-val">Entrada e estacionamento acessíveis para cadeirantes</div>
+          </div>
+        </div>
+        <a href="https://wa.me/5583999460369?text=Olá!%20Preciso%20de%20um%20orçamento.%20Podem%20me%20atender?" class="btn-primary" style="margin-top:4px;width:fit-content;">
+          Falar com a equipe agora
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.09!2d-34.90!3d-7.14!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7acdd0f1b5c7c87%3A0x4b7d9d34f4d4f4d4!2sAv.%20Juarez%20T%C3%A1vora%2C%201297%20-%20Torre%2C%20Jo%C3%A3o%20Pessoa%20-%20PB!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+          allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização UE Centro Automotivo — Bairro da Torre, João Pessoa">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo-block">
+      <div class="footer-mark">UE</div>
+      <div class="footer-wm">
+        <span class="footer-wm-name">Centro Automotivo</span>
+        <span class="footer-wm-sub">Funilaria · Pintura · Teto Solar · Elétrica</span>
+      </div>
+    </div>
+    <p class="footer-desc">Bairro da Torre, João Pessoa - PB · Seg a Sex, 08h às 17h30 · CNPJ 30.066.003/0001-99 · Desde 2018</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/uecentroautomotivo/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5583999460369" target="_blank" rel="noopener">WhatsApp (83) 99946-0369</a>
+      <a href="https://wa.me/5583999511884" target="_blank" rel="noopener">WhatsApp (83) 99951-1884</a>
+      <a href="https://maps.google.com/?q=UE+Centro+Automotivo+João+Pessoa" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-credit">Site desenvolvido por <a href="https://delaware-informatica.vercel.app" target="_blank" rel="noopener">Delaware Informática</a> · Miramar, João Pessoa</div>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON (mobile) -->
+<a href="https://wa.me/5583999460369?text=Olá!%20Vim%20pelo%20site%20da%20UE%20Centro%20Automotivo%20e%20quero%20um%20orçamento." class="float-wa" target="_blank" rel="noopener">
+  <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.86L.057 23.272a.75.75 0 0 0 .921.921l5.413-1.476A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.933 0-3.741-.521-5.291-1.428l-.381-.221-3.956 1.078 1.078-3.956-.221-.381A9.954 9.954 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  Orçamento grátis
+</a>
+
+<script>
+  // ─── STATUS DINÂMICO ───────────────────────────────
+  (function() {
+    const brt = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Fortaleza' }));
+    const day  = brt.getDay(); // 0=Dom … 5=Sex, 6=Sab
+    const t    = brt.getHours() * 60 + brt.getMinutes();
+    const dot  = document.getElementById('status-dot');
+    const txt  = document.getElementById('status-text');
+    const hrs  = document.getElementById('status-hours');
+    const open = 8*60, close = 17*60+30;
+    const isWday = day >= 1 && day <= 5;
+    const isOpen = isWday && t >= open && t < close;
+
+    if (isOpen) {
+      txt.textContent = 'Aberto agora';
+      hrs.textContent = '· Fecha às 17h30';
+    } else {
+      dot.classList.add('closed');
+      if (!isWday)   { txt.textContent = 'Fechado hoje';     hrs.textContent = '· Atendemos Seg–Sex 08h–17h30'; }
+      else if (t < open) { txt.textContent = 'Abre às 08h00'; hrs.textContent = '· Envie orçamento pelo WhatsApp'; }
+      else           { txt.textContent = 'Fechado agora';   hrs.textContent = '· Abre amanhã às 08h00'; }
+    }
+  })();
+
+  // ─── MICRO-TRIAGEM ─────────────────────────────────
+  const sel = { servico: '', quando: '' };
+
+  function escolher(campo, valor, passo) {
+    sel[campo] = valor;
+    const step = document.getElementById('step' + passo);
+    step.querySelectorAll('.triagem-btn').forEach(b => b.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    setTimeout(() => {
+      if (passo === 1) {
+        step.classList.remove('active');
+        document.getElementById('step2').classList.add('active');
+        document.getElementById('dot2').classList.add('done');
+      } else {
+        step.classList.remove('active');
+        document.getElementById('dot3').classList.add('done');
+        gerarResultado();
+      }
+    }, 300);
+  }
+
+  function gerarResultado() {
+    const msg = `Olá! Vim pelo site da UE Centro Automotivo. Preciso de orçamento para: ${sel.servico}. Prazo: ${sel.quando}. Podem me ajudar?`;
+    document.getElementById('wa-preview-text').textContent = `"${msg}"`;
+    document.getElementById('wa-result-link').href = `https://wa.me/5583999460369?text=${encodeURIComponent(msg)}`;
+    document.getElementById('step-result').classList.add('active');
+  }
+
+  function reiniciar() {
+    sel.servico = sel.quando = '';
+    ['step1','step2','step-result'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('active');
+      el.querySelectorAll && el.querySelectorAll('.triagem-btn').forEach(b => b.classList.remove('selected'));
+    });
+    ['dot2','dot3'].forEach(id => document.getElementById(id).classList.remove('done'));
+    document.getElementById('step1').classList.add('active');
+  }
+</script>
+</body>
+</html>

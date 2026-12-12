@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Multi-Plataforma — 27 Leads & Sites Prontos | Delaware Informática</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d1526;
+      --card2: #111c33;
+      --border: #1e2d4a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0f1d38 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 18px 60px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .title-area h1 { font-size: 1.45rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .title-area p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+    .kpi {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.85rem; color: var(--muted);
+    }
+    .kpi strong { color: #fff; font-size: 1rem; margin-left: 4px; }
+
+    .radar-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .radar-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .radar-card h3 { font-size: 0.95rem; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .radar-card p { font-size: 0.8rem; color: var(--muted); }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .tag-linktree { background: rgba(34,197,94,.14); color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+    .tag-doctoralia { background: rgba(56,189,248,.14); color: #38bdf8; border: 1px solid rgba(56,189,248,.3); }
+    .tag-trinks { background: rgba(245,158,11,.14); color: #fbbf24; border: 1px solid rgba(245,158,11,.3); }
+    .tag-olx { background: rgba(168,85,247,.14); color: #c084fc; border: 1px solid rgba(168,85,247,.3); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: .15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #05101f; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-green { background: var(--green); color: #041b0c; }
+    .btn-green:hover { filter: brightness(1.1); }
+    .btn-dark { background: #16223b; color: #e2e8f0; border-color: #27385c; }
+    .btn-dark:hover { background: #1e2e4f; }
+    .btn-amber { background: rgba(245,158,11,.15); color: #fbbf24; border-color: rgba(245,158,11,.35); }
+    .btn-amber:hover { background: rgba(245,158,11,.25); }
+    .btn-purple { background: rgba(168,85,247,.15); color: #d8b4fe; border-color: rgba(168,85,247,.35); }
+    .btn-purple:hover { background: rgba(168,85,247,.25); }
+
+    .controls {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--card2); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #04101d; border-color: var(--accent); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; justify-content: flex-end; }
+    .filters input, .filters select {
+      background: #09101d; color: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 11px; font-size: 0.84rem; outline: none;
+    }
+    .filters input { min-width: 210px; }
+
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 1020px; }
+    th {
+      text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); padding: 13px 14px; border-bottom: 1px solid var(--border); background: #0a1120;
+    }
+    td { padding: 13px 14px; border-bottom: 1px solid rgba(30,45,74,.6); vertical-align: middle; font-size: 0.86rem; }
+    tr:hover td { background: rgba(56,189,248,.03); }
+    .emp-name { font-weight: 700; color: #fff; font-size: 0.92rem; }
+    .emp-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .origin-link { color: var(--accent); text-decoration: none; font-size: 0.75rem; }
+    .origin-link:hover { text-decoration: underline; }
+    select.status-select {
+      background: #0a1120; color: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 8px; font-size: 0.8rem; font-weight: 600;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #052e16;
+      font-weight: 800; padding: 11px 18px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      display: none; z-index: 9999; font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title-area">
+        <h1>📡 Radar Multi-Plataforma — João Pessoa (PB)</h1>
+        <p>27 empresas reais garimpadas do <strong>Linktree/Instagram</strong>, <strong>Doctoralia</strong> e <strong>Trinks</strong> — cada uma já com site exclusivo de alta conversão gerado (temas e layouts variados).</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi">Total:<strong id="kpiTotal">27</strong></div>
+        <div class="kpi">Linktree:<strong id="kpiLinktree">9</strong></div>
+        <div class="kpi">Doctoralia:<strong id="kpiDoctoralia">9</strong></div>
+        <div class="kpi">Trinks:<strong id="kpiTrinks">9</strong></div>
+        <div class="kpi">Abordados:<strong id="kpiAbordados">0</strong></div>
+      </div>
+    </div>
+
+    <div class="radar-grid">
+      <div class="radar-card">
+        <div>
+          <h3>Linktree / Instagram <span class="tag tag-linktree">Só Link na Bio</span></h3>
+          <p style="margin-top:6px;">Empresas de João Pessoa usando apenas Linktree na bio — já atendem no WhatsApp e precisam de site próprio.</p>
+        </div>
+        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Alinktr.ee+%22Jo%C3%A3o+Pessoa%22+%2883%29+whatsapp+OR+agendamento">🔎 Garimpar + Linktree JP</a>
+      </div>
+      <div class="radar-card">
+        <div>
+          <h3>Doctoralia PB <span class="tag tag-doctoralia">Consultórios</span></h3>
+          <p style="margin-top:6px;">Dentistas, fisioterapeutas e médicos no Miramar, Manaíra e Tambaú sem página própria fora do diretório.</p>
+        </div>
+        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Adoctoralia.com.br+%22Jo%C3%A3o+Pessoa%22+%22Mana%C3%ADra%22+OR+%22Miramar%22+OR+%22Tamba%C3%BA%22">🔎 Garimpar + Doctoralia JP</a>
+      </div>
+      <div class="radar-card">
+        <div>
+          <h3>Trinks & Apps de Agenda <span class="tag tag-trinks">Salões & Estética</span></h3>
+          <p style="margin-top:6px;">Salões, esmalterias, barbearias e studios de beleza que já pagam/usam agenda digital e convertem fácil.</p>
+        </div>
+        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/search?q=site%3Atrinks.com+%22Jo%C3%A3o+Pessoa%22+%2883%29">🔎 Garimpar + Trinks JP</a>
+      </div>
+      <div class="radar-card">
+        <div>
+          <h3>OLX Serviços & Notebooks <span class="tag tag-olx">Bancada & SSD</span></h3>
+          <p style="margin-top:6px;">Monitore notebooks/PCs à venda ou serviços em João Pessoa para oferecer upgrade de SSD, limpeza e manutenção.</p>
+        </div>
+        <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.olx.com.br/estado-pb/regiao-de-joao-pessoa?q=notebook">🔎 Abrir OLX João Pessoa</a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" data-plat="Todas">Todas (27)</button>
+        <button class="tab-btn" data-plat="Linktree">Linktree / Insta (9)</button>
+        <button class="tab-btn" data-plat="Doctoralia">Doctoralia (9)</button>
+        <button class="tab-btn" data-plat="Trinks">Trinks & Apps (9)</button>
+      </div>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Buscar empresa, nicho ou bairro..." />
+        <select id="bairroFilter"><option value="">Todos os Bairros</option></select>
+        <select id="statusFilter">
+          <option value="">Todos os Status</option>
+          <option value="Pendente">Pendente</option>
+          <option value="Enviado">Enviado</option>
+          <option value="Respondeu">Respondeu</option>
+          <option value="Fechado">Fechado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Empresa & Origem</th>
+            <th>Plataforma</th>
+            <th>Nicho & Bairro</th>
+            <th>WhatsApp</th>
+            <th>Status & Cadência</th>
+            <th>Ações (Site Pronto + 2 Toques)</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const VERCEL_BASE = "https://delaware-informatica.vercel.app/demos/radar/";
+    const STORAGE_KEY = "delaware_radar_multi_v1";
+    const DATES_KEY = "delaware_radar_multi_dates_v1";
+
+    const LEADS = [
+      // --- LINKTREE / INSTAGRAM (9) ---
+      { id: "lt-1", plataforma: "Linktree", origem: "linktr.ee/petscontatos", nome: "Pets Clínica e Pet Shop", slug: "pets-clinica-e-pet-shop", nicho: "Pet Shop & Veterinária", bairro: "Ernesto Geisel", tel: "(83) 98682-8382", estilo: "Creme Terracota Claro" },
+      { id: "lt-2", plataforma: "Linktree", origem: "@lmodontologiapb · CRO 8534", nome: "LM Odontologia Especializada", slug: "lm-odontologia-especializada", nicho: "Odontologia", bairro: "Bancários", tel: "(83) 99601-6961", estilo: "Clinical Safira Claro" },
+      { id: "lt-3", plataforma: "Linktree", origem: "@dra.julianamarinho", nome: "Juliana Marinho Estética Avançada", slug: "juliana-marinho-estetica-avancada", nicho: "Estética Avançada", bairro: "Estados", tel: "(83) 99308-7007", estilo: "Rosé Editorial Claro" },
+      { id: "lt-4", plataforma: "Linktree", origem: "linktr.ee/AcileneBernardoOfficial", nome: "Acilene Bernardo Designer", slug: "acilene-bernardo-designer", nicho: "Sobrancelhas & Beleza", bairro: "João Pessoa", tel: "(83) 98762-5612", estilo: "Champagne Areia Serif" },
+      { id: "lt-5", plataforma: "Linktree", origem: "@botecodavillajp", nome: "Boteco da Villa JP", slug: "boteco-da-villa-jp", nicho: "Restaurante & Petiscaria", bairro: "Portal do Sol", tel: "(83) 98888-1046", estilo: "Bistrô Tropical Claro" },
+      { id: "lt-6", plataforma: "Linktree", origem: "linktr.ee/sennajoaopessoa", nome: "Proteção Veicular SENNA", slug: "protecao-veicular-senna", nicho: "Automotivo & Proteção", bairro: "João Pessoa", tel: "(83) 99632-6944", estilo: "Executivo Azul Marinho" },
+      { id: "lt-7", plataforma: "Linktree", origem: "@becomagicojoaopessoa", nome: "Beco Mágico Hamburgueria", slug: "beco-magico-hamburgueria", nicho: "Hamburgueria Temática", bairro: "Miramar", tel: "(83) 99355-3063", estilo: "Obsidiana Ouro Noturno" },
+      { id: "lt-8", plataforma: "Linktree", origem: "@herosburguer83", nome: "Hero's Burguer", slug: "hero-s-burguer", nicho: "Hamburgueria Artesanal", bairro: "Bancários", tel: "(83) 99106-9414", estilo: "Street Smash Grafite" },
+      { id: "lt-9", plataforma: "Linktree", origem: "@JL_Odontologia", nome: "JL Odontologia", slug: "jl-odontologia", nicho: "Odontologia", bairro: "Estados / Epitácio", tel: "(83) 99141-7899", estilo: "Clean Pérola Esmeralda" },
+
+      // --- DOCTORALIA (9) ---
+      { id: "doc-1", plataforma: "Doctoralia", origem: "@solenaodontologia · CRO 4489", nome: "Solena Odontologia", slug: "solena-odontologia", nicho: "Odontologia", bairro: "Manaíra", tel: "(83) 98720-6244", estilo: "Sálvia Editorial Claro" },
+      { id: "doc-2", plataforma: "Doctoralia", origem: "CRO-PB 3216 · Uniodonto", nome: "Dra. Walkyria Maia", slug: "dra-walkyria-maia", nicho: "Endodontia", bairro: "Tambaú", tel: "(83) 98805-3363", estilo: "Clinical Petróleo Claro" },
+      { id: "doc-3", plataforma: "Doctoralia", origem: "@bioodontologica · CRO 5633", nome: "Bio Odontológica", slug: "bio-odontologica", nicho: "Periodontia & Odonto", bairro: "Miramar", tel: "(83) 99850-7987", estilo: "Marfim Botânico Claro" },
+      { id: "doc-4", plataforma: "Doctoralia", origem: "@carefisioterapia · CREFITO-1", nome: "Care Fisioterapia e Pilates", slug: "care-fisioterapia-e-pilates", nicho: "Fisioterapia & Pilates", bairro: "Manaíra", tel: "(83) 99161-8284", estilo: "Eucalipto Wellness Claro" },
+      { id: "doc-5", plataforma: "Doctoralia", origem: "@essencepilates", nome: "Essence Pilates e Bem Estar", slug: "essence-pilates-e-bem-estar", nicho: "Pilates & Bem-Estar", bairro: "Miramar", tel: "(83) 98842-6262", estilo: "Aveia Oliva Claro" },
+      { id: "doc-6", plataforma: "Doctoralia", origem: "Doctoralia · Emp. Tambaú", nome: "Interage Saúde Studio", slug: "interage-saude-studio", nicho: "Clínica Multidisciplinar", bairro: "Tambaú / Manaíra", tel: "(83) 99965-5533", estilo: "Bento Azul Gelo Claro" },
+      { id: "doc-7", plataforma: "Doctoralia", origem: "@movemedsaude · CNES 4229266", nome: "Clínica Move Med", slug: "clinica-move-med", nicho: "Clínica Médica & Fisio", bairro: "Miramar", tel: "(83) 3247-0600", estilo: "Clean Cobalto Branco" },
+      { id: "doc-8", plataforma: "Doctoralia", origem: "CRM-PB 13563 · RQE 9225", nome: "Clinic Allure (Dra. Poliana)", slug: "clinic-allure-dra-poliana", nicho: "Dermatologia Médica", bairro: "Tambauzinho", tel: "(83) 98101-3352", estilo: "Marfim Bronze Dermatologia" },
+      { id: "doc-9", plataforma: "Doctoralia", origem: "Eco Business Sl 1806 · CRMs PB", nome: "Clínica Revitalis", slug: "clinica-revitalis", nicho: "Psiquiatria & Dermato", bairro: "Miramar", tel: "(83) 98869-4518", estilo: "Executivo Médico Slate" },
+
+      // --- TRINKS & APPS DE AGENDAMENTO (9) ---
+      { id: "tr-1", plataforma: "Trinks", origem: "Trinks · Beka Vasconcelos", nome: "Ariane Santana Studio", slug: "ariane-santana-studio", nicho: "Beleza & Estética", bairro: "Estados", tel: "(83) 99308-2716", estilo: "Malva Studio Claro" },
+      { id: "tr-2", plataforma: "Trinks", origem: "@seubrownbarbearia", nome: "Seu Brown Barbearia", slug: "seu-brown-barbearia", nicho: "Barbearia", bairro: "Bancários", tel: "(83) 98630-2063", estilo: "Café Vintage Claro" },
+      { id: "tr-3", plataforma: "Trinks", origem: "@thepackbarbearia · Emp. RV", nome: "The Pack Barbearia", slug: "the-pack-barbearia", nicho: "Barbearia Moderna", bairro: "Portal do Sol", tel: "(83) 99623-7806", estilo: "Urbano Carvão Cobre" },
+      { id: "tr-4", plataforma: "Trinks", origem: "Trinks · Edson Ramalho 988", nome: "MiraD'or Beleza e Bem Estar", slug: "mirad-or-beleza-e-bem-estar", nicho: "Salão & Day Spa", bairro: "Manaíra", tel: "(83) 98138-9577", estilo: "Resort Boutique Areia" },
+      { id: "tr-5", plataforma: "Trinks", origem: "Trinks · Futura Trade Center", nome: "Mari Freitas Salão", slug: "mari-freitas-salao", nicho: "Salão & Esmalteria", bairro: "Jd. Cid. Universitária", tel: "(83) 99818-5312", estilo: "Ameixa Editorial Claro" },
+      { id: "tr-6", plataforma: "Trinks", origem: "Trinks · Flodoaldo Peixoto", nome: "Barbearia Garcia", slug: "barbearia-garcia", nicho: "Barbearia Adulto/Infantil", bairro: "Planalto Boa Esperança", tel: "(83) 99139-1257", estilo: "Esportivo Musgo Claro" },
+      { id: "tr-7", plataforma: "Trinks", origem: "@liviacabral.nailspa", nome: "Lívia Cabral Nails e Spa", slug: "livia-cabral-nails-e-spa", nicho: "Esmalteria & Podologia", bairro: "Portal do Sol", tel: "(83) 98860-8919", estilo: "Seda Botânico Claro" },
+      { id: "tr-8", plataforma: "Trinks", origem: "@nicknailsjp · Até 21h", nome: "NICK NAILS", slug: "nick-nails", nicho: "Esmalteria & Cursos", bairro: "Portal do Sol", tel: "(83) 99844-7365", estilo: "Fashion Onyx & Champagne" },
+      { id: "tr-9", plataforma: "Trinks", origem: "@spadassobrancelhas_manaira", nome: "Spa das Sobrancelhas Manaíra", slug: "spa-das-sobrancelhas-manaira", nicho: "Estética do Olhar", bairro: "Manaíra", tel: "(83) 98878-6707", estilo: "Pérola Rosé Glow" }
+    ];
+
+    let activePlat = "Todas";
+    const statusMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const datesMap = JSON.parse(localStorage.getItem(DATES_KEY) || "{}");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+
+    function copyText(txt, label) {
+      navigator.clipboard.writeText(txt).then(() => showToast(label || "Copiado!"));
+    }
+
+    function digitsOnly(tel) {
+      let d = String(tel || "").replace(/\D/g, "");
+      if (d && !d.startsWith("55")) d = "55" + d;
+      return d;
+    }
+
+    function daysSince(iso) {
+      if (!iso) return null;
+      const diff = Date.now() - new Date(iso).getTime();
+      return Math.max(0, Math.floor(diff / 86400000));
+    }
+
+    function getPitch1(lead) {
+      const url = VERCEL_BASE + lead.slug + ".html";
+      if (lead.plataforma === "Linktree") {
+        return `Olá, equipe da ${lead.nome}! Tudo bem? Sou da Delaware Informática aqui em João Pessoa. Vi o perfil de vocês no Instagram/Linktree (${lead.origem}) e montei uma prévia de site próprio exclusiva para a ${lead.nome} (${lead.bairro}) converter esses cliques em atendimentos diretos no WhatsApp: ${url}\n\nVocês teriam interesse em ter uma página própria assim no ar?`;
+      }
+      if (lead.plataforma === "Doctoralia") {
+        return `Olá, equipe da ${lead.nome}! Tudo bem? Sou da Delaware Informática (base no Miramar). Vi o perfil de vocês na Doctoralia e montei uma prévia de página própria para a ${lead.nome} (${lead.bairro}) captar pacientes direto no WhatsApp sem depender só de diretório: ${url}\n\nGostaria de saber se vocês têm interesse em ter um site próprio nesse nível?`;
+      }
+      return `Olá, equipe da ${lead.nome}! Tudo bem? Sou da Delaware Informática aqui em João Pessoa. Vi que vocês já usam agenda digital no Trinks e montei uma vitrine própria de alta conversão para a ${lead.nome} (${lead.bairro}) atrair novos clientes direto do Google e Instagram para o WhatsApp: ${url}\n\nVocês teriam interesse em ter essa vitrine própria no ar?`;
+    }
+
+    function getPitch2(lead) {
+      return `Que ótimo que gostaram! Para colocar o site da ${lead.nome} no ar em até 24h (já com o botão direto do WhatsApp, catálogo/serviços e mapa do ${lead.bairro}), o investimento único de ativação é R$ 490 no PIX (ou 2x no cartão), sem mensalidade obrigatória.\n\nSe quiserem, já reservo o endereço e ajusto os textos/fotos com vocês hoje mesmo. Podemos seguir assim?`;
+    }
+
+    function getFollowup(lead) {
+      const url = VERCEL_BASE + lead.slug + ".html";
+      return `Olá, equipe da ${lead.nome}! Passando só para confirmar se conseguiram abrir a prévia que montei para vocês (${url}). Se quiserem ajustar alguma foto ou serviço para ver como fica no celular, me avisem por aqui!`;
+    }
+
+    function populateBairros() {
+      const sel = document.getElementById("bairroFilter");
+      const bairros = [...new Set(LEADS.map(l => l.bairro))].sort();
+      bairros.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b; opt.textContent = b;
+        sel.appendChild(opt);
+      });
+    }
+
+    function updateKPIs() {
+      const abordados = LEADS.filter(l => (statusMap[l.id] || "Pendente") !== "Pendente").length;
+      document.getElementById("kpiAbordados").textContent = abordados;
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const b = document.getElementById("bairroFilter").value;
+      const stFilter = document.getElementById("statusFilter").value;
+      const body = document.getElementById("leadsBody");
+      body.innerHTML = "";
+
+      const filtered = LEADS.filter(l => {
+        if (activePlat !== "Todas" && l.plataforma !== activePlat) return false;
+        if (b && l.bairro !== b) return false;
+        const st = statusMap[l.id] || "Pendente";
+        if (stFilter && st !== stFilter) return false;
+        if (q && !`${l.nome} ${l.nicho} ${l.bairro} ${l.origem}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      filtered.forEach(lead => {
+        const st = statusMap[lead.id] || "Pendente";
+        const d = daysSince(datesMap[lead.id]);
+        const badgeClass = lead.plataforma === "Linktree" ? "tag-linktree" : lead.plataforma === "Doctoralia" ? "tag-doctoralia" : "tag-trinks";
+        const onlineUrl = VERCEL_BASE + lead.slug + ".html";
+        const localUrl = "./sites/" + lead.slug + ".html";
+        const waUrl1 = `https://wa.me/${digitsOnly(lead.tel)}?text=${encodeURIComponent(getPitch1(lead))}`;
+        const waFollow = `https://wa.me/${digitsOnly(lead.tel)}?text=${encodeURIComponent(getFollowup(lead))}`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="emp-name">${lead.nome}</div>
+            <div class="emp-sub">Estilo: ${lead.estilo} · <span style="color:#7dd3fc">${lead.origem}</span></div>
+          </td>
+          <td><span class="tag ${badgeClass}">${lead.plataforma}</span></td>
+          <td>
+            <div>${lead.nicho}</div>
+            <div class="emp-sub">${lead.bairro}</div>
+          </td>
+          <td><strong>${lead.tel}</strong></td>
+          <td>
+            <select class="status-select" data-id="${lead.id}">
+              ${["Pendente", "Enviado", "Respondeu", "Fechado"].map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+            </select>
+            <div class="emp-sub">${d !== null ? `Enviado há ${d}d` : "Ainda não enviado"}</div>
+          </td>
+          <td>
+            <div class="actions">
+              <a class="btn btn-primary" href="${localUrl}" target="_blank">Ver Site Local</a>
+              <button class="btn btn-dark btn-copy-link" data-url="${onlineUrl}">Copiar Link Online</button>
+              <a class="btn btn-green btn-wa-1" data-id="${lead.id}" href="${waUrl1}" target="_blank">1º Toque WhatsApp</a>
+              <button class="btn btn-amber btn-copy-2" data-id="${lead.id}">Copiar 2º Toque (Valor)</button>
+              <a class="btn btn-purple" href="${waFollow}" target="_blank">Follow-up</a>
+            </div>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+
+      document.querySelectorAll(".status-select").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const id = e.target.dataset.id;
+          statusMap[id] = e.target.value;
+          if (e.target.value !== "Pendente" && !datesMap[id]) datesMap[id] = new Date().toISOString();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+          localStorage.setItem(DATES_KEY, JSON.stringify(datesMap));
+          updateKPIs();
+          render();
+        });
+      });
+
+      document.querySelectorAll(".btn-copy-link").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.url, "Link online copiado!"));
+      });
+
+      document.querySelectorAll(".btn-copy-2").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lead = LEADS.find(x => x.id === btn.dataset.id);
+          if (lead) copyText(getPitch2(lead), "2º Toque (R$ 490) copiado!");
+        });
+      });
+
+      document.querySelectorAll(".btn-wa-1").forEach(a => {
+        a.addEventListener("click", () => {
+          const id = a.dataset.id;
+          if ((statusMap[id] || "Pendente") === "Pendente") {
+            statusMap[id] = "Enviado";
+            datesMap[id] = new Date().toISOString();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap));
+            localStorage.setItem(DATES_KEY, JSON.stringify(datesMap));
+            updateKPIs();
+            setTimeout(render, 200);
+          }
+        });
+      });
+
+      updateKPIs();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePlat = btn.dataset.plat;
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("bairroFilter").addEventListener("change", render);
+    document.getElementById("statusFilter").addEventListener("change", render);
+
+    populateBairros();
+    render();
+  </script>
+</body>
+</html>
