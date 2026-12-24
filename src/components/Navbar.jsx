@@ -1,38 +1,56 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CONTACT, buildWhatsAppUrl } from '../data/services';
+import { CONTACT, buildWhatsAppUrl, getOperatingStatus } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { MagnetWrapper } from './ui/MotionPrimitives';
-import { UiverseStatusPill } from './ui/UiverseElements';
 
-export function Navbar() {
+export function Navbar({ currentPath = '/', onNavigate }) {
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState(() => getOperatingStatus());
 
-  const navLinks = [
-    { href: '#servicos', label: 'Serviços' },
-    { href: '#empresas', label: 'Empresas' },
-    { href: '#atendimento', label: 'Atendimento' },
-    { href: '#duvidas', label: 'Dúvidas' },
+  useEffect(() => {
+    const id = setInterval(() => setStatus(getOperatingStatus()), 60000);
+    return () => clearInterval(id);
+  }, []);
+
+  const navTabs = [
+    { path: '/', label: 'Manutenção' },
+    { path: '/sites', label: 'Sites & Automações' },
+    { path: '/empresas', label: 'Para Empresas' },
+    { path: '/#servicos', label: 'Preços' },
+    { path: '/#atendimento', label: 'Atendimento' },
   ];
 
   const generalWaUrl = buildWhatsAppUrl(
-    'Olá! Vim pelo site da Delaware Informática e gostaria de agendar um atendimento.'
+    currentPath === '/sites'
+      ? 'Olá! Vim pela aba Sites & Automações da Delaware Informática e gostaria de um orçamento.'
+      : currentPath === '/empresas'
+        ? 'Olá! Vim pela aba Para Empresas da Delaware Informática e gostaria de uma proposta de contrato mensal.'
+        : 'Olá! Vim pelo site da Delaware Informática e gostaria de agendar um atendimento.'
   );
+
+  const handleLinkClick = (e, path) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
+    setOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090B0E]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
-          href="#topo"
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
           className="group flex items-center gap-3 rounded-lg px-1 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-400/70 group-hover:bg-emerald-500/20">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="16" rx="2" />
-              <rect x="9" y="9" width="6" height="6" />
-              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-            </svg>
-          </span>
+          <img
+            src="/logo-delaware.jpg"
+            alt="Logotipo da Delaware Informática"
+            width="44"
+            height="44"
+            className="h-11 w-11 rounded-lg border border-white/10 object-cover transition-colors group-hover:border-emerald-400/60"
+          />
           <div className="leading-tight">
             <span className="block font-display text-base font-semibold tracking-tight text-slate-100">
               {CONTACT.brand}
@@ -44,19 +62,34 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
-          {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navTabs.map((item) => {
+            const isActive = !item.path.startsWith('/#') && currentPath === item.path;
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => handleLinkClick(e, item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                  isActive
+                    ? 'border border-emerald-500/40 bg-emerald-500/12 text-emerald-300'
+                    : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <UiverseStatusPill className="hidden lg:inline-flex">BANCADA ATIVA</UiverseStatusPill>
+        <div className="hidden items-center gap-3 md:flex">
+          <span
+            title={status.detailLabel}
+            className="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 xl:inline-flex"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            {status.shortLabel}
+          </span>
           <MagnetWrapper strength={0.14}>
             <a
               href={generalWaUrl}
@@ -84,16 +117,24 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-[#0D1015]/95 px-4 py-4 backdrop-blur-md md:hidden">
           <nav className="flex flex-col gap-2" aria-label="Menu mobile">
-            {navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navTabs.map((item) => {
+              const isActive = !item.path.startsWith('/#') && currentPath === item.path;
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => handleLinkClick(e, item.path)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    isActive
+                      ? 'border border-emerald-500/40 bg-emerald-500/12 text-emerald-300'
+                      : 'text-slate-200 hover:bg-white/5'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
               href={generalWaUrl}
               target="_blank"

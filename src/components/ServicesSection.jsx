@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Clock } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { BlurFade, BorderBeam, NumberTicker, TiltedCard } from './ui/MotionPrimitives';
+import { BlurFade, NumberTicker, TiltedCard } from './ui/MotionPrimitives';
 
 export function ServicesSection() {
   const [activeCategory, setActiveCategory] = useState('todos');
@@ -13,13 +13,13 @@ export function ServicesSection() {
       : SERVICES.filter((service) => service.category === activeCategory);
 
   return (
-    <section id="servicos" className="border-b border-white/10 bg-[#090B0E] py-20 sm:py-24">
+    <section id="servicos" className="border-b border-white/10 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <BlurFade>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-400">
-                Bento Técnico · Valores transparentes
+                Tabela de Serviços · Valores transparentes
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
                 Serviços avulsos e combos recomendados
@@ -75,7 +75,6 @@ export function ServicesSection() {
                         : 'border-white/10 bg-[#11151B] hover:border-white/25'
                     }`}
                   >
-                    {service.featured && <BorderBeam />}
 
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -101,11 +100,17 @@ export function ServicesSection() {
                         </div>
 
                         <div className={service.featured ? 'shrink-0 sm:text-right' : 'mt-3'}>
-                          <span className="block font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                            A partir de
-                          </span>
+                          {service.price > 0 && (
+                            <span className="block font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                              A partir de
+                            </span>
+                          )}
                           <p className="font-mono text-2xl font-bold text-emerald-400">
-                            <NumberTicker value={service.price} prefix="R$ " suffix=",00" />
+                            {service.price > 0 ? (
+                              <NumberTicker value={service.price} prefix="R$ " suffix=",00" />
+                            ) : (
+                              'Grátis'
+                            )}
                           </p>
                         </div>
                       </div>

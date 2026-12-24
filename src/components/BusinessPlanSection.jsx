@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Building2, CheckCircle2, Shield, ArrowRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { BlurFade, BorderBeam, NumberTicker } from './ui/MotionPrimitives';
+import { BlurFade, NumberTicker } from './ui/MotionPrimitives';
 import { UiverseShimmerLink } from './ui/UiverseElements';
 
 const TIERS = [
-  { id: 'essencial', label: 'Essencial', rate: 60, note: 'Manutenção preventiva + suporte remoto' },
+  { id: 'essencial', label: 'Essencial', rate: 60, note: 'Manutenção preventiva presencial agendada' },
   { id: 'padrao', label: 'Padrão', rate: 75, note: 'Preventiva + corretiva presencial prioritária' },
   { id: 'prioritario', label: 'Prioritário', rate: 90, note: 'SLA ágil + gestão completa do parque' },
 ];
@@ -26,7 +26,7 @@ export function BusinessPlanSection() {
   return (
     <section
       id="empresas"
-      className="border-b border-white/10 bg-[#0D1117] py-20 sm:py-24"
+      className="border-b border-white/10 bg-[#0D1117]/60 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -37,7 +37,7 @@ export function BusinessPlanSection() {
             </div>
 
             <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
-              Plano Mensal: suporte preventivo e corretivo ilimitado
+              Plano Mensal: manutenção preventiva e corretiva presencial
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-slate-300">
@@ -77,7 +77,6 @@ export function BusinessPlanSection() {
 
           <BlurFade delay={0.12} className="min-w-0 lg:col-span-6">
             <div className="relative rounded-2xl border border-emerald-500/35 bg-[#11151B] p-6 sm:p-8 shadow-2xl">
-              <BorderBeam />
 
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <h3 className="font-display text-lg font-semibold text-white">

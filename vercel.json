@@ -1,5 +1,7 @@
 {
-  "rewrites": [{ "source": "/((?!demos/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/prospeccao", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

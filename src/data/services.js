@@ -14,6 +14,37 @@ export function buildWhatsAppUrl(message) {
   return `https://wa.me/${CONTACT.whatsappNumber}?text=${encoded}`;
 }
 
+export function getOperatingStatus(now = new Date()) {
+  const brt = new Date(now.toLocaleString('en-US', { timeZone: 'America/Fortaleza' }));
+  const day = brt.getDay(); // 0=Dom, 1=Seg ... 6=Sab
+  const mins = brt.getHours() * 60 + brt.getMinutes();
+
+  if (day >= 1 && day <= 5 && mins >= 8 * 60 && mins < 18 * 60) {
+    return {
+      isOpen: true,
+      isUrgencyOnly: false,
+      shortLabel: 'Bancada aberta agora',
+      detailLabel: 'Fecha às 18h · Miramar e domicílio',
+    };
+  }
+
+  if (day === 6 && mins >= 8 * 60 && mins < 13 * 60) {
+    return {
+      isOpen: true,
+      isUrgencyOnly: false,
+      shortLabel: 'Bancada aberta agora',
+      detailLabel: 'Fecha às 13h · Miramar e domicílio',
+    };
+  }
+
+  return {
+    isOpen: true,
+    isUrgencyOnly: true,
+    shortLabel: 'Plantão 24h p/ urgências',
+    detailLabel: 'Bancada abre 08h · Urgências via WhatsApp',
+  };
+}
+
 export const SERVICE_CATEGORIES = [
   { id: 'todos', label: 'Todos os serviços' },
   { id: 'notebook', label: 'Notebooks' },
@@ -26,8 +57,8 @@ export const SERVICES = [
     id: 'diagnostico',
     name: 'Diagnóstico / Orçamento',
     category: 'software',
-    price: 30,
-    priceLabel: 'A partir de R$ 30,00',
+    price: 0,
+    priceLabel: 'Grátis',
     turnaround: 'Mesmo dia',
     summary:
       'Inspeção completa de hardware, temperaturas, saúde do SSD/HD, fonte e placa-mãe com laudo técnico objetivo.',
@@ -62,8 +93,8 @@ export const SERVICES = [
     id: 'combo-pc',
     name: 'Combo Limpeza + Formatação PC',
     category: 'pc',
-    price: 140,
-    priceLabel: 'A partir de R$ 140,00',
+    price: 200,
+    priceLabel: 'A partir de R$ 200,00',
     turnaround: 'Mesmo dia',
     summary:
       'Revisão completa de desktop: hardware higienizado com pasta térmica renovada e sistema operacional zerado.',
@@ -99,8 +130,8 @@ export const SERVICES = [
     id: 'combo-notebook',
     name: 'Combo Limpeza + Formatação Notebook',
     category: 'notebook',
-    price: 210,
-    priceLabel: 'A partir de R$ 210,00',
+    price: 270,
+    priceLabel: 'A partir de R$ 270,00',
     turnaround: 'Mesmo dia',
     summary:
       'O pacote definitivo para notebook lento ou superaquecendo: manutenção térmica interna + sistema operacional novo.',
@@ -109,15 +140,31 @@ export const SERVICES = [
     badge: 'Mais procurado',
   },
   {
-    id: 'office-365',
-    name: 'Office 365 oficial',
-    category: 'software',
-    price: 60,
-    priceLabel: 'A partir de R$ 60,00',
+    id: 'upgrade-ssd-ram',
+    name: 'Upgrade de SSD e Memória RAM',
+    category: 'pc',
+    price: 80,
+    priceLabel: 'A partir de R$ 80,00',
     turnaround: 'Na hora',
     summary:
-      'Instalação e ativação oficial do pacote Office 365 com Word, Excel, PowerPoint e integração na nuvem sem riscos.',
-    includes: ['Licenciamento oficial e seguro', 'Sem ativadores piratas', 'Pronto para uso corporativo'],
+      'Instalação física de SSD NVMe/SATA e memória RAM em PCs e notebooks para deixar a máquina muito mais rápida, com teste de desempenho.',
+    includes: ['Verificação de compatibilidade', 'Instalação física segura', 'Teste de velocidade e estabilidade'],
+    featured: false,
+  },
+  {
+    id: 'impressora-rede',
+    name: 'Impressoras, Wi-Fi e Periféricos',
+    category: 'pc',
+    price: 90,
+    priceLabel: 'A partir de R$ 90,00',
+    turnaround: 'Mesmo dia',
+    summary:
+      'Configuração presencial, solução de falhas de conexão USB/Wi-Fi em impressoras e ajuste de rede local para casa ou escritório.',
+    includes: [
+      'Diagnóstico de falha de impressão',
+      'Conexão Wi-Fi e rede local',
+      'Teste presencial em todos os PCs',
+    ],
     featured: false,
   },
 ];

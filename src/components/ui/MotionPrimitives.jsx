@@ -30,7 +30,7 @@ export function SplitHeadline({ text, className, as = 'h1', delay = 0 }) {
           }}
           className="inline-block"
         >
-          {word}
+          {word}{' '}
         </motion.span>
       ))}
     </Tag>

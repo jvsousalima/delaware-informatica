@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /prospeccao
 
-Sitemap: https://delaware-informatica.vercel.app/sitemap.xml
+Sitemap: https://delawareinformatica.com.br/sitemap.xml

@@ -10,7 +10,7 @@ export function FaqAndFooter() {
       <section
         id="duvidas"
         aria-labelledby="faq-heading"
-        className="border-b border-white/10 bg-[#0D1117] py-20 sm:py-24"
+        className="border-b border-white/10 bg-[#0D1117]/60 py-20 sm:py-24"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <BlurFade className="text-center">
@@ -42,15 +42,23 @@ export function FaqAndFooter() {
         </div>
       </section>
 
-      <footer className="bg-[#090B0E] py-14">
+      <footer className="bg-[#090B0E]/60 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">
             <div>
+              <img
+                src="/logo-delaware.jpg"
+                alt="Logotipo da Delaware Informática"
+                width="72"
+                height="72"
+                loading="lazy"
+                className="mb-4 h-[72px] w-[72px] rounded-xl border border-white/10 object-cover"
+              />
               <h3 className="font-display text-2xl font-bold text-white">
                 {CONTACT.brand}
               </h3>
               <p className="mt-2 max-w-md text-sm text-slate-400">
-                Assistência técnica especializada em computadores, notebooks, upgrades, montagem de PCs e contratos mensais para empresas em João Pessoa - PB.
+                Manutenção presencial especializada em computadores, notebooks, upgrades de SSD/RAM, montagem de PCs e contratos mensais para empresas em João Pessoa - PB.
               </p>
             </div>
 

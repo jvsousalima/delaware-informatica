@@ -3,7 +3,6 @@ import { MapPin, ShieldCheck, Wrench, ArrowDownRight, Cpu } from 'lucide-react';
 import { CONTACT, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
-  BorderBeam,
   InteractiveSpotlight,
   MagnetWrapper,
   SplitHeadline,
@@ -16,30 +15,51 @@ const QUICK_PROFILES = [
     id: 'notebook',
     label: 'Notebook lento / aquecendo',
     recommended: 'Combo Limpeza + Formatação Notebook',
-    price: 'A partir de R$ 210,00',
+    price: 'A partir de R$ 270,00',
     detail: 'Desmontagem, troca de pasta térmica, limpeza de cooler e sistema novo com drivers oficiais.',
   },
   {
     id: 'pc',
     label: 'PC desktop / gamer',
     recommended: 'Combo Limpeza + Formatação PC',
-    price: 'A partir de R$ 140,00',
+    price: 'A partir de R$ 200,00',
     detail: 'Higienização interna completa, pasta térmica renovada e sistema otimizado no mesmo dia.',
+  },
+  {
+    id: 'urgencia',
+    label: 'Urgência 24h (não liga / travou)',
+    recommended: 'Atendimento Técnico 24h (Urgência)',
+    price: 'Orçamento grátis',
+    detail: 'Atendimento prioritário 24h em João Pessoa para PCs, notebooks e empresas que não podem parar.',
+  },
+  {
+    id: 'impressora',
+    label: 'Impressora / Wi-Fi com falha',
+    recommended: 'Impressoras, Wi-Fi e Periféricos',
+    price: 'A partir de R$ 90,00',
+    detail: 'Configuração presencial e correção de falhas em impressoras USB/Wi-Fi e rede local.',
   },
   {
     id: 'empresa',
     label: 'Empresa (5 a 20 máquinas)',
     recommended: 'Plano Mensal Preventivo + Corretivo',
     price: 'A partir de R$ 500/mês',
-    detail: 'Suporte ilimitado de R$ 60 a R$ 90 por computador/mês com garantia de 3 a 6 meses.',
+    detail: 'Manutenção presencial de R$ 60 a R$ 90 por computador/mês com garantia de 3 a 6 meses.',
   },
+];
+
+const DELIVERY_MODES = [
+  { id: 'miramar', label: 'Levar no Miramar (Taxa R$ 0)' },
+  { id: 'domicilio', label: 'Visita em JP (Taxa R$ 60)' },
+  { id: 'orcamento', label: 'Só orçamento rápido' },
 ];
 
 export function Hero() {
   const [selectedProfile, setSelectedProfile] = useState(QUICK_PROFILES[0]);
+  const [deliveryMode, setDeliveryMode] = useState(DELIVERY_MODES[0]);
 
   const heroWaUrl = buildWhatsAppUrl(
-    `Olá! Preciso de atendimento na Delaware Informática para: ${selectedProfile.recommended} (${selectedProfile.price}).`
+    `Olá! Preciso de atendimento na Delaware Informática para: ${selectedProfile.recommended} (${selectedProfile.price}). Preferência: ${deliveryMode.label}.`
   );
 
   return (
@@ -57,7 +77,7 @@ export function Hero() {
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 <span>Base no Miramar · Toda João Pessoa - PB</span>
               </div>
-              <UiverseStatusPill>DIAGNÓSTICO NO MESMO DIA</UiverseStatusPill>
+              <UiverseStatusPill>TÉCNICO 24H PARA URGÊNCIAS</UiverseStatusPill>
             </div>
 
             <SplitHeadline
@@ -116,8 +136,6 @@ export function Hero() {
           <div className="min-w-0 lg:col-span-5">
             <TiltedCard>
               <div className="relative rounded-2xl border border-white/12 bg-[#11151B]/95 p-5 sm:p-6 shadow-2xl backdrop-blur">
-                <BorderBeam />
-
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-7 w-7 items-center justify-center rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
@@ -157,6 +175,31 @@ export function Hero() {
                         <span className="font-mono text-xs font-semibold text-emerald-400">
                           {profile.price}
                         </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  2. Como prefere o atendimento?
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Preferência de atendimento">
+                  {DELIVERY_MODES.map((mode) => {
+                    const active = deliveryMode.id === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setDeliveryMode(mode)}
+                        className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                          active
+                            ? 'border-emerald-500/70 bg-emerald-500/15 text-emerald-300'
+                            : 'border-white/10 bg-[#0D1015] text-slate-300 hover:border-white/25'
+                        }`}
+                      >
+                        {mode.label}
                       </button>
                     );
                   })}
