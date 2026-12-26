@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Clock } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { BlurFade, NumberTicker, TiltedCard } from './ui/MotionPrimitives';
+import { BlurFade, TiltedCard } from './ui/MotionPrimitives';
 
 export function ServicesSection() {
   const [activeCategory, setActiveCategory] = useState('todos');
@@ -19,13 +19,13 @@ export function ServicesSection() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-400">
-                Tabela de Serviços · Valores transparentes
+                Catálogo de Serviços · Orçamento grátis no WhatsApp
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
                 Serviços avulsos e combos recomendados
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Valores iniciais conforme porte da máquina (PC corporativo, workstation ou gamer). Clique para abrir o WhatsApp com o serviço selecionado.
+                Avaliamos o modelo exato do seu PC ou notebook antes de passar o valor — sem cobrança pelo diagnóstico. Clique no serviço para abrir o WhatsApp.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export function ServicesSection() {
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredServices.map((service, index) => {
             const waUrl = buildWhatsAppUrl(
-              `Olá! Gostaria de agendar o serviço "${service.name}" (${service.priceLabel}) na Delaware Informática.`
+              `Olá! Gostaria de pedir um orçamento grátis para "${service.name}" na Delaware Informática.`
             );
             const spanClass =
               service.featured && filteredServices.length > 3 ? 'lg:col-span-2' : '';
@@ -100,18 +100,9 @@ export function ServicesSection() {
                         </div>
 
                         <div className={service.featured ? 'shrink-0 sm:text-right' : 'mt-3'}>
-                          {service.price > 0 && (
-                            <span className="block font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                              A partir de
-                            </span>
-                          )}
-                          <p className="font-mono text-2xl font-bold text-emerald-400">
-                            {service.price > 0 ? (
-                              <NumberTicker value={service.price} prefix="R$ " suffix=",00" />
-                            ) : (
-                              'Grátis'
-                            )}
-                          </p>
+                          <span className="inline-flex rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
+                            {service.price === 0 ? 'Diagnóstico Grátis' : 'Orçamento grátis'}
+                          </span>
                         </div>
                       </div>
 
@@ -136,7 +127,7 @@ export function ServicesSection() {
                       }`}
                     >
                       <WhatsAppIcon className="h-4 w-4" />
-                      <span>Agendar via WhatsApp</span>
+                      <span>Pedir orçamento grátis</span>
                     </a>
                   </article>
                 </TiltedCard>

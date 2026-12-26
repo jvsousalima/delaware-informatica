@@ -35,10 +35,10 @@ export function FloatingWhatsApp({ currentPath = '/' }) {
               <span className="uiverse-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400/70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="truncate">{status.shortLabel}</span>
+            <span>{status.isUrgencyOnly ? 'Plantão 24h' : 'Bancada aberta'}</span>
           </p>
-          <p className="mt-0.5 truncate font-mono text-[10px] text-slate-400">
-            {status.detailLabel}
+          <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+            ★ 5,0 no Google · JP
           </p>
         </div>
 

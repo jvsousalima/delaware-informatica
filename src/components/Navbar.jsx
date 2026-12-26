@@ -16,8 +16,8 @@ export function Navbar({ currentPath = '/', onNavigate }) {
   const navTabs = [
     { path: '/', label: 'Manutenção' },
     { path: '/sites', label: 'Sites & Automações' },
-    { path: '/empresas', label: 'Para Empresas' },
-    { path: '/#servicos', label: 'Preços' },
+    { path: '/empresas', label: 'Empresas' },
+    { path: '/#servicos', label: 'Serviços' },
     { path: '/#atendimento', label: 'Atendimento' },
   ];
 
@@ -51,7 +51,7 @@ export function Navbar({ currentPath = '/', onNavigate }) {
             height="44"
             className="h-11 w-11 rounded-lg border border-white/10 object-cover transition-colors group-hover:border-emerald-400/60"
           />
-          <div className="leading-tight">
+          <div className="leading-tight whitespace-nowrap">
             <span className="block font-display text-base font-semibold tracking-tight text-slate-100">
               {CONTACT.brand}
             </span>
@@ -70,7 +70,7 @@ export function Navbar({ currentPath = '/', onNavigate }) {
                 href={item.path}
                 onClick={(e) => handleLinkClick(e, item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                   isActive
                     ? 'border border-emerald-500/40 bg-emerald-500/12 text-emerald-300'
                     : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
@@ -85,7 +85,7 @@ export function Navbar({ currentPath = '/', onNavigate }) {
         <div className="hidden items-center gap-3 md:flex">
           <span
             title={status.detailLabel}
-            className="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 xl:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 xl:inline-flex"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
             {status.shortLabel}
@@ -95,10 +95,10 @@ export function Navbar({ currentPath = '/', onNavigate }) {
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
             >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Chamar no WhatsApp</span>
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
+              <span>Orçamento Grátis</span>
             </a>
           </MagnetWrapper>
         </div>

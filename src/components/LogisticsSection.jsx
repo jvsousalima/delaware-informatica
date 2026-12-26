@@ -28,7 +28,7 @@ export function LogisticsSection({ onNavigate }) {
                     <MapPin className="h-5 w-5" />
                   </span>
                   <span className="rounded-md bg-emerald-500/15 px-3 py-1 font-mono text-xs font-semibold text-emerald-300">
-                    TAXA R$ 0,00
+                    SEM TAXA DE DESLOCAMENTO
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-xl font-semibold text-white">
@@ -60,18 +60,18 @@ export function LogisticsSection({ onNavigate }) {
                     <Truck className="h-5 w-5" />
                   </span>
                   <span className="rounded-md border border-white/15 bg-[#090B0E] px-3 py-1 font-mono text-xs font-semibold text-slate-200">
-                    TAXA ÚNICA R$ {CONTACT.homeFee},00
+                    ATENDIMENTO NO LOCAL
                   </span>
                 </div>
                 <h3 className="mt-5 font-display text-xl font-semibold text-white">
                   Atendimento a domicílio em toda João Pessoa
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Prefere comodidade? Nossa equipe vai até sua residência ou empresa em qualquer bairro de João Pessoa com taxa fixa de deslocamento de R$ {CONTACT.homeFee},00.
+                  Prefere comodidade? Nossa equipe vai até sua residência ou empresa em qualquer bairro de João Pessoa. Consulte a disponibilidade e o valor de deslocamento no WhatsApp.
                 </p>
                 <a
                   href={buildWhatsAppUrl(
-                    'Olá! Gostaria de solicitar atendimento a domicílio em João Pessoa (taxa de R$ 60,00).'
+                    'Olá! Gostaria de consultar um atendimento a domicílio em João Pessoa.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
