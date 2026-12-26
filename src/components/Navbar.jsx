@@ -1,17 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CONTACT, buildWhatsAppUrl, getOperatingStatus } from '../data/services';
+import { CONTACT, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { MagnetWrapper } from './ui/MotionPrimitives';
 
 export function Navbar({ currentPath = '/', onNavigate }) {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState(() => getOperatingStatus());
-
-  useEffect(() => {
-    const id = setInterval(() => setStatus(getOperatingStatus()), 60000);
-    return () => clearInterval(id);
-  }, []);
 
   const navTabs = [
     { path: '/', label: 'Manutenção' },
@@ -38,11 +32,11 @@ export function Navbar({ currentPath = '/', onNavigate }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090B0E]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="group flex items-center gap-3 rounded-lg px-1 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="group flex shrink-0 items-center gap-3 rounded-lg px-1 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <img
             src="/logo-delaware.jpg"
@@ -61,7 +55,7 @@ export function Navbar({ currentPath = '/', onNavigate }) {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+        <nav className="hidden shrink-0 items-center gap-1 md:flex" aria-label="Navegação principal">
           {navTabs.map((item) => {
             const isActive = !item.path.startsWith('/#') && currentPath === item.path;
             return (
@@ -82,14 +76,7 @@ export function Navbar({ currentPath = '/', onNavigate }) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <span
-            title={status.detailLabel}
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 xl:inline-flex"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            {status.shortLabel}
-          </span>
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <MagnetWrapper strength={0.14}>
             <a
               href={generalWaUrl}

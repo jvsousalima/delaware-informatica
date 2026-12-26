@@ -183,7 +183,7 @@ export const NEIGHBORHOODS = [
 export const FAQS = [
   {
     q: 'Como funciona o atendimento no Miramar vs. atendimento a domicílio?',
-    a: 'Você pode agendar a entrega e retirada diretamente na nossa base no bairro Miramar sem nenhuma taxa extra. Se preferir comodidade, vamos até sua residência ou empresa em qualquer bairro de João Pessoa com taxa única de deslocamento de R$ 60,00.',
+    a: 'Você pode agendar a entrega e retirada diretamente na nossa base no bairro Miramar sem nenhuma taxa extra. Se preferir comodidade, vamos até sua residência ou empresa em qualquer bairro de João Pessoa — consulte disponibilidade e condições de deslocamento pelo WhatsApp.',
   },
   {
     q: 'Qual é a garantia dos serviços e peças?',
