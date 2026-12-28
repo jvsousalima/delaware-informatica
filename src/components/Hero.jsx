@@ -49,8 +49,8 @@ const QUICK_PROFILES = [
 ];
 
 const DELIVERY_MODES = [
-  { id: 'miramar', label: 'Levar no Miramar (Sem taxa)' },
   { id: 'domicilio', label: 'Visita no meu endereço em JP' },
+  { id: 'miramar', label: 'Levar no Miramar (Sem taxa)' },
   { id: 'orcamento', label: 'Só orçamento pelo WhatsApp' },
 ];
 
@@ -73,13 +73,18 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-300 backdrop-blur">
+              <a
+                href={CONTACT.googleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-300 backdrop-blur hover:border-amber-400/70"
+              >
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                <span>5,0 no Google</span>
-              </div>
+                <span>5,0 no Google · ver avaliações</span>
+              </a>
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-[#11151B]/90 px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span>Base no Miramar · Toda João Pessoa - PB</span>
+                <span>Atendo em casa · Toda João Pessoa</span>
               </div>
               <UiverseStatusPill>TÉCNICO 24H PARA URGÊNCIAS</UiverseStatusPill>
             </div>
@@ -90,7 +95,7 @@ export function Hero() {
             />
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Não liga, está lento ou esquentando? Mande uma mensagem e receba o orçamento grátis. Você traz no Miramar ou eu vou até você. Garantia de {CONTACT.warrantyRange}.
+              Não liga, está lento ou esquentando? Mande uma mensagem e receba o orçamento grátis. Eu vou até você em João Pessoa, ou você traz no Miramar. Garantia de {CONTACT.warrantyRange}.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -131,7 +136,7 @@ export function Hero() {
               <div className="rounded-lg border border-white/5 bg-[#11151B]/60 p-3.5">
                 <p className="font-mono text-[11px] text-slate-400">ATENDIMENTO JP</p>
                 <p className="mt-1 text-sm font-semibold text-slate-100">
-                  Miramar ou a domicílio
+                  A domicílio ou no Miramar
                 </p>
               </div>
             </div>

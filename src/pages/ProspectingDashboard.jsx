@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import {
   CRM_STATUSES,
-  INITIAL_LEADS,
   NEIGHBORHOOD_FILTERS,
   NICHES,
   PLAN_TIERS,
@@ -24,8 +23,16 @@ import {
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 const STORAGE_KEY = 'delaware_prospeccao_crm_v2';
-const AUTH_SESSION_KEY = 'delaware_prospeccao_pin_ok';
-const DEFAULT_PIN = '8302';
+
+function readSavedLeads() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch {
+    // sem dados salvos
+  }
+  return null;
+}
 
 function buildWhatsAppLink(phone, message) {
   const digits = (phone || '').replace(/\D/g, '');
@@ -35,28 +42,11 @@ function buildWhatsAppLink(phone, message) {
 }
 
 export function ProspectingDashboard() {
-  const [unlocked, setUnlocked] = useState(() => {
-    try {
-      return sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
+  const [unlocked, setUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState(false);
-
-  const [leads, setLeads] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // fallback to INITIAL_LEADS
-    }
-    return INITIAL_LEADS;
-  });
+  const [pinError, setPinError] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [leads, setLeads] = useState([]);
 
   const [search, setSearch] = useState('');
   const [neighborhoodFilter, setNeighborhoodFilter] = useState('Todos');
@@ -89,35 +79,44 @@ export function ProspectingDashboard() {
   }, []);
 
   useEffect(() => {
+    if (!unlocked) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
     } catch {
       // ignore storage quota errors
     }
-  }, [leads]);
+  }, [leads, unlocked]);
 
-  function handleUnlock(e) {
+  async function handleUnlock(e) {
     e.preventDefault();
-    if (pinInput.trim() === DEFAULT_PIN) {
-      try {
-        sessionStorage.setItem(AUTH_SESSION_KEY, '1');
-      } catch {
-        // ignore
+    setChecking(true);
+    setPinError('');
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senha: pinInput }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setLeads(readSavedLeads() || data.leads);
+        setUnlocked(true);
+        setPinInput('');
+      } else if (res.status === 503) {
+        setPinError('Painel fechado: falta cadastrar a senha na Vercel.');
+      } else {
+        setPinError('Senha incorreta. Tente novamente.');
       }
-      setUnlocked(true);
-      setPinError(false);
-    } else {
-      setPinError(true);
+    } catch {
+      setPinError('Sem conexão. Tente novamente.');
+    } finally {
+      setChecking(false);
     }
   }
 
   function handleLock() {
-    try {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-    } catch {
-      // ignore
-    }
     setUnlocked(false);
+    setLeads([]);
     setPinInput('');
   }
 
@@ -209,40 +208,39 @@ export function ProspectingDashboard() {
             Acesso Restrito · Prospecção
           </h1>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            Digite o PIN numérico para liberar o Mini-CRM B2B da Delaware Informática.
+            Digite a senha para liberar o Mini-CRM B2B da Delaware Informática.
           </p>
 
           <div className="mt-5">
             <label htmlFor="pin-input" className="block font-mono text-[11px] text-slate-400">
-              PIN DE ACESSO
+              SENHA DE ACESSO
             </label>
             <input
               id="pin-input"
               type="password"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={8}
+              autoComplete="current-password"
               autoFocus
               value={pinInput}
               onChange={(e) => {
                 setPinInput(e.target.value);
-                setPinError(false);
+                setPinError('');
               }}
               placeholder="••••"
-              className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#090B0E] px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-white focus:border-emerald-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#090B0E] px-4 py-3 text-center font-mono text-xl text-white focus:border-emerald-500 focus:outline-none"
             />
             {pinError && (
               <p className="mt-2 font-mono text-xs text-red-400">
-                PIN incorreto. Tente novamente.
+                {pinError}
               </p>
             )}
           </div>
 
           <button
             type="submit"
+            disabled={checking}
             className="mt-5 w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
           >
-            Desbloquear Painel
+            {checking ? 'Verificando...' : 'Entrar'}
           </button>
 
           <a

@@ -1,4 +1,4 @@
-import { ArrowRight, Camera, MapPin, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Eye, MapPin, ShieldCheck, Truck } from 'lucide-react';
 import { CONTACT, NEIGHBORHOODS, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { BlurFade, MarqueeStrip, TiltedCard } from './ui/MotionPrimitives';
@@ -12,7 +12,7 @@ export function LogisticsSection({ onNavigate }) {
             Logística e cobertura local
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
-            Base no Miramar ou atendimento no seu endereço
+            Atendimento na sua casa ou entrega no Miramar
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
             Escolha entre trazer seu equipamento com horário marcado sem taxa ou solicitar visita técnica em qualquer bairro de João Pessoa.
@@ -67,7 +67,7 @@ export function LogisticsSection({ onNavigate }) {
                   Atendimento a domicílio em toda João Pessoa
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Prefere comodidade? Nossa equipe vai até sua residência ou empresa em qualquer bairro de João Pessoa. Consulte a disponibilidade e o valor de deslocamento no WhatsApp.
+                  Prefere comodidade? Eu vou até sua residência ou empresa em qualquer bairro de João Pessoa. Consulte a disponibilidade e o valor de deslocamento no WhatsApp.
                 </p>
                 <a
                   href={buildWhatsAppUrl(
@@ -85,23 +85,23 @@ export function LogisticsSection({ onNavigate }) {
           </BlurFade>
         </div>
 
-        {/* PROTOCOLO BANCADA TRANSPARENTE */}
+        {/* COMO O SERVIÇO ACONTECE */}
         <BlurFade delay={0.1} className="mt-8">
           <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#121921] to-[#0D1117] p-6 sm:p-8">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-emerald-400">
-              Protocolo Bancada Transparente
+              Como o serviço acontece
             </p>
             <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-12">
               <div className="flex gap-4 md:col-span-7">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                  <Camera className="h-5 w-5" />
+                  <Eye className="h-5 w-5" />
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-bold text-white">
-                    Foto e vídeo do seu PC aberto no WhatsApp
+                    Você acompanha o serviço de perto
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-                    Mostramos a poeira encontrada, a limpeza feita, a pasta térmica nova aplicada e as temperaturas antes e depois. Você sabe exatamente o que foi feito na sua máquina.
+                    No atendimento em casa, você vê tudo sendo feito e pode perguntar à vontade. Explico o problema sem complicar e mostro a máquina funcionando no final.
                   </p>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export function LogisticsSection({ onNavigate }) {
         <div className="mt-8 rounded-2xl border border-white/10 bg-[#11151B] p-5">
           <MarqueeStrip
             items={[...NEIGHBORHOODS, 'Cabo Branco', 'Expedicionários', 'Tambiá', 'Jardim Oceania']}
-            label="Principais zonas atendidas diariamente em João Pessoa"
+            label="Bairros atendidos em João Pessoa"
           />
         </div>
 

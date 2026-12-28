@@ -9,16 +9,16 @@ function seoStaticContent() {
   return {
     name: 'seo-static-content',
     async transformIndexHtml(html) {
-      const { CONTACT, SERVICES, NEIGHBORHOODS, FAQS } = await import('./src/data/services.js');
+      const { CONTACT, SERVICES, NEIGHBORHOODS, FAQS, getPriceLabel } = await import('./src/data/services.js');
       const esc = (t) =>
         String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const items = SERVICES.map(
-        (s) => `<li><strong>${esc(s.name)}</strong> — ${esc(s.priceLabel)}. ${esc(s.summary)}</li>`
+        (s) => `<li><strong>${esc(s.name)}</strong> — ${esc(getPriceLabel(s))}. ${esc(s.summary)}</li>`
       ).join('');
       const faqs = FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
       const content = `
       <main style="max-width:880px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;color:#f4f6f8">
-        <h1>Manutenção técnica de precisão para PCs, notebooks e empresas em João Pessoa - PB</h1>
+        <h1>Conserto de PC e notebook em João Pessoa</h1>
         <p>${esc(CONTACT.brand)} — base no ${esc(CONTACT.baseNeighborhood)}, atendimento também a domicílio. Garantia de ${esc(CONTACT.warrantyRange)}.</p>
         <h2>Serviços e valores</h2>
         <ul>${items}</ul>

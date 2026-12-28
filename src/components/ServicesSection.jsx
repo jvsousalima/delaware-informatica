@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Clock } from 'lucide-react';
-import { SERVICE_CATEGORIES, SERVICES, buildWhatsAppUrl } from '../data/services';
+import { SERVICE_CATEGORIES, SERVICES, buildWhatsAppUrl, getPriceLabel } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { BlurFade, TiltedCard } from './ui/MotionPrimitives';
 
@@ -101,7 +101,7 @@ export function ServicesSection() {
 
                         <div className={service.featured ? 'shrink-0 sm:text-right' : 'mt-3'}>
                           <span className="inline-flex rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
-                            {service.price === 0 ? 'Diagnóstico Grátis' : 'Orçamento grátis'}
+                            {getPriceLabel(service)}
                           </span>
                         </div>
                       </div>

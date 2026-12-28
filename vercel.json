@@ -12,6 +12,12 @@
       ]
     },
     {
+      "source": "/demos/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/prospeccao",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }

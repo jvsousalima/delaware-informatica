@@ -5,6 +5,7 @@ export const CONTACT = {
   instagramUrl: 'https://www.instagram.com/delaware_informatica/',
   instagramHandle: '@delaware_informatica',
   baseNeighborhood: 'Miramar, João Pessoa - PB',
+  googleUrl: 'https://share.google/3ZbcZN9QHfXjuj5Cp',
   homeFee: 60,
   warrantyRange: '3 a 6 meses',
 };
@@ -23,7 +24,7 @@ export function getOperatingStatus(now = new Date()) {
     return {
       isOpen: true,
       isUrgencyOnly: false,
-      shortLabel: 'Bancada aberta agora',
+      shortLabel: 'Atendendo agora',
       detailLabel: 'Fecha às 18h · Miramar e domicílio',
     };
   }
@@ -32,7 +33,7 @@ export function getOperatingStatus(now = new Date()) {
     return {
       isOpen: true,
       isUrgencyOnly: false,
-      shortLabel: 'Bancada aberta agora',
+      shortLabel: 'Atendendo agora',
       detailLabel: 'Fecha às 13h · Miramar e domicílio',
     };
   }
@@ -41,8 +42,14 @@ export function getOperatingStatus(now = new Date()) {
     isOpen: true,
     isUrgencyOnly: true,
     shortLabel: 'Plantão 24h p/ urgências',
-    detailLabel: 'Bancada abre 08h · Urgências via WhatsApp',
+    detailLabel: 'Atendimento normal às 08h · Urgências via WhatsApp',
   };
+}
+
+// Só mostramos preço nos serviços de entrada; nos demais, orçamento pelo WhatsApp.
+export function getPriceLabel(service) {
+  if (service.price === 0) return 'Diagnóstico grátis';
+  return service.showPrice ? service.priceLabel.replace(',00', '') : 'Orçamento grátis';
 }
 
 export const SERVICE_CATEGORIES = [
@@ -71,6 +78,7 @@ export const SERVICES = [
     category: 'software',
     price: 100,
     priceLabel: 'A partir de R$ 100,00',
+    showPrice: true,
     turnaround: '3h a 5h',
     summary:
       'Sistema limpo, drivers oficiais atualizados, pacote essencial de produtividade e otimização de inicialização.',
@@ -83,6 +91,7 @@ export const SERVICES = [
     category: 'pc',
     price: 120,
     priceLabel: 'A partir de R$ 120,00',
+    showPrice: true,
     turnaround: '3h a 4h',
     summary:
       'Remoção de poeira em ventoinhas, dissipadores e fonte, organização básica de cabos e troca de pasta térmica.',
@@ -145,6 +154,7 @@ export const SERVICES = [
     category: 'pc',
     price: 80,
     priceLabel: 'A partir de R$ 80,00',
+    showPrice: true,
     turnaround: 'Na hora',
     summary:
       'Instalação física de SSD NVMe/SATA e memória RAM em PCs e notebooks para deixar a máquina muito mais rápida, com teste de desempenho.',
@@ -157,6 +167,7 @@ export const SERVICES = [
     category: 'pc',
     price: 90,
     priceLabel: 'A partir de R$ 90,00',
+    showPrice: true,
     turnaround: 'Mesmo dia',
     summary:
       'Configuração presencial, solução de falhas de conexão USB/Wi-Fi em impressoras e ajuste de rede local para casa ou escritório.',

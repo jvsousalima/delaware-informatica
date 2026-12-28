@@ -6,7 +6,7 @@
 
 ## 1. Blindagem de Segurança e Isolamento de Bundle (`/prospeccao`)
 - **Lazy Loading (`React.lazy` + `Suspense`)** aplicado em `src/App.jsx`: o painel `/prospeccao` e a base de 100 empresas foram isolados no chunk separado `dist/assets/ProspectingDashboard-DLEQpEas.js` (`42.34 kB`), nunca carregado na página inicial (`/`).
-- **Bloqueio por PIN numérico:** tela de autenticação antes de renderizar qualquer dado de leads em `src/pages/ProspectingDashboard.jsx`. PIN padrão: **`8302`** (salvo em `sessionStorage`).
+- **Bloqueio por PIN numérico:** tela de autenticação antes de renderizar qualquer dado de leads em `src/pages/ProspectingDashboard.jsx`. Substituído em 28/12/2026 por senha verificada no servidor (`PAINEL_SENHA`).
 - **Invisibilidade pública:** nenhum link ou menção a `/prospeccao` existe no cabeçalho, menu ou rodapé de `/`.
 - **Meta tag `noindex, nofollow`:** injetada dinamicamente no `<head>` enquanto `/prospeccao` estiver aberta e reforçada via header HTTP `X-Robots-Tag: noindex, nofollow` no `vercel.json`.
 
