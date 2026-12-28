@@ -8,7 +8,7 @@ import { UiverseShimmerLink } from './ui/UiverseElements';
 const TIERS = [
   { id: 'essencial', label: 'Essencial', rate: 60, note: 'Manutenção preventiva presencial agendada' },
   { id: 'padrao', label: 'Padrão', rate: 75, note: 'Preventiva + corretiva presencial prioritária' },
-  { id: 'prioritario', label: 'Prioritário', rate: 90, note: 'SLA ágil + gestão completa do parque' },
+  { id: 'prioritario', label: 'Prioritário', rate: 90, note: 'Atendimento prioritário + gestão completa do parque' },
 ];
 
 export function BusinessPlanSection() {
@@ -51,10 +51,10 @@ export function BusinessPlanSection() {
               <span className="rounded-md bg-white/5 px-2.5 py-1">Seu Parque (5–20 PCs)</span>
               <ArrowRight className="h-3.5 w-3.5 text-emerald-400" />
               <span className="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-emerald-300">
-                Delaware SLA
+                Visitas da Delaware
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="rounded-md bg-white/5 px-2.5 py-1">Zero Paradas Operacionais</span>
+              <span className="rounded-md bg-white/5 px-2.5 py-1">Menos tempo parado</span>
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">

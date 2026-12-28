@@ -139,21 +139,13 @@ export function LogisticsSection({ onNavigate }) {
                   Para negócios de João Pessoa
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-white">
-                  Tem empresa ou precisa de um site profissional em João Pessoa?
+                  Tem empresa em João Pessoa?
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-300">
-                  Conheça nossos contratos mensais de manutenção presencial e criação de sites rápidos focados no WhatsApp.
+                  Conheça os contratos mensais de manutenção presencial.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => onNavigate?.('/sites')}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
-                >
-                  <span>Sites &amp; Automações</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
                 <button
                   type="button"
                   onClick={() => onNavigate?.('/empresas')}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MapPin, ShieldCheck, Wrench, ArrowDownRight, Cpu, Star } from 'lucide-react';
+import { MapPin, ShieldCheck, Wrench, ArrowDownRight, Star } from 'lucide-react';
 import { CONTACT, buildWhatsAppUrl } from '../data/services';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
@@ -85,12 +85,12 @@ export function Hero() {
             </div>
 
             <SplitHeadline
-              text="Manutenção técnica de precisão para PCs, notebooks e empresas."
+              text="Conserto de PC e notebook em João Pessoa"
               className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
             />
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Limpeza profunda com troca de pasta térmica, formatação limpa, upgrades de SSD/RAM, montagem sob medida e contratos mensais para escritórios em João Pessoa. Garantia real de {CONTACT.warrantyRange}.
+              Não liga, está lento ou esquentando? Mande uma mensagem e receba o orçamento grátis. Você traz no Miramar ou eu vou até você. Garantia de {CONTACT.warrantyRange}.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -110,7 +110,7 @@ export function Hero() {
                 href="#servicos"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#11151B] px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-emerald-400/40 hover:bg-[#171C24]"
               >
-                <span>Ver serviços realizados</span>
+                <span>Ver serviços</span>
                 <ArrowDownRight className="h-4 w-4 text-slate-400" />
               </a>
             </div>
@@ -146,17 +146,13 @@ export function Hero() {
                       <Wrench className="h-3.5 w-3.5" />
                     </span>
                     <span className="font-mono text-xs font-medium text-slate-200">
-                      TRIAGEM RÁPIDA DE SERVIÇO
+                      QUAL É O PROBLEMA?
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
-                    <Cpu className="h-3.5 w-3.5" />
-                    SLA ÁGIL
-                  </span>
                 </div>
 
                 <p className="mt-4 text-sm text-slate-300">
-                  Selecione o cenário mais próximo do seu equipamento:
+                  Escolha a opção mais parecida com o seu caso:
                 </p>
 
                 <div className="mt-3 flex flex-col gap-2" role="radiogroup" aria-label="Cenário do equipamento">
