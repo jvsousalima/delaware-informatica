@@ -1,7 +1,6 @@
-// Google Ads: preencha com os dados de Metas > Conversões > Configuração da tag.
-// Enquanto estiverem vazios, nada do Google é carregado.
-const ADS_ID = ''; // ex.: 'AW-123456789'
-const WHATSAPP_LABEL = ''; // ex.: 'AbCdEfGh'
+// Google Ads: conversão "Clique no WhatsApp".
+const ADS_ID = 'AW-18642102765';
+const WHATSAPP_LABEL = 'k-GKCPeOzdYdEO3Tn7lF';
 
 export function initAds() {
   if (!ADS_ID || window.location.pathname.startsWith('/prospeccao')) return;
@@ -24,7 +23,7 @@ export function initAds() {
     'click',
     (event) => {
       if (event.target.closest?.('a[href*="wa.me/"]')) {
-        window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${WHATSAPP_LABEL}` });
+        window.gtag('event', 'conversion', { send_to: `${ADS_ID}/${WHATSAPP_LABEL}`, value: 1.0, currency: 'BRL' });
       }
     },
     true
